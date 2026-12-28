@@ -1,0 +1,2 @@
+CONTACTS {'poses': 336, 'sampled': 488284, 'table': 0, 'keyboard': 0, 'chairBack': 0, 'seat': 0}
+{"humans": "12", "failed": "0", "contacts": {"poses": 336, "sampled": 488284, "table": 0, "keyboard": 0, "chairBack": 0, "seat": 0}, "skeleton_bones": "80", "page_errors": [], "external": [], "warnings": []}

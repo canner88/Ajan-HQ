@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-29",
+  "build": "index-DmWpxBwK.js",
+  "tests": 166,
+  "failures": 0,
+  "scope": {
+    "active": "agent-office",
+    "hqTasks": 11,
+    "otherPortfolioRecordsPreserved": 7,
+    "connectedAgents": 20,
+    "visibleHumans": 10
+  },
+  "browserQA": {
+    "1440x900": {
+      "expandedColumns": "190px 930px 320px",
+      "compactColumns": "56px 1064px 320px",
+      "horizontalOverflow": 0
+    },
+    "650x686": {
+      "panelClosedAtStart": true,
+      "navigationClosedAtStart": true,
+      "camera": "interior",
+      "horizontalOverflow": 0
+    },
+    "390x844": {
+      "toolbarWidth": 390,
+      "horizontalOverflow": 0,
+      "decisions": 8,
+      "liteTasks": 11,
+      "liteHistory": 36
+    },
+    "qualityProfileTest": [
+      "light",
+      "eco",
+      "light"
+    ],
+    "pauseResume": [
+      "paused",
+      "active"
+    ],
+    "taskGate": "HQ prerequisite and independent QA visible",
+    "bossDraft": {
+      "length": 326,
+      "sent": false
+    },
+    "relatedAgentDraft": {
+      "length": 319,
+      "sent": false
+    },
+    "consoleErrors": 0
+  },
+  "performance": {
+    "gpu": "Intel UHD embedded Chromium only",
+    "lightCap": 18,
+    "beforeDrawCalls": 923,
+    "sameGeometryBatchDrawCalls": 540,
+    "sameGeometryTriangles": 854563,
+    "afterMicroGeometryTopViewDrawCalls": 537,
+    "afterMicroGeometryTopViewTriangles": 744885,
+    "fpsObservedTopView": 18.0,
+    "finalNewInteriorSnapshotFps": 9.3,
+    "finalNewInteriorSnapshotDrawCalls": 384,
+    "rtxAcceptance": false
+  },
+  "geometry": {
+    "recalibratedGLBs": 10,
+    "conversationHeadOnly": true,
+    "footHandMotionInvariant": true,
+    "factoryParts": 59,
+    "contactShadowInstances": 24
+  },
+  "remaining": [
+    "Real RTX 4060 sustained performance acceptance",
+    "20 unique human models and real walking/sit/stand animation",
+    "Real Turkish microphone acceptance",
+    "Explicit real task execution and independent QA",
+    "Unreal PC after web acceptance; VR/cloud later"
+  ]
+}

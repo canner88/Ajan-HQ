@@ -1,0 +1,83 @@
+# Isolated, schema-shaped synthetic Codex fixture: NOT an actual provider session.
+from playwright.sync_api import sync_playwright
+import json,os,subprocess,sys,time
+base=os.environ['V9_TEST_BASE']; state=os.environ['V9_TEST_STATE']; events=os.environ['V9_TEST_EVENTS']
+errors=[];external=[];warnings=[]
+def watch(page):
+ page.on('pageerror',lambda e:errors.append(str(e)))
+ page.on('console',lambda m:warnings.append(m.text[:160]) if m.type in ['warning','error'] else None)
+ page.on('request',lambda r:external.append(r.url) if not r.url.startswith((base,'data:','blob:')) else None)
+def click_nav(page,name): page.locator('nav button[data-view='+name+']').click()
+with sync_playwright() as p:
+ browser=p.chromium.launch(executable_path='/tmp/chromium',headless=True,args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--disable-dev-shm-usage'])
+ context=browser.new_context(viewport={'width':1440,'height':900})
+ page=context.new_page();watch(page);page.goto(base+'/',wait_until='domcontentloaded')
+ page.locator('#scene[data-textured-humans="15"]').wait_for(timeout=120000)
+ report=json.loads(page.locator('#scene').get_attribute('data-contacts'))
+ assert all(report[k]==0 for k in ['table','keyboard','chairBack','seat','accessories']),report
+ assert page.locator('#v9-live-hud').get_by_text('Sağlayıcı bekleniyor',exact=False).is_visible()
+ page.screenshot(path='evidence/v9-studio.png',timeout=90000)
+ click_nav(page,'live')
+ page.get_by_label('İzlenecek görev').select_option('office-v9-live-coordination')
+ assert page.get_by_label('Codex bağlantı komutu').input_value().endswith('office-v9-live-coordination --accept-codex-json')
+ page.screenshot(path='evidence/v9-connection.png',timeout=30000)
+ click_nav(page,'meeting')
+ page.get_by_label('Toplantı projesi').select_option('agent-office')
+ page.get_by_role('button',name='İlgili rolleri davetli listesine seç').click()
+ page.get_by_label('Toplantı konusu').fill('Yerel V9 kabul testi')
+ page.get_by_label('İnsan toplantı notu').fill('Bu bir yerel tarayıcı test kaydıdır; gerçek görev dağıtımı yapılmadı.')
+ page.get_by_role('button',name='Yerel notu kaydet · uygulama yok').click()
+ assert page.get_by_role('heading',name='Yerel V9 kabul testi').is_visible()
+ page.get_by_role('button',name='JSON dışa aktar').click()
+ archive=json.loads(page.get_by_label('Dışa aktarılan JSON arşivi').input_value())
+ assert 'Yerel V9 kabul testi' in json.dumps(archive,ensure_ascii=False)
+ page.reload(wait_until='domcontentloaded');click_nav(page,'meeting')
+ page.get_by_role('heading',name='Yerel V9 kabul testi').wait_for(timeout=30000)
+ page.locator('#workspace').evaluate('(el)=>el.scrollTop=0')
+ page.screenshot(path='evidence/v9-meeting.png',timeout=30000)
+ click_nav(page,'manager')
+ page.locator('.mg-shell').wait_for(timeout=15000)
+ assert 'token' in page.locator('#workspace-content').inner_text().lower()
+ assert 'bağımlılık' in page.locator('#workspace-content').inner_text().lower()
+ page.get_by_label('Bağımlılık projesi').select_option('agent-office')
+ assert page.get_by_role('button',name='Proje odasını aç').is_visible()
+ page.get_by_label('Bağımlılık projesi').select_option('')
+ page.get_by_label('Token bütçesi',exact=True).fill('1000')
+ page.get_by_role('button',name='Bütçe taslağını kaydet').click()
+ page.locator('.mg-budget-card').wait_for()
+ assert 'Ölçülmedi' in page.locator('.mg-budget-count').inner_text()
+ assert page.get_by_text('Müdür masası',exact=True).is_visible()
+ page.locator('#workspace').evaluate('(el)=>el.scrollTop=0')
+ page.screenshot(path='evidence/v9-management.png',timeout=30000)
+ # Send start lines incrementally and see GUI react before EOF. No real provider called.
+ proc=subprocess.Popen(['node','src/v9-provider-cli.mjs',state,events,'office-v9-live-coordination','--accept-codex-json'],stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.PIPE,text=True)
+ def emit(x): proc.stdin.write(json.dumps(x)+'\n');proc.stdin.flush()
+ try:
+  emit({'type':'thread.started','thread_id':'synthetic-v9-browser-fixture'})
+  emit({'type':'turn.started'})
+  emit({'type':'item.started','item':{'type':'command_execution','id':'raw-fixture-id','command':'DO_NOT_SAVE_FIXTURE_TEXT','status':'in_progress'}})
+  click_nav(page,'studio')
+  page.locator('#scene[data-live-desks="1"]').wait_for(timeout=30000)
+  assert page.locator('#v9-live-hud').get_by_text('1 canlı koşu',exact=False).is_visible()
+  page.locator('#v9-live-hud').get_by_role('button',name='Aktif masaya git').click()
+  assert 'V9 canlı bağlantı' in page.locator('#section-title').inner_text()
+  emit({'type':'item.completed','item':{'type':'command_execution','id':'raw-fixture-id','command':'DO_NOT_SAVE_FIXTURE_TEXT','aggregated_output':'DO_NOT_SAVE_FIXTURE_TEXT','status':'completed','exit_code':0}})
+  emit({'type':'turn.completed','usage':{'input_tokens':770,'cached_input_tokens':200,'output_tokens':34}})
+  proc.stdin.close();proc.wait(timeout=20)
+  result=json.loads(proc.stdout.read());assert proc.returncode==0,result
+  assert result['terminal']=='completed'
+  page.locator('#v9-live-hud').get_by_text('Sağlayıcı bekleniyor',exact=False).wait_for(timeout=20000)
+  click_nav(page,'manager')
+  page.locator('.mg-budget-count').wait_for()
+  assert '804' in page.locator('.mg-budget-count').inner_text(), page.locator('.mg-budget-count').inner_text()
+  click_nav(page,'live')
+  assert 'DO_NOT_SAVE_FIXTURE_TEXT' not in open(events).read()
+ finally:
+  if proc.poll() is None:proc.kill()
+ # mobile no WebGL, existing V8 functionality preserved
+ mob=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,device_scale_factor=1,has_touch=True)
+ m=mob.new_page();watch(m);m.goto(base+'/lite/',wait_until='domcontentloaded');m.locator('.room').first.wait_for(timeout=15000)
+ assert m.locator('.room').count()==6 and m.locator('canvas').count()==0 and m.evaluate('document.documentElement.scrollWidth<=innerWidth')
+ assert not errors,errors;assert not external,external
+ print(json.dumps({'provider':'synthetic CLI JSONL fixture in isolated ledger, not genuine account','incremental_stream_visual':True,'terminal_hud_not_active':True,'raw_content_absent':True,'meeting_local_reload_and_export':True,'management_center':True,'local_budget_and_live_measurement':True,'human_count':15,'sampled_contacts':report,'mobile_emulation':True,'page_errors':errors,'external_requests':external,'console_warnings':warnings},ensure_ascii=False))
+ browser.close()

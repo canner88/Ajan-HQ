@@ -1,0 +1,6 @@
+# v8 Proje Kontrol Merkezi
+Proje asansörü, gerçek yerel görev kapıları, bağımlılık ve iş istasyonu bağlantıları, proje zaman çizelgesi, GitHub depo/issue/PR kısayolları, ayrı çalışma ağacı/issue/PR/onay inceleme **JSON taslakları**. Uzak GitHub durumu sorgulanmaz, komut çalıştırılmaz, onay verilmez, mevcut kuyruğa hiçbir yazma yapılmaz. Bağımlılıkları eksik iş için worktree veya PR taslağı engellenir. Git iş ağacı base branch değeri bilinmediğinden null ve açık onay gereklidir. Projesi belirli bir GitHub depoya eşlenmemiş görevler için gerçekmiş gibi depo sunulmaz.
+
+Özgün uygulama; kavramsal referanslar: [Agent Office worktrees](https://github.com/caneraktandmr-dot/agent-office/blob/main/src/server/worktrees.ts) (MIT; iş ağacı ve proje katları), [OpenClaw Mission Control](https://github.com/canner88/openclaw-mission-control/blob/main/backend/app/main.py) (MIT; yönetim kapıları), [Open Workspace](https://github.com/canner88/openworkspace/blob/main/modules/approvals/server/index.ts) (Apache-2.0; karar takibi). Bu dosyalardan kod/varlık kopyalanmadı.
+
+Entegrasyon: `import {renderProjects} from './v8-projects.js'; renderProjects(root,data,{onProject,onTask})`. Callback'ler uygulamadaki sahne/iş istasyonu geçişini sağlar. Model testleri: `node --test tests/v8-projects.test.mjs`.

@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "mappings": [
+    {
+      "agentId": "agent-REPLACE-WITH-LOCAL-ID",
+      "taskId": "office-v9-live-coordination",
+      "notBefore": "2026-12-28T08:00:00.000Z"
+    }
+  ]
+}

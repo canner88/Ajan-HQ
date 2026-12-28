@@ -1,0 +1,1 @@
+Ajan HQ V10 OpenBot adapter: read-only projection only; requires explicit mapping of a chosen agent to a task and notBefore timestamp. Verified real schema on Windows 2026-12-28; no agent contents read. No live dispatch endpoint configured. The legacy send adapter is intentionally not copied into V10. Tests use synthetic SQLite and local HTTP only.

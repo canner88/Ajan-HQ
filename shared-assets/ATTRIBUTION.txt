@@ -1,0 +1,1 @@
+NVIDIA SimReady Assets (https://huggingface.co/datasets/nvidia/simready-assets), CC BY 4.0, revision c87614185fef57102b9c9dc1d44b5fa7a2a5d844. Converted USD instances to visible GLB meshes, web textures resized and mesh decimated. See per-asset licenses.

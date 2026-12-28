@@ -1,0 +1,131 @@
+{
+  "version": 1,
+  "sourceFiles": {
+    "human.js": "8c3b7c20aa27f9571ff3bbceb7149b1be74d59cd17623466f6a823cec44f3e8c",
+    "contacts.js": "d4b94d3df128dffb2862d274c7640a01de3d7c17e62268aa439a142616783ea7",
+    "collision-math.mjs": "277fec9e114830ef01cece3c916e4aca70d1bec74e4072cc862c26bc63059063",
+    "social-motion.mjs": "568b3475e4642fb0019bc311cf374eaf05b00652c245b1fbbda7e0f75d2ea884"
+  },
+  "entries": {
+    "aisha_formal": {
+      "assetHash": "5942ed1f008dfcbaedb84a904329ff7235701005f1d36f1ce45cddbac88a7eb0",
+      "poses": 28,
+      "sampled": 181132,
+      "table": 0,
+      "keyboard": 0,
+      "chairBack": 0,
+      "seat": 0,
+      "accessories": 0,
+      "backZ": 1.14,
+      "seatY": 0.4056578248424138
+    },
+    "andre_casual": {
+      "assetHash": "5077db0548af41cafb0562f07fd66d696d0eb6945769a6e70d0a675f88b96219",
+      "poses": 28,
+      "sampled": 126644,
+      "table": 0,
+      "keyboard": 0,
+      "chairBack": 0,
+      "seat": 0,
+      "accessories": 0,
+      "backZ": 1.14,
+      "seatY": 0.4184412221702087
+    },
+    "arjun_smart": {
+      "assetHash": "48008ecc2b5f6a63d15b0afee7aceb538695674d7488a7f577a44c45db20cd81",
+      "poses": 28,
+      "sampled": 130508,
+      "table": 0,
+      "keyboard": 0,
+      "chairBack": 0,
+      "seat": 0,
+      "accessories": 0,
+      "backZ": 1.14,
+      "seatY": 0.40905296222612997
+    },
+    "daniel_formal": {
+      "assetHash": "8a09fec7ff1f2c355edea00bb06b55fa302c1aa360cb96ed9f2c0d104351a20d",
+      "poses": 28,
+      "sampled": 152824,
+      "table": 0,
+      "keyboard": 0,
+      "chairBack": 0,
+      "seat": 0,
+      "accessories": 0,
+      "backZ": 1.14,
+      "seatY": 0.40897622050757637
+    },
+    "emma_casual": {
+      "assetHash": "6057848309d174d6e21c40ebd947d013bb5e607eba5b584582a8587919857cb8",
+      "poses": 28,
+      "sampled": 165312,
+      "table": 0,
+      "keyboard": 0,
+      "chairBack": 0,
+      "seat": 0,
+      "accessories": 0,
+      "backZ": 1.1515106013399075,
+      "seatY": 0.4168854670822297
+    },
+    "kenji_formal": {
+      "assetHash": "b35c5db3fec139b67a5927e3893943e8bb8d52dd7dc33cf67443351e8960ecb7",
+      "poses": 28,
+      "sampled": 144564,
+      "table": 0,
+      "keyboard": 0,
+      "chairBack": 0,
+      "seat": 0,
+      "accessories": 0,
+      "backZ": 1.14,
+      "seatY": 0.42380559958634195
+    },
+    "leo_smart": {
+      "assetHash": "697114448db4782f35f4939240e2472451a262e72aa760f865e976dd8a847880",
+      "poses": 28,
+      "sampled": 143528,
+      "table": 0,
+      "keyboard": 0,
+      "chairBack": 0,
+      "seat": 0,
+      "accessories": 0,
+      "backZ": 1.14,
+      "seatY": 0.4266840253293935
+    },
+    "mei_casual": {
+      "assetHash": "e299b5d25b16cca6b27dc529839370c15e434a6e2d3e7c16d186be572dc01cda",
+      "poses": 28,
+      "sampled": 184324,
+      "table": 0,
+      "keyboard": 0,
+      "chairBack": 0,
+      "seat": 0,
+      "accessories": 0,
+      "backZ": 1.14,
+      "seatY": 0.40914526419985225
+    },
+    "olivia_smart": {
+      "assetHash": "24acb61efa6a02773f8726f6c9dee26678dfd4539562f7e2e57ffd212100498c",
+      "poses": 28,
+      "sampled": 192864,
+      "table": 0,
+      "keyboard": 0,
+      "chairBack": 0,
+      "seat": 0,
+      "accessories": 0,
+      "backZ": 1.1600991238733465,
+      "seatY": 0.3672870621945494
+    },
+    "sophia_formal": {
+      "assetHash": "cf303cbd95f884587d36bf03331ca826fbb9c64160a0845dc5c5939807e04bb6",
+      "poses": 28,
+      "sampled": 157612,
+      "table": 0,
+      "keyboard": 0,
+      "chairBack": 0,
+      "seat": 0,
+      "accessories": 0,
+      "backZ": 1.14,
+      "seatY": 0.4180528433398067
+    }
+  }
+}

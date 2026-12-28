@@ -1,0 +1,32 @@
+✔ init repeat does not overwrite, read and mutations persist (455.491947ms)
+✔ lock prevents simultaneous writer (157.952569ms)
+✔ add validates arbitrary new local task, decision cannot claim (374.485395ms)
+✔ role/kind mismatch denied (4.113999ms)
+✔ project scope denied (0.537007ms)
+✔ unknown dependency denied (0.45303ms)
+✔ P0 takes priority and resources locked (2.703301ms)
+✔ independent resource allowed, concurrency cap (2.281497ms)
+✔ wrong worker cannot claim (0.453531ms)
+✔ dependencies wait for independent quality gate (2.674147ms)
+✔ QA review locks resource until pass (0.824999ms)
+✔ failed review blocks (0.640071ms)
+✔ blocked can only resume on explicit evidence (0.924359ms)
+✔ owner decision never turns into executable work (2.100775ms)
+✔ decision hidden until prerequisite complete (0.518128ms)
+✔ audit detects changed event (0.45255ms)
+✔ immutable transforms do not change caller state (0.179369ms)
+✔ real seed Ebru P0 blocked, never claims deployment (2.910532ms)
+✔ worker blockage releases execution capacity (0.989987ms)
+✔ ten roles, no invented work (4.757536ms)
+✔ claim reflects activity; review is not running (1.670899ms)
+✔ projection rejects corrupted audit (0.534493ms)
+✔ snapshot is compatible with local office protocol (0.598119ms)
+✔ real HTTP gateway is read-only, live and fails closed (260.201836ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1172.889327

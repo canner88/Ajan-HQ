@@ -1,0 +1,28 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtemp,writeFile,rm,readFile,rename} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {init,addTask,claim,handoff} from '../src/core.mjs';
+import {projectState,snapshot} from '../src/office-projection.mjs';
+import {createOfficeServer} from '../src/office-server.mjs';
+const fixture=()=>addTask(init(['office']),{id:'test-task',project:'office',title:'Gerçek görev',role:'engineering',kind:'integration',priority:'P0'});
+test('ten roles, no invented work',()=>{let p=projectState(fixture());assert.equal(p.team.length,10);assert.equal(p.presence.filter(x=>x.status==='work').length,0);assert.equal(p.counts.queued,1)});
+test('claim reflects activity; review is not running',()=>{let s=claim(fixture(),'test-task','engineering');assert.equal(projectState(s).presence.find(x=>x.id==='engineering').status,'work');s=handoff(s,'test-task','engineering',['Secret token sk-private-123']);let p=projectState(s);assert.equal(p.counts.review,1);assert.equal(p.presence.find(x=>x.id==='engineering').status,'rest');assert.ok(!JSON.stringify(p).includes('sk-private'));});
+test('projection rejects corrupted audit',()=>{let s=fixture();s.audit[0].detail='tampered';assert.throws(()=>projectState(s));});
+test('snapshot is compatible with local office protocol',()=>{let s=snapshot(projectState(fixture()));assert.equal(s.hook,'Snapshot');assert.equal(s.presence.length,10);assert.equal(s.team[0].id,'director');});
+test('real HTTP gateway is read-only, live and fails closed',async(t)=>{
+ const dir=await mkdtemp(join(tmpdir(),'elif-office-')),file=join(dir,'state.json');let s=fixture();await writeFile(file,JSON.stringify(s));const app=createOfficeServer({stateFile:file,port:0,interval:40});const port=await app.start(),base='http://127.0.0.1:'+port;t.after(async()=>{await app.close();await rm(dir,{recursive:true,force:true})});
+ let r=await fetch(base+'/health');assert.equal(r.status,200);assert.equal((await r.json()).readonly,true);
+ r=await fetch(base+'/');assert.equal(r.status,200);assert.match(await r.text(),/ELİF/);assert.match(r.headers.get('permissions-policy'),/geolocation=\(\)/);
+ for(const route of ['/openbot/ask','/swarm/autopilot','/bridge/control','/event'])assert.equal((await fetch(base+route,{method:'POST'})).status,405);
+ assert.equal((await fetch(base+'/api/portfolio',{headers:{Origin:'https://evil.test'}})).status,403);
+ assert.equal((await fetch(base+'/api/portfolio',{headers:{'Sec-Fetch-Site':'cross-site'}})).status,403);
+ assert.equal((await fetch(base+'/office/assets/%2e%2e%2fportfolio-state.json')).status,404);
+ assert.equal((await fetch(base+'/portfolio-state.json')).status,404);
+ const es=await fetch(base+'/events');const reader=es.body.getReader();const first=new TextDecoder().decode((await reader.read()).value);assert.match(first,/"hook":"Snapshot"/);assert.match(first,/"status":"rest"/);
+ s=claim(s,'test-task','engineering');await writeFile(file+'.next',JSON.stringify(s));await rename(file+'.next',file);
+ const second=new TextDecoder().decode((await reader.read()).value);assert.match(second,/"status":"work"/);await reader.cancel();
+ assert.equal((await (await fetch(base+'/api/portfolio')).json()).counts.running,1);
+ await writeFile(file,'corrupt');assert.equal((await fetch(base+'/api/portfolio')).status,503);
+});

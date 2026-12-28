@@ -1,0 +1,10 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdtempSync,rmSync,copyFileSync} from 'node:fs';
+import {fileURLToPath} from 'node:url';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {verifyAsset} from '../src/local-asset-qa.mjs';
+const source=fileURLToPath(new URL('../pilot-input',import.meta.url));
+test('actual Physika GLB matches supplied digest, GLB structure and no external calls',()=>{const a=verifyAsset(source);assert.equal(a.bytes,4828);assert.equal(a.sha256,'e12cb2d802646fc542487e1e915f3d34a6a944d891a7459d05fd111bb32357d7');assert.equal(a.match,true);assert.equal(a.externalCalls,0);assert.ok(a.meshCount>0)});
+test('modified bytes are rejected before accepting asset',t=>{const d=mkdtempSync(join(tmpdir(),'hq-asset-'));t.after(()=>rmSync(d,{recursive:true,force:true}));copyFileSync(join(source,'report.json'),join(d,'report.json'));const b=readFileSync(join(source,'desk.glb'));b[20]^=1;writeFileSync(join(d,'desk.glb'),b);assert.throws(()=>verifyAsset(d),/digest mismatch/)});

@@ -1,0 +1,18 @@
+import {writeFileSync} from 'node:fs';
+import {init,addTask,claim,handoff} from './core.mjs';
+const projects=['agent-office','elif-avatar','pack-list','avatar-pipeline','ebru-atlasi','personal-ops'];
+let s=init(projects);
+const add=(id,project,title,role,kind,priority,opt={})=>{s=addTask(s,{id,project,title,role,kind,priority,...opt})};
+add('office-source-review','agent-office','Agent Office kaynak ve güvenlik incelemesi','research','research','P0',{reviewRequired:false});
+s=claim(s,'office-source-review','research');s=handoff(s,'office-source-review','research',['MIT kaynak ve 4f8dabc2916a13b295bc6f63cda394048b1da21a sürümü incelendi','Komut çalıştıran ve geniş CORS kullanan uç noktalar izole edildi.']);
+add('office-queue-bridge','agent-office','Elif Ops kuyruğunu yerel ofise bağla','engineering','integration','P0',{depends:['office-source-review'],resources:['office-ui']});
+s=claim(s,'office-queue-bridge','engineering');
+add('office-connect-windows','agent-office','Windows gerçek kuyruk ve bağlantı kabul testi','operations','operations','P0',{depends:['office-queue-bridge'],blocked:'Windows bağlantısı yok; mevcut kurulum doğrulanmalı.'});
+add('elif-avatar-model','elif-avatar','Elif için Ada / Yoldaş / Humanoit avatar bileşenleri','creative','design','P1',{depends:['office-connect-windows'],blocked:'Windows bağlantısı bekleniyor.'});
+add('elif-avatar-audio','elif-avatar','Türkçe konuşma ve yüz animasyonu bağlama','engineering','integration','P1',{depends:['elif-avatar-model']});
+add('elif-dot-final','elif-avatar','Dot görünümüne bağlama seçenekleri','creative','design','P3',{risk:'decision',depends:['elif-avatar-audio']});
+add('pack-list-audit','pack-list','Paket ve sevkiyat örnekleriyle iş akışını test et','qa','qa','P2',{blocked:'Windows ve güvenli örnek veri bekleniyor.'});
+add('avatar-asset-pipeline','avatar-pipeline','3B varlık havuzunda lisans ve kalıp kontrolü','creative','design','P2',{blocked:'Windows bağlantısı bekleniyor.'});
+add('ebru-g3d-next','ebru-atlasi','Unreal Ebru Atlası gelişmiş su fiziği değerlendirmesi','engineering','integration','P0',{blocked:'Caner akşam devam etme kararı verdi.'});
+add('ops-sync','personal-ops','Obsidian / OneDrive eşitlemesini doğrula','knowledge','documentation','P2',{blocked:'Windows ve OneDrive oturumu doğrulanmalı.'});
+writeFileSync(process.argv[2]??'portfolio-state.json',JSON.stringify(s,null,2)+'\n',{flag:'wx',mode:0o600});

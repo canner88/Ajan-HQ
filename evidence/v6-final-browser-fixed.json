@@ -1,0 +1,2 @@
+CONTACTS {'poses': 364, 'sampled': 525736, 'table': 0, 'keyboard': 0, 'chairBack': 0, 'seat': 0, 'accessories': 0}
+{"humans": "13", "materials": "5", "failed": "0", "contacts": {"poses": 364, "sampled": 525736, "table": 0, "keyboard": 0, "chairBack": 0, "seat": 0, "accessories": 0}, "skeleton_bones": "80", "page_errors": [], "external": [], "warnings": []}

@@ -1,0 +1,37 @@
+✔ init repeat does not overwrite, read and mutations persist (408.725711ms)
+✔ lock prevents simultaneous writer (116.008864ms)
+✔ add validates arbitrary new local task, decision cannot claim (280.29558ms)
+✔ role/kind mismatch denied (2.290992ms)
+✔ project scope denied (0.303899ms)
+✔ unknown dependency denied (0.24532ms)
+✔ P0 takes priority and resources locked (1.155346ms)
+✔ independent resource allowed, concurrency cap (0.948133ms)
+✔ wrong worker cannot claim (0.209116ms)
+✔ dependencies wait for independent quality gate (1.86567ms)
+✔ QA review locks resource until pass (0.517943ms)
+✔ failed review blocks (0.351451ms)
+✔ blocked can only resume on explicit evidence (0.489209ms)
+✔ owner decision never turns into executable work (0.478253ms)
+✔ decision hidden until prerequisite complete (0.405903ms)
+✔ audit detects changed event (0.274174ms)
+✔ immutable transforms do not change caller state (0.115144ms)
+✔ real seed Ebru P0 blocked, never claims deployment (5.206759ms)
+✔ worker blockage releases execution capacity (0.374797ms)
+✔ ten roles, no invented work (3.530736ms)
+✔ claim reflects activity; review is not running (1.115546ms)
+✔ projection rejects corrupted audit (0.31131ms)
+✔ snapshot is compatible with local office protocol (0.316268ms)
+✔ real HTTP gateway is read-only, live and fails closed (258.877622ms)
+✔ six distinct room regions and every current task has a desk (0.859088ms)
+✔ actual room progress aggregates to true portfolio counts (0.229697ms)
+✔ meeting separates ready decisions from dependency-blocked decisions (0.288236ms)
+✔ evidence projection exposes only known artifact IDs and not raw evidence (0.288436ms)
+✔ studio, dashboard and proof routes only expose allowlisted files (186.038098ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 937.831939

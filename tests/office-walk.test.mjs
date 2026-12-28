@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {walkStep,walkable,boxRect} from '../shared-src/walk.mjs';
+test('FPS movement cannot cross desks or walls even with large frame steps',()=>{const blocks=[boxRect(0,0,2,1)];const a=walkStep(0,2,0,-5,blocks);assert.ok(a.z>.70);assert.ok(walkable(a.x,a.z,blocks));const b=walkStep(7,2,4,0,[]);assert.ok(b.x<=7.7);});
+test('open door remains passable and solid wall blocks body radius',()=>{const blocks=[boxRect(-1.5,0,2,.1),boxRect(1.5,0,2,.1)];assert.ok(walkStep(0,2,0,-4,blocks).z<-1.9);assert.ok(walkStep(1.5,2,0,-4,blocks).z>.25);});

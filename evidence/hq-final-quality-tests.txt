@@ -1,0 +1,204 @@
+Ajan HQ V10 — TAP successful subtests; actual run without personal data
+ok 1 - directory search is Turkish tolerant and filters actual presence
+ok 2 - agent directory routes correctly with a pinned boss
+ok 3 - init repeat does not overwrite, read and mutations persist
+ok 4 - lock prevents simultaneous writer
+ok 5 - add validates arbitrary new local task, decision cannot claim
+ok 6 - no observations means unknown tokens and cost, not zero
+ok 7 - strict observation identity, bounded cumulative tokens, provider-reported cost
+ok 8 - latest cumulative record per run only, stale separate from fresh
+ok 9 - manager project priority is computed from open task records and proposals never apply
+ok 10 - archive registry maps only exact resources: proof images, text and local demos
+ok 11 - real HTTP observation updates in isolated queue, demo assets and restricted paths
+ok 12 - role/kind mismatch denied
+ok 13 - project scope denied
+ok 14 - unknown dependency denied
+ok 15 - P0 takes priority and resources locked
+ok 16 - independent resource allowed, concurrency cap
+ok 17 - wrong worker cannot claim
+ok 18 - dependencies wait for independent quality gate
+ok 19 - QA review locks resource until pass
+ok 20 - failed review blocks
+ok 21 - blocked can only resume on explicit evidence
+ok 22 - owner decision never turns into executable work
+ok 23 - decision hidden until prerequisite complete
+ok 24 - audit detects changed event
+ok 25 - immutable transforms do not change caller state
+ok 26 - real seed Ebru P0 blocked, never claims deployment
+ok 27 - worker blockage releases execution capacity
+ok 28 - one card per task, actual QA, blocked and dependency-wait counts
+ok 29 - terminal provider event is not task completion, measured tokens are not fabricated
+ok 30 - deterministic priority, no duplicate decision records
+ok 31 - actual read-only HTTP with state invalidation and static route
+ok 32 - narrow menu and contextual panes are mutually exclusive and support close
+ok 33 - desktop panel auto opens on resize and can be collapsed
+ok 34 - scene, settings and four contextual categories are separate with unique critical control ids
+ok 35 - desktop navigation collapses independently of inspector
+ok 36 - scope filters presentation only and recomputes counts, preserving raw source
+ok 37 - QA gate and missing prerequisite cannot be mistaken for approved
+ok 38 - only local safe evidence and actual connected profiles are shown
+ok 39 - sorted filtered views and unknown queue
+ok 40 - Boss and matched agent drafts are bounded and never authorize bypass or autonomous start
+ok 41 - 10 actual skinned human models, original outfits and embedded texture data
+ok 42 - human assets served with GLB MIME and no arbitrary directory access
+ok 43 - desk and keycaps detect deep intersection and permit surface contact
+ok 44 - walking respects wall, desk, chair, and doorway clearances
+ok 45 - photograph-inspired materials are local valid WebP and routes allowlisted
+ok 46 - actual Physika GLB matches supplied digest, GLB structure and no external calls
+ok 47 - modified bytes are rejected before accepting asset
+ok 48 - first observation is baseline, repeated polls do not invent activity
+ok 49 - actual changes in both streams are captured and filterable
+ok 50 - outage is not interpreted as idle or task completion; recovery rebases
+ok 51 - bounded feed, no removal or newly discovered agent fabricated as a transition
+ok 52 - A* routes around a long obstacle and through an open doorway into expanded wing
+ok 53 - head-on movers maintain body clearance every integration step even when time jumps
+ok 54 - dynamic player and wall never permit tunnelling
+ok 55 - paired targets are separated, both reachable areas and not inside props
+ok 56 - dynamic obstacles are exact circles, not oversized square corners
+ok 57 - factory-reference props remain entirely beyond office glass
+ok 58 - contact shadows align with both facing directions of real desk geometry
+ok 59 - west wing has exactly three distinct shared spaces; all furniture stays in bounds
+ok 60 - three doorway apertures are clear for capsule radius .3; every room waypoint reachable from existing office
+ok 61 - individual furniture footprints do not penetrate each other
+ok 62 - actual Three.js room builder exposes only real room displays with bounded geometry
+ok 63 - actual agent profile selects its designated rig on every page
+ok 64 - chair wheel base batches three surfaces and sits at floor height
+ok 65 - desk detail batches draw calls and preserves footprint
+ok 66 - sub-centimeter trim keeps physical extents while rounded upholstery and desk edges retain geometry
+ok 67 - box optimization preserves extents and sharply reduces structural triangles
+ok 68 - two live idle agents rise, navigate, visually meet and reseat without body overlap
+ok 69 - working or unconnected agents do not begin a visual break
+ok 70 - actual office topology, 10 stations, requested west-wing visit and safe return
+ok 71 - visual pair interaction alternates bounded lead/listener gestures, then leaves without any provider call
+ok 72 - disconnection during a visual visit returns agents without creating a new visit
+ok 73 - economy caps frame, motion, polling and shadow costs
+ok 74 - identical state ignores observation timestamp, changed phase updates screens
+ok 75 - cache matches production source and exact 10 GLBs, contacts zero
+ok 76 - 24 fps quota retains cadence on a 60 Hz display
+ok 77 - light profile reduces render work without disabling live status
+ok 78 - connection loss keeps visual identities but marks every displayed phase unknown and reconnect replaces roster
+ok 79 - same task revision still refreshes archive, telemetry, assigned skill and role metadata
+ok 80 - report gallery only uses archive proof routes for selected HQ task, prefers catalog and rejects traversal
+ok 81 - progress is actual completed task ratio, no invented percent when disconnected
+ok 82 - long reports retain final test summary and link to original
+ok 83 - gaze is based on actual left/right and height, with ergonomic limits
+ok 84 - enter and leave conversation approach smoothly, without snap
+ok 85 - only head can receive offsets, and speaking motion depends on audio level
+ok 86 - static batch preserves triangles, transforms, shared material and world bounds under rotated parents
+ok 87 - dynamic chair, interaction marker and transparent surfaces remain untouched
+ok 88 - nested mesh parents and mirrored transforms remain independent
+ok 89 - monitor uses only assigned HQ task image and never an untrusted external image
+ok 90 - desk details stay within the original desk footprint and do not enter seated keyboard/reach region
+ok 91 - rear chair geometry is entirely behind the existing body-facing contact surface and stays inside chair footprint
+ok 92 - new detail is economical and finite
+ok 93 - FPS movement cannot cross desks or walls even with large frame steps
+ok 94 - open door remains passable and solid wall blocks body radius
+ok 95 - nine zones share one office and do not obstruct the spawn
+ok 96 - every zone has a reachable interior waypoint
+ok 97 - zone boards distinguish disconnected from zero and reflect only observed values
+ok 98 - ten roles, no invented work
+ok 99 - claim reflects activity; review is not running
+ok 100 - projection rejects corrupted audit
+ok 101 - snapshot is compatible with local office protocol
+ok 102 - real HTTP gateway is read-only, live and fails closed
+ok 103 - official contract, permission, idempotency, delivery result, no token or message exposed in receipts
+ok 104 - unresolved receipt is safely restored across gateway restart and prevents duplicated provider sends
+ok 105 - ambiguous provider delivery blocks a second send and persists across restart
+ok 106 - absent receipt is distinct from an unresolved delivery and does not authorize another send
+ok 107 - presence is read-only, excludes hidden, never exposes transcript, tracks active turn and waits
+ok 108 - metadata-only snapshot, mapped task, anonymous run id; never return title/thread/profile
+ok 109 - phase changes, heartbeats bounded, completed history not reactivated
+ok 110 - invalid mapping, duplicate agent or task and unknown task rejected
+ok 111 - actual V10 ledger and HTTP see synthetic SQLite phase transitions; state unchanged
+ok 112 - state-only tamper invalidates audit and validator
+ok 113 - policy rejects over-cap running even with recomputed digest
+ok 114 - policy rejects running and review sharing a resource
+ok 115 - policy rejects unfinished dependencies across lifecycle
+ok 116 - policy rejects empty review evidence
+ok 117 - policy rejects review without review requirement
+ok 118 - policy rejects stale blocker
+ok 119 - valid lifecycle retains digest and independent reviewer
+ok 120 - legacy read only, explicit seal, old history unchanged
+ok 121 - v2 cannot drop its last state digest even with regenerated event hash
+ok 122 - dispatch marker is durable before external side effect, unknown has no retry
+ok 123 - provider completion cannot skip independent QA
+ok 124 - incorrect revision, provider and scope reject before marker
+ok 125 - altered attempt cannot conclude
+ok 126 - queue-locked reservation rejects second writer and leaves queue bytes unchanged
+ok 127 - optimistic revision rejects stale mutation without changing queue
+ok 128 - two concurrent claims for same revision, exactly one accepts
+ok 129 - existing lock retained on failure, no automatic stale lock break
+ok 130 - malformed token and duplicate revision flags stop without mutation
+ok 131 - all ten actual GLBs: calibrated sit-stand-walk and foot/arm stride, then exact seated restore
+ok 132 - all actual GLBs: deep furniture intersections through sit/stand and gait envelope
+ok 133 - all ten shared production rigs: conversation gaze moves head but preserves feet and hands relative to identical idle motion
+ok 134 - ten real rigs: conversation gestures retain planted feet, natural limited arms, no accumulated transforms
+ok 135 - six distinct rooms, physically bounded desk allocation, no duplicate positions
+ok 136 - actual room progress aggregates to true portfolio counts
+ok 137 - meeting separates ready decisions from dependency-blocked decisions
+ok 138 - evidence projection exposes only known artifact IDs and not raw evidence
+ok 139 - studio, dashboard and proof routes only expose allowlisted files
+ok 140 - TinyASR pinned assets match exact manifest and Turkish words formatting
+ok 141 - no telemetry is missing, never zero tokens or costs; archived test counts are not live
+ok 142 - latest cumulative run counted once, currencies only provider-reported; cache denominator comparable
+ok 143 - repeat errors count distinct consecutive terminal runs rather than same run snapshots
+ok 144 - queue collision uses explicit IDs and QA repeat warnings reset after approval
+ok 145 - strictly parse terminal summary, reject duplicate or inconsistent evidence
+ok 146 - actual archive log evidence supplies known results without claiming live
+ok 147 - provider event usage scope is distinct; repeated failures and test events are recorded without invented counts
+ok 148 - provider partial cumulative measurements do not erase earlier known fields; stale status cannot be refreshed by usage only
+ok 149 - real validated v8 bridge test events reach diagnostics without treating run completion as test success
+ok 150 - empty provider file means unknown usage, no live agents
+ok 151 - drop all unapproved metadata and map native event types only
+ok 152 - unknown source/task/kind/invalid timestamp, sequence or counters fail closed
+ok 153 - identical event replay deduplicates, conflicting event fails; stable run task binding
+ok 154 - cumulative usage history retained on status change, never double counted, stale uses phase timestamp
+ok 155 - known collaboration targets only; usage or message do not resurrect stale agent
+ok 156 - strict CLI entrypoint uses explicit bounded stdin, validates atomic file, lock and path
+ok 157 - explicit test events do not conflate test status and whole provider turn phase
+ok 158 - v8 HTTP routes, provider ledger isolated, diagnostics, stale/invalid recovery, no mutation or cross-origin
+ok 159 - fresh explicitly ingested observation drives visual, not queue state
+ok 160 - stale and manual test data never masquerade as actual working
+ok 161 - newest observation wins across providers, separates waiting pose
+ok 162 - project summary uses actual tasks and counts, validates project
+ok 163 - dependencies retain cross-project relationships and never mark unknown dependency ready
+ok 164 - timeline only uses actual project records, latest first and bounded
+ok 165 - drafts are unapplied, strict mapped repository and task, never mutate state
+ok 166 - blocked dependency bars worktree/PR; issue draft can describe blocker
+ok 167 - approval eligibility requires evidence for QA and satisfied dependencies for owner decision
+ok 168 - done or unlinked projects cannot draft new Git actions
+ok 169 - V9 status deduplicates same source and run; stale terminal and test distinct
+ok 170 - V9 accepts only known safe task id in CLI command
+ok 171 - Manual test cannot shadow a real provider record for same task
+ok 172 - Overflow keeps a live task visible without creating extra physical desks
+ok 173 - DAG layers, cross-project prerequisites, longest unfinished chain and affected P0 descendants
+ok 174 - DAG cycles / unknown dependency never fabricate path and tolerate disconnected tasks
+ok 175 - done dependency does not propagate open descendant impact
+ok 176 - expertise from assigned tasks, fresh explicit event only, no claim of live availability
+ok 177 - budgets validate exact scope and source; absent counters never zero or under-budget
+ok 178 - separate ledgers, incomplete counters label lower bound; exceeded is true even partial
+ok 179 - verified coverage needs matching complete measured source rows and distinct run identity
+ok 180 - evidence timeline accepts only local allowlisted proof references with task mapping; status memory is historical
+ok 181 - actual current portfolio fixture generates a valid management graph / role matrix
+ok 182 - agenda uses exact current project tasks, real recorded roles and cross-project dependencies
+ok 183 - unknown project and task rejected
+ok 184 - delegation warns missing dependencies and preserves current responsible role
+ok 185 - human-created note is unapplied and does not mutate state
+ok 186 - delegation remains a proposal even for blocked task; unknown role or unrelated task invalid
+ok 187 - archive round-trip is deterministic and duplicate identical notes deduplicate
+ok 188 - archive conflicting ID, invalid fields, oversized input, credential text, and forged approval rejected
+ok 189 - official JSONL shape maps safe events and measures exactly one fresh turn, no text or IDs persisted
+ok 190 - failed turns and bad counters never fabricated as completed measurement; shell failure not test result
+ok 191 - byte parser supports split UTF8, BOM, CRLF, final line and rejects invalid/oversized input
+ok 192 - entrypoint imports fresh stream and exact replay preserves observed time and rejects altered/mismatched/resumed input
+ok 193 - historical import is stale; live record remains incomplete if stream terminates without turn result
+ok 194 - entrypoint validates permission flag, task, regular files and non-destructiveness
+ok 195 - entrypoint stores accepted events while stdin stream is still open
+# tests 195
+# suites 0
+# pass 195
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4621.5907

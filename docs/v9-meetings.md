@@ -1,0 +1,8 @@
+# v9 Toplantı odası ve insan karar defteri
+Her proje için gerçek görev kuyruğundan öncelikli gündem, QA/karar kapıları, açık görev sorumluları ve çapraz proje ön koşullarından uzman listesi. Davetli kutuları yalnızca toplantı notunu etiketler; canlı katılım veya konuşma simülasyonu değildir.
+
+İnsan kendi karar notunu veya görev dağıtımı önerisini yazar. Proje/görev ve ilgili rol eşlemesi doğrulanır; mevcut sorumlu, bağımlılıklar ve kuyruk uygunluğu görünür. Bu işlem görevi değiştirmez, herhangi bir onay vermez, agent çalıştırmaz veya uzaktaki sisteme iletişim kurmaz. Her kayıt `authorship: human-entered-unverified`, `applied:false`, kaynak revizyonu, zaman, konu, not, varsa görev/proje/davetli ve önerilen rol içerir. İnsan yazdığı kabul edilir ancak kimlik doğrulaması yoktur. Import da doğrulanmış kimlik veya onay değildir.
+
+Notlar aynı tarayıcıda `localStorage` ile açık kaydet düğmesinden sonra saklanır. Yerel kayıt kullanılamadığında bellek/JSON dışa aktarım yolu vardır; bozuk önceki arşivin üzerine otomatik yazılmaz. JSON 128 KB / 100 kayıt, sıkı alan ve kimlik doğrulaması, yinelenen kayıt idempotent, farklı içerikle kimlik çakışması halinde birleştirme reddedilir. Yaygın gizli anahtar biçimleri engellenir; girilen metinler için kullanıcıya hassas bilgi uyarısı verilir. Dosya indirme veya kopyalanabilir JSON dışa aktarım, yapıştırarak içe aktarım sağlar. İçe aktarım yalnız tarayıcı not arşivini değiştirir.
+
+Entegrasyon: `import {renderMeetings} from './v9-meetings.js'; renderMeetings(root,data,{onTask,onProject})`. Her çağrıda yeniden çizilebilir; düzenleme ve proje seçimi modül belleğinde korunur. `defaultProject` yalnız kullanıcı açıkça başka bir toplantı projesi seçtiğinde geçilebilir. Test: `node --test tests/v9-meetings.test.mjs`.

@@ -1,0 +1,1 @@
+export default {base:'/shared-office/',build:{outDir:'../shared-ui',emptyOutDir:false}};

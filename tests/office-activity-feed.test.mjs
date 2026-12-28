@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {createFeed,eventText} from '../shared-src/activity-feed.mjs';
+const p=(phase='idle')=>({status:'connected',agents:[{id:'a',name:'Boss',phase}]});
+const t=(status='queued')=>({tasks:[{id:'t',title:'Task',status}]});
+test('first observation is baseline, repeated polls do not invent activity',()=>{const f=createFeed();assert.deepEqual(f.observe(t(),p(),'1'),[]);assert.deepEqual(f.observe(t(),p(),'2'),[]);});
+test('actual changes in both streams are captured and filterable',()=>{const f=createFeed();f.observe(t(),p(),'1');const r=f.observe(t('review'),p('working'),'2');assert.equal(r.length,2);assert.equal(f.list('agent').length,1);assert.equal(f.list('selected','a','t').length,2);assert.equal(f.list('selected','other','other').length,0);assert.equal(eventText(f.list('agent')[0]),'Boşta → Çalışıyor');assert.equal(r[0].observedAt,'2');});
+test('outage is not interpreted as idle or task completion; recovery rebases',()=>{const f=createFeed();f.observe(t(),p(),'1');f.observe(null,null,'2');f.observe(null,null,'3');const r=f.observe(t('done'),p('working'),'4');assert.equal(r.length,4);assert.ok(r.every(x=>x.kind==='connection'));assert.equal(f.list('selected','a','t').length,0);});
+test('bounded feed, no removal or newly discovered agent fabricated as a transition',()=>{const f=createFeed(2);f.observe(t(),p(),'1');f.observe(t('review'),p('working'),'2');f.observe(t('done'),p('idle'),'3');assert.equal(f.list().length,2);f.observe(t('done'),{status:'connected',agents:[{id:'b',phase:'working'}]},'4');assert.equal(f.list().length,2);});

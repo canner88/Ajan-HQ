@@ -1,0 +1,42 @@
+✔ init repeat does not overwrite, read and mutations persist (495.525002ms)
+✔ lock prevents simultaneous writer (129.956881ms)
+✔ add validates arbitrary new local task, decision cannot claim (271.631182ms)
+✔ role/kind mismatch denied (3.533392ms)
+✔ project scope denied (0.355746ms)
+✔ unknown dependency denied (0.335936ms)
+✔ P0 takes priority and resources locked (2.199082ms)
+✔ independent resource allowed, concurrency cap (1.370394ms)
+✔ wrong worker cannot claim (0.299311ms)
+✔ dependencies wait for independent quality gate (2.62902ms)
+✔ QA review locks resource until pass (0.533634ms)
+✔ failed review blocks (0.586474ms)
+✔ blocked can only resume on explicit evidence (0.869019ms)
+✔ owner decision never turns into executable work (1.212527ms)
+✔ decision hidden until prerequisite complete (0.666644ms)
+✔ audit detects changed event (0.32523ms)
+✔ immutable transforms do not change caller state (0.462486ms)
+✔ real seed Ebru P0 blocked, never claims deployment (3.738221ms)
+✔ worker blockage releases execution capacity (0.447724ms)
+✔ 10 actual skinned human models, original outfits and embedded texture data (199.931987ms)
+✔ human assets served with GLB MIME and no arbitrary directory access (115.699257ms)
+✔ desk and keycaps detect deep intersection and permit surface contact (1.271946ms)
+✔ walking respects wall, desk, chair, and doorway clearances (0.303287ms)
+✔ photograph-inspired materials are local valid WebP and routes allowlisted (49.996827ms)
+✔ ten roles, no invented work (5.953768ms)
+✔ claim reflects activity; review is not running (3.058788ms)
+✔ projection rejects corrupted audit (0.606854ms)
+✔ snapshot is compatible with local office protocol (0.790561ms)
+✔ real HTTP gateway is read-only, live and fails closed (283.719903ms)
+✔ six distinct room regions and every current task has a desk (1.171765ms)
+✔ actual room progress aggregates to true portfolio counts (0.282877ms)
+✔ meeting separates ready decisions from dependency-blocked decisions (0.490279ms)
+✔ evidence projection exposes only known artifact IDs and not raw evidence (0.419823ms)
+✔ studio, dashboard and proof routes only expose allowlisted files (210.666023ms)
+ℹ tests 34
+ℹ suites 0
+ℹ pass 34
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1070.310654

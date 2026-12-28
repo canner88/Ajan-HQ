@@ -1,0 +1,48 @@
+✔ init repeat does not overwrite, read and mutations persist (440.945805ms)
+✔ lock prevents simultaneous writer (195.841691ms)
+✔ add validates arbitrary new local task, decision cannot claim (260.407429ms)
+✔ no observations means unknown tokens and cost, not zero (2.00326ms)
+✔ strict observation identity, bounded cumulative tokens, provider-reported cost (1.032697ms)
+✔ latest cumulative record per run only, stale separate from fresh (26.790378ms)
+✔ manager project priority is computed from open task records and proposals never apply (9.57393ms)
+✔ archive registry maps only exact resources: proof images, text and local demos (83.154293ms)
+✔ real HTTP observation updates in isolated queue, demo assets and restricted paths (472.030905ms)
+✔ role/kind mismatch denied (4.048359ms)
+✔ project scope denied (0.809138ms)
+✔ unknown dependency denied (0.417634ms)
+✔ P0 takes priority and resources locked (2.412541ms)
+✔ independent resource allowed, concurrency cap (1.876338ms)
+✔ wrong worker cannot claim (0.219733ms)
+✔ dependencies wait for independent quality gate (1.893184ms)
+✔ QA review locks resource until pass (0.473478ms)
+✔ failed review blocks (0.356982ms)
+✔ blocked can only resume on explicit evidence (0.444275ms)
+✔ owner decision never turns into executable work (1.010924ms)
+✔ decision hidden until prerequisite complete (0.743479ms)
+✔ audit detects changed event (0.352145ms)
+✔ immutable transforms do not change caller state (0.308619ms)
+✔ real seed Ebru P0 blocked, never claims deployment (3.988242ms)
+✔ worker blockage releases execution capacity (0.738751ms)
+✔ 10 actual skinned human models, original outfits and embedded texture data (123.975019ms)
+✔ human assets served with GLB MIME and no arbitrary directory access (73.363449ms)
+✔ desk and keycaps detect deep intersection and permit surface contact (1.369038ms)
+✔ walking respects wall, desk, chair, and doorway clearances (0.434569ms)
+✔ photograph-inspired materials are local valid WebP and routes allowlisted (54.693303ms)
+✔ ten roles, no invented work (5.056494ms)
+✔ claim reflects activity; review is not running (1.952684ms)
+✔ projection rejects corrupted audit (0.765442ms)
+✔ snapshot is compatible with local office protocol (0.554792ms)
+✔ real HTTP gateway is read-only, live and fails closed (265.16936ms)
+✔ six distinct room regions and every current task has a desk (1.275586ms)
+✔ actual room progress aggregates to true portfolio counts (0.497595ms)
+✔ meeting separates ready decisions from dependency-blocked decisions (0.603766ms)
+✔ evidence projection exposes only known artifact IDs and not raw evidence (1.348827ms)
+✔ studio, dashboard and proof routes only expose allowlisted files (212.006099ms)
+ℹ tests 40
+ℹ suites 0
+ℹ pass 40
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1006.109079

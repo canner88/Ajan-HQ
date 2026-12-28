@@ -1,0 +1,39 @@
+✔ init repeat does not overwrite, read and mutations persist (364.441597ms)
+✔ lock prevents simultaneous writer (140.094645ms)
+✔ add validates arbitrary new local task, decision cannot claim (266.029752ms)
+✔ role/kind mismatch denied (2.840217ms)
+✔ project scope denied (0.404736ms)
+✔ unknown dependency denied (0.330986ms)
+✔ P0 takes priority and resources locked (1.627409ms)
+✔ independent resource allowed, concurrency cap (1.068972ms)
+✔ wrong worker cannot claim (0.307561ms)
+✔ dependencies wait for independent quality gate (2.232256ms)
+✔ QA review locks resource until pass (0.744656ms)
+✔ failed review blocks (0.498237ms)
+✔ blocked can only resume on explicit evidence (0.712498ms)
+✔ owner decision never turns into executable work (0.71417ms)
+✔ decision hidden until prerequisite complete (0.415443ms)
+✔ audit detects changed event (0.325879ms)
+✔ immutable transforms do not change caller state (0.143826ms)
+✔ real seed Ebru P0 blocked, never claims deployment (2.097143ms)
+✔ worker blockage releases execution capacity (0.442112ms)
+✔ 10 actual skinned human models, original outfits and embedded texture data (53.251377ms)
+✔ human assets served with GLB MIME and no arbitrary directory access (68.746921ms)
+✔ ten roles, no invented work (3.551152ms)
+✔ claim reflects activity; review is not running (1.077154ms)
+✔ projection rejects corrupted audit (0.367711ms)
+✔ snapshot is compatible with local office protocol (0.398458ms)
+✔ real HTTP gateway is read-only, live and fails closed (215.178652ms)
+✔ six distinct room regions and every current task has a desk (1.256012ms)
+✔ actual room progress aggregates to true portfolio counts (0.270997ms)
+✔ meeting separates ready decisions from dependency-blocked decisions (0.324026ms)
+✔ evidence projection exposes only known artifact IDs and not raw evidence (0.263946ms)
+✔ studio, dashboard and proof routes only expose allowlisted files (189.547155ms)
+ℹ tests 31
+ℹ suites 0
+ℹ pass 31
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 870.052284

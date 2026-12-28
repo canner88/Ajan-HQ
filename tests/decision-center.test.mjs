@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,mkdtempSync,writeFileSync,rmSync} from 'node:fs';
+import {join} from 'node:path';
+import {tmpdir} from 'node:os';
+import {decisionCenter} from '../src/decision-center.mjs';
+import {projectState} from '../src/office-projection.mjs';
+import {createOfficeServer} from '../src/office-server.mjs';
+import {validateProviderEventFile,providerEventView} from '../src/v8-events.mjs';
+const state=JSON.parse(readFileSync(new URL('../portfolio-state.json',import.meta.url),'utf8'));
+const e=JSON.parse(readFileSync(new URL('../v8-events.json',import.meta.url),'utf8'));
+const p=projectState(state),provider=providerEventView(validateProviderEventFile(e,state));
+test('one card per task, actual QA, blocked and dependency-wait counts',()=>{const d=decisionCenter(p,provider);assert.equal(new Set(d.cards.map(x=>x.taskId)).size,d.cards.length);assert.equal(d.cards.length,p.counts.blocked+p.counts.review+state.tasks.filter(t=>t.status==='awaiting_owner'&&t.depends.every(x=>state.tasks.find(y=>y.id===x)?.status==='done')).length);assert.ok(d.cards.every(c=>c.applied===false));assert.equal(d.waiting.length+d.counts.approval,p.counts.awaiting_owner)});
+test('terminal provider event is not task completion, measured tokens are not fabricated',()=>{const d=decisionCenter(p,provider);const c=d.cards.find(x=>x.taskId==='hq-physika-manifest');assert.equal(c.kind,'provider');assert.equal(c.status,'blocked');assert.equal(c.provider.phase,'done');assert.equal(d.usage.inputTokens,118644);assert.equal(d.usage.cachedInputTokens,94514);assert.equal(d.usage.outputTokens,349);assert.deepEqual(d.usage.reportedCosts,{});assert.equal(decisionCenter(p,{runs:[]}).usage,null)});
+test('deterministic priority, no duplicate decision records',()=>{assert.deepEqual(decisionCenter(p,provider),decisionCenter(p,provider));const c=decisionCenter(p,provider).cards;assert.ok(c.every((x,i)=>i===0||x.priority>=c[i-1].priority))});
+test('actual read-only HTTP with state invalidation and static route',async t=>{const dir=mkdtempSync(join(tmpdir(),'hq-decisions-')),f=join(dir,'state.json'),events=join(dir,'events.json');writeFileSync(f,JSON.stringify(state));writeFileSync(events,JSON.stringify(e));const a=createOfficeServer({stateFile:f,providerEventFile:events,port:0});const port=await a.start();t.after(async()=>{await a.close();rmSync(dir,{recursive:true,force:true})});const url='http://127.0.0.1:'+port;const page=await fetch(url+'/decisions/');assert.equal(page.status,200);assert.match(await page.text(),/Karar Merkezi/);assert.equal((await fetch(url+'/decisions.js')).status,200);let r=await fetch(url+'/api/decisions');assert.equal(r.status,200);assert.ok((await r.json()).readonly);assert.equal((await fetch(url+'/api/decisions',{method:'POST'})).status,405);writeFileSync(f,'bad');assert.equal((await fetch(url+'/api/decisions')).status,503)});

@@ -1,0 +1,18 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync,rmSync,readFileSync,writeFileSync,readdirSync} from 'node:fs';
+import {join,dirname} from 'node:path';
+import {tmpdir} from 'node:os';
+import {spawn,spawnSync} from 'node:child_process';
+import {fileURLToPath} from 'node:url';
+import {validate} from '../src/core.mjs';
+const cli=join(dirname(dirname(fileURLToPath(import.meta.url))),'src','cli.mjs');
+const cmd=(p,...args)=>spawnSync(process.execPath,[cli,p,...args],{encoding:'utf8'});
+const read=p=>JSON.parse(readFileSync(p,'utf8'));
+const fixture=t=>{const d=mkdtempSync(join(tmpdir(),'hq-v10-p0-'));t.after(()=>rmSync(d,{recursive:true,force:true}));const p=join(d,'state.json');assert.equal(cmd(p,'init').status,0);return {d,p}};
+const rev=p=>JSON.parse(cmd(p,'revision').stdout).revision;
+const run=(p,...args)=>new Promise((resolve,reject)=>{const c=spawn(process.execPath,[cli,p,...args],{stdio:'ignore'});c.on('error',reject);c.on('exit',resolve)});
+test('optimistic revision rejects stale mutation without changing queue',t=>{const {p,d}=fixture(t);const r=rev(p);assert.equal(cmd(p,'claim','ops-review','product','--expect-revision='+r).status,0);assert.notEqual(rev(p),r);const before=readFileSync(p,'utf8');assert.notEqual(cmd(p,'handoff','ops-review','product','proof','--expect-revision='+r).status,0);assert.equal(readFileSync(p,'utf8'),before);assert.equal(cmd(p,'handoff','ops-review','product','proof','--expect-revision='+rev(p)).status,0);assert.ok(validate(read(p)));assert.deepEqual(readdirSync(d),['state.json'])});
+test('two concurrent claims for same revision, exactly one accepts',async t=>{const {p,d}=fixture(t);const r=rev(p);const a=['claim','ops-review','product','--expect-revision='+r];const codes=await Promise.all([run(p,...a),run(p,...a)]);assert.equal(codes.filter(c=>c===0).length,1);assert.equal(read(p).tasks.find(x=>x.id==='ops-review').status,'running');assert.ok(validate(read(p)));assert.deepEqual(readdirSync(d),['state.json'])});
+test('existing lock retained on failure, no automatic stale lock break',t=>{const {p}=fixture(t);writeFileSync(p+'.lock','old unknown writer');const prior=readFileSync(p,'utf8');assert.notEqual(cmd(p,'claim','ops-review','product').status,0);assert.equal(readFileSync(p,'utf8'),prior);assert.equal(readFileSync(p+'.lock','utf8'),'old unknown writer')});
+test('malformed token and duplicate revision flags stop without mutation',t=>{const {p}=fixture(t);const before=readFileSync(p,'utf8');assert.notEqual(cmd(p,'claim','ops-review','product','--expect-revision=bad').status,0);const r=rev(p);assert.notEqual(cmd(p,'claim','ops-review','product','--expect-revision='+r,'--expect-revision='+r).status,0);assert.equal(readFileSync(p,'utf8'),before)});
