@@ -1,0 +1,28 @@
+{
+  "FileVersion": 3,
+  "EngineAssociation": "5.9",
+  "Category": "Simulation",
+  "Description": "Ajan HQ native PC client (read-only local core)",
+  "Modules": [
+    {
+      "Name": "AjanHQ",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
+    }
+  ],
+  "DisableEnginePluginsByDefault": true,
+  "Plugins": [
+    {
+      "Enabled": false,
+      "Name": "ModelContextProtocol"
+    },
+    {
+      "Enabled": false,
+      "Name": "Fab"
+    },
+    {
+      "Enabled": true,
+      "Name": "Cascade"
+    }
+  ]
+}

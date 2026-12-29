@@ -1,0 +1,226 @@
+{
+  "passed": true,
+  "models": [
+    {
+      "id": "andre_casual",
+      "skeletal_asset": "/Game/Characters/DiversityWave2/AndreCasual/SK_AndreCasual.SK_AndreCasual",
+      "bones": 81,
+      "root": "Rig",
+      "height_cm": 180.68532003462315,
+      "textures": 9,
+      "bindings": [
+        {
+          "material": "/Game/Characters/DiversityWave2/AndreCasual/m007_head.m007_head",
+          "base": "m007_head_color",
+          "alpha": "opaque",
+          "normal": "m007_head_normal",
+          "roughness": "m007_head_rough"
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/AndreCasual/m007_body.m007_body",
+          "base": "m007_body_color",
+          "alpha": "opaque",
+          "normal": "m007_body_normal",
+          "roughness": "m007_body_rough"
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/AndreCasual/Shoes.Shoes",
+          "base": "m025_body_color",
+          "alpha": "opaque",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough"
+        }
+      ],
+      "saved": true
+    },
+    {
+      "id": "arjun_smart",
+      "skeletal_asset": "/Game/Characters/DiversityWave2/ArjunSmart/SK_ArjunSmart.SK_ArjunSmart",
+      "bones": 81,
+      "root": "Rig",
+      "height_cm": 181.0220150128007,
+      "textures": 7,
+      "bindings": [
+        {
+          "material": "/Game/Characters/DiversityWave2/ArjunSmart/m025_head.m025_head",
+          "base": "m025_head_color",
+          "alpha": "opaque",
+          "normal": "m025_head_normal",
+          "roughness": "m025_head_rough"
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/ArjunSmart/m025_body.m025_body",
+          "base": "m025_body_color",
+          "alpha": "opaque",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough"
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/ArjunSmart/Shoes.Shoes",
+          "base": "m025_body_color",
+          "alpha": "opaque",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough_tga"
+        }
+      ],
+      "saved": true
+    },
+    {
+      "id": "emma_casual",
+      "skeletal_asset": "/Game/Characters/DiversityWave2/EmmaCasual/SK_EmmaCasual.SK_EmmaCasual",
+      "bones": 81,
+      "root": "Rig",
+      "height_cm": 174.33474853634834,
+      "textures": 8,
+      "bindings": [
+        {
+          "material": "/Game/Characters/DiversityWave2/EmmaCasual/f001_head.f001_head",
+          "base": "f001_head_color",
+          "alpha": "opaque",
+          "normal": "f001_head_normal",
+          "roughness": "f001_head_rough"
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/EmmaCasual/f001_opacity.f001_opacity",
+          "base": "f001_opacity_color",
+          "alpha": "masked-provisional",
+          "normal": null,
+          "roughness": null
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/EmmaCasual/f001_body.f001_body",
+          "base": "f001_body_color",
+          "alpha": "opaque",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough"
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/EmmaCasual/Shoes.Shoes",
+          "base": "f001_body_color",
+          "alpha": "opaque",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough_tga"
+        }
+      ],
+      "saved": true
+    },
+    {
+      "id": "leo_smart",
+      "skeletal_asset": "/Game/Characters/DiversityWave2/LeoSmart/SK_LeoSmart.SK_LeoSmart",
+      "bones": 81,
+      "root": "Rig",
+      "height_cm": 182.08620096743107,
+      "textures": 10,
+      "bindings": [
+        {
+          "material": "/Game/Characters/DiversityWave2/LeoSmart/m013_head.m013_head",
+          "base": "m013_head_color",
+          "alpha": "opaque",
+          "normal": "m013_head_normal",
+          "roughness": "m013_head_rough"
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/LeoSmart/m013_opacity.m013_opacity",
+          "base": "m013_opacity_color",
+          "alpha": "masked-provisional",
+          "normal": null,
+          "roughness": null
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/LeoSmart/m013_body.m013_body",
+          "base": "m013_body_color",
+          "alpha": "opaque",
+          "normal": "m013_body_normal",
+          "roughness": "m013_body_rough"
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/LeoSmart/Shoes.Shoes",
+          "base": "m025_body_color",
+          "alpha": "opaque",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough"
+        }
+      ],
+      "saved": true
+    },
+    {
+      "id": "mei_casual",
+      "skeletal_asset": "/Game/Characters/DiversityWave2/MeiCasual/SK_MeiCasual.SK_MeiCasual",
+      "bones": 81,
+      "root": "Rig",
+      "height_cm": 174.33896496891975,
+      "textures": 10,
+      "bindings": [
+        {
+          "material": "/Game/Characters/DiversityWave2/MeiCasual/f003_head.f003_head",
+          "base": "f003_head_color",
+          "alpha": "opaque",
+          "normal": "f003_head_normal",
+          "roughness": "f003_head_rough"
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/MeiCasual/f003_opacity.f003_opacity",
+          "base": "f003_opacity_color",
+          "alpha": "masked-provisional",
+          "normal": null,
+          "roughness": null
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/MeiCasual/f003_body.f003_body",
+          "base": "f003_body_color",
+          "alpha": "opaque",
+          "normal": "f003_body_normal",
+          "roughness": "f003_body_rough"
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/MeiCasual/Shoes.Shoes",
+          "base": "f001_body_color",
+          "alpha": "opaque",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough"
+        }
+      ],
+      "saved": true
+    },
+    {
+      "id": "olivia_smart",
+      "skeletal_asset": "/Game/Characters/DiversityWave2/OliviaSmart/SK_OliviaSmart.SK_OliviaSmart",
+      "bones": 81,
+      "root": "Rig",
+      "height_cm": 174.3190167248249,
+      "textures": 10,
+      "bindings": [
+        {
+          "material": "/Game/Characters/DiversityWave2/OliviaSmart/f018_head.f018_head",
+          "base": "f018_head_color",
+          "alpha": "opaque",
+          "normal": "f018_head_normal",
+          "roughness": "f018_head_rough"
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/OliviaSmart/f018_opacity.f018_opacity",
+          "base": "f018_opacity_color",
+          "alpha": "masked-provisional",
+          "normal": null,
+          "roughness": null
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/OliviaSmart/f018_body.f018_body",
+          "base": "f018_body_color",
+          "alpha": "opaque",
+          "normal": "f018_body_normal",
+          "roughness": "f018_body_rough"
+        },
+        {
+          "material": "/Game/Characters/DiversityWave2/OliviaSmart/Shoes.Shoes",
+          "base": "f001_body_color",
+          "alpha": "opaque",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough"
+        }
+      ],
+      "saved": true
+    }
+  ],
+  "status": "Imported/numerical metadata only; shader/animation and visual QA still pending"
+}

@@ -1,0 +1,1340 @@
+{
+  "schema": "hq.character-diversity-wave2/1",
+  "rights": {
+    "source": "https://github.com/memoriesrohit/avatar-studio",
+    "commit": "2fd9ec82fbe1613d40ae38aadcca3f410725f740",
+    "license": "MIT, Microsoft 2020 and Avatar Studio 2026",
+    "notices": [
+      "AVATAR-STUDIO-LICENSE.txt",
+      "ROCKETBOX-NOTICES.md"
+    ]
+  },
+  "local_glbs_verified": 6,
+  "clean_native_candidates": 6,
+  "original_idle_candidates": 6,
+  "original_walk_candidates": 6,
+  "unreal_imported": 0,
+  "visual_acceptance": false,
+  "models": [
+    {
+      "id": "andre_casual",
+      "source": "andre_casual.glb",
+      "source_sha256": "5077db0548af41cafb0562f07fd66d696d0eb6945769a6e70d0a675f88b96219",
+      "upstream_sha256": "65c2dd49191505efe01546ff73dd98a0eada760059628612f1aa5e07785b2953",
+      "source_commit": "2fd9ec82fbe1613d40ae38aadcca3f410725f740",
+      "license": "MIT, Microsoft 2020 and Avatar Studio 2026",
+      "triangles": 7336,
+      "joints": 80,
+      "textures": 9,
+      "status": "clean Blender FBX roundtrip verified; Unreal import and visual acceptance pending",
+      "asset_name": "SK_AndreCasual",
+      "destination": "/Game/Characters/DiversityWave2/AndreCasual",
+      "fbx": "andre_casual/character.fbx",
+      "fbx_sha256": "20dcbaca2a46656a138042177e05c38190a0689f1c321f6c681b8ae7b34ba770",
+      "height_m": 1.80685,
+      "bounds_m": [
+        1.34823,
+        0.36221,
+        1.80685
+      ],
+      "skinned_meshes": 4,
+      "armatures": 1,
+      "bone_count": 80,
+      "material_plan": [
+        {
+          "name": "m007_head",
+          "base": "m007_head_color",
+          "normal": "m007_head_normal",
+          "roughness": "m007_head_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        },
+        {
+          "name": "m007_body",
+          "base": "m007_body_color",
+          "normal": "m007_body_normal",
+          "roughness": "m007_body_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        },
+        {
+          "name": "Shoes",
+          "base": "m025_body_color",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        }
+      ],
+      "decoded_textures": {
+        "m007_head_normal": {
+          "original_image_name": "m007_head_normal",
+          "file": "Textures/m007_head_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "1c5f7aa43e333b4af920edfcd10b5a2aef1a7ecc845e1c8f91de95906701036c",
+          "sha256": "a59709e637e644763a0a2041d03066366668304595274d5b1d59fdf139260f96"
+        },
+        "m007_head_color": {
+          "original_image_name": "m007_head_color",
+          "file": "Textures/m007_head_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1536,
+            1536
+          ],
+          "source_sha256": "b7c3e97e308bac29681f73eb17894d734707e5e6d555a10c14fe58fa386dae0a",
+          "sha256": "1e3838d5046e4db0fd34dcd0ffcffc863220df5810c2b82b031ae3860fc4b824"
+        },
+        "m007_head_rough": {
+          "original_image_name": "m007_head_rough",
+          "file": "Textures/m007_head_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "e213a04184f8241b0c342df476c9b4dfe004534e06967dc2e46c4b28d69a9d5f",
+          "sha256": "803c0b4118abd19a93f5f23e93c24bfaf888381ff1deb8b49c229aa69a277945"
+        },
+        "m007_body_normal": {
+          "original_image_name": "m007_body_normal",
+          "file": "Textures/m007_body_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "b01039b1f1faf20e261f98221900e0e817c2c53a0434b7a526696500e3ca8807",
+          "sha256": "de840dccd501cbb739443a28609607b7636b0b76764ce1fed2a032882ec5b4d7"
+        },
+        "m007_body_color": {
+          "original_image_name": "m007_body_color",
+          "file": "Textures/m007_body_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "fc2ff258c1ff9da1b5a798ecc0034c6f32c668a52245f5061b6f7e07ba75ad09",
+          "sha256": "32f2922f848646b1ec3e8fb44f3e808c7a9281ddfab0c418a626b7a6ac536ba9"
+        },
+        "m007_body_rough": {
+          "original_image_name": "m007_body_rough",
+          "file": "Textures/m007_body_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "ca7efd63b67d2235090826ffc055d70d5e8e70c6298525748ee5f83037211464",
+          "sha256": "0016352b696a45a6fd1c5db9eec7dee19988b366c155b7e4df0fdcd90c5444e5"
+        },
+        "m025_body_normal": {
+          "original_image_name": "m025_body_normal",
+          "file": "Textures/m025_body_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "4f69701350990cd1d0ed2e0a15ea56ecdef0418afa624e4410e2172ab352683a",
+          "sha256": "af1b44aba61000dac1fb23994ccfb67b842ae3e360d765f83133823aabe83704"
+        },
+        "m025_body_color": {
+          "original_image_name": "m025_body_color",
+          "file": "Textures/m025_body_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "4a5e2b8937e5f0dcd1aed56cc4944a1bac50a5e287dfee9bacc0c52fc1a0fb3a",
+          "sha256": "8f8cda7b1626bbd1998a743cb850c885e1f9cd21540d12a32a09ddce0f8419be"
+        },
+        "m025_body_rough": {
+          "original_image_name": "m025_body_rough",
+          "file": "Textures/m025_body_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "4ed1e1f7fbeecca22e6b6e13b9b39d067645165177a0710060b89685693c304e",
+          "sha256": "6a90de9a46d5e1ddda2b92da5006a3cea5cadbd6c48d2cb9d5784b05057fbb53"
+        }
+      },
+      "roundtrip_pass": true,
+      "original_walk": {
+        "source": "original-analytic-ik-v1",
+        "file": "andre_casual/andre_casual_OriginalWalk_InPlace.fbx",
+        "sha256": "3c94745ee314f8ecc1f346a4e45e4ae58c7bb2016359543886a07a5eab160d2d",
+        "report": "andre_casual/original-walk-roundtrip-report.json",
+        "cycle_m": 0.88,
+        "fps": 60,
+        "frame_count": 61,
+        "max_ankle_drift_m": 7.323424020544422e-07,
+        "max_pose_error_m": 7.149677696928762e-06,
+        "floor_m": [
+          0.01799968257546425,
+          0.018001437187194824
+        ],
+        "external_clip_frames": 0,
+        "roundtrip_pass": true,
+        "unreal_imported": false
+      },
+      "original_idle": {
+        "source": "original-standing-analytic-ik-v1",
+        "file": "andre_casual/andre_casual_OriginalStandingIdle.fbx",
+        "sha256": "67686cd8272db7d718cd2c264d86f2723183cefad514e23f1749b6d4a27bf057",
+        "report": "andre_casual/original-idle-roundtrip-report.json",
+        "duration_s": 4.0,
+        "fps": 30,
+        "frame_count": 121,
+        "max_ankle_drift_m": 0.0001354516071234797,
+        "max_pose_error_m": 6.919806950522582e-06,
+        "floor_m": [
+          0.017998527735471725,
+          0.018000798299908638
+        ],
+        "external_clip_frames": 0,
+        "roundtrip_pass": true,
+        "unreal_imported": false
+      }
+    },
+    {
+      "id": "arjun_smart",
+      "source": "arjun_smart.glb",
+      "source_sha256": "48008ecc2b5f6a63d15b0afee7aceb538695674d7488a7f577a44c45db20cd81",
+      "upstream_sha256": "1112221255e1da4da05b5200f314694c98e37988f00937048a5cea1327debd32",
+      "source_commit": "2fd9ec82fbe1613d40ae38aadcca3f410725f740",
+      "license": "MIT, Microsoft 2020 and Avatar Studio 2026",
+      "triangles": 7564,
+      "joints": 80,
+      "textures": 7,
+      "status": "clean Blender FBX roundtrip verified; Unreal import and visual acceptance pending",
+      "asset_name": "SK_ArjunSmart",
+      "destination": "/Game/Characters/DiversityWave2/ArjunSmart",
+      "fbx": "arjun_smart/character.fbx",
+      "fbx_sha256": "2ba16648564f2149b45a8b07d37421dbca34d5ff883291b48cc002bd5bab9e9b",
+      "height_m": 1.81022,
+      "bounds_m": [
+        1.34823,
+        0.33683,
+        1.81022
+      ],
+      "skinned_meshes": 4,
+      "armatures": 1,
+      "bone_count": 80,
+      "material_plan": [
+        {
+          "name": "m025_head",
+          "base": "m025_head_color",
+          "normal": "m025_head_normal",
+          "roughness": "m025_head_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        },
+        {
+          "name": "m025_body",
+          "base": "m025_body_color",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        },
+        {
+          "name": "Shoes",
+          "base": "m025_body_color",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough_tga",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        }
+      ],
+      "decoded_textures": {
+        "m025_head_normal": {
+          "original_image_name": "m025_head_normal",
+          "file": "Textures/m025_head_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "a98302b198a96ed09e22d7f6cc66ae3c57204f341796c74c955d147bdaa73495",
+          "sha256": "28d53eff4cf13c79617b15f28f5cf371a41edc102f01213a115f5912bd5eb37c"
+        },
+        "m025_head_color": {
+          "original_image_name": "m025_head_color",
+          "file": "Textures/m025_head_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1536,
+            1536
+          ],
+          "source_sha256": "a6d65f9fbfa6c01eaaa2541bf7c287c307723f1d4905b0c5fbd885f178808a39",
+          "sha256": "a56c1ee447fe34e0115d41747d7e2889234f8c492c7e17345d75e9997ae60d5b"
+        },
+        "m025_head_rough": {
+          "original_image_name": "m025_head_rough",
+          "file": "Textures/m025_head_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "993372ec8736a87a6c2ea33cba6060953f27e9d2820f408e85dd55d2c099d1e3",
+          "sha256": "0e565d37396474f391b06a30229dd4b781ae236743e6c2166be4b79fe0c27502"
+        },
+        "m025_body_normal": {
+          "original_image_name": "m025_body_normal",
+          "file": "Textures/m025_body_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "4f69701350990cd1d0ed2e0a15ea56ecdef0418afa624e4410e2172ab352683a",
+          "sha256": "af1b44aba61000dac1fb23994ccfb67b842ae3e360d765f83133823aabe83704"
+        },
+        "m025_body_color": {
+          "original_image_name": "m025_body_color",
+          "file": "Textures/m025_body_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "4a5e2b8937e5f0dcd1aed56cc4944a1bac50a5e287dfee9bacc0c52fc1a0fb3a",
+          "sha256": "8f8cda7b1626bbd1998a743cb850c885e1f9cd21540d12a32a09ddce0f8419be"
+        },
+        "m025_body_rough": {
+          "original_image_name": "m025_body_rough",
+          "file": "Textures/m025_body_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "4ed1e1f7fbeecca22e6b6e13b9b39d067645165177a0710060b89685693c304e",
+          "sha256": "6a90de9a46d5e1ddda2b92da5006a3cea5cadbd6c48d2cb9d5784b05057fbb53"
+        },
+        "m025_body_rough_tga": {
+          "original_image_name": "m025_body_rough.tga",
+          "file": "Textures/m025_body_rough_tga.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "4ed1e1f7fbeecca22e6b6e13b9b39d067645165177a0710060b89685693c304e",
+          "sha256": "6a90de9a46d5e1ddda2b92da5006a3cea5cadbd6c48d2cb9d5784b05057fbb53"
+        }
+      },
+      "roundtrip_pass": true,
+      "original_walk": {
+        "source": "original-analytic-ik-v1",
+        "file": "arjun_smart/arjun_smart_OriginalWalk_InPlace.fbx",
+        "sha256": "4ac4af4c996f4cbd09b3fbd2d274fddc2ad69cd30a8724d284154614216bc64d",
+        "report": "arjun_smart/original-walk-roundtrip-report.json",
+        "cycle_m": 0.88,
+        "fps": 60,
+        "frame_count": 61,
+        "max_ankle_drift_m": 3.3118327461001407e-07,
+        "max_pose_error_m": 7.499017929898616e-06,
+        "floor_m": [
+          0.017999030649662018,
+          0.018001392483711243
+        ],
+        "external_clip_frames": 0,
+        "roundtrip_pass": true,
+        "unreal_imported": false
+      },
+      "original_idle": {
+        "source": "original-standing-analytic-ik-v1",
+        "file": "arjun_smart/arjun_smart_OriginalStandingIdle.fbx",
+        "sha256": "46f20ae81cdbd43835fdd3bcb4f522f647913650ae5ed08a046809ab91e3639a",
+        "report": "arjun_smart/original-idle-roundtrip-report.json",
+        "duration_s": 4.0,
+        "fps": 30,
+        "frame_count": 121,
+        "max_ankle_drift_m": 0.00013555603333876125,
+        "max_pose_error_m": 7.3013639485907345e-06,
+        "floor_m": [
+          0.01799825020134449,
+          0.018000787124037743
+        ],
+        "external_clip_frames": 0,
+        "roundtrip_pass": true,
+        "unreal_imported": false
+      }
+    },
+    {
+      "id": "emma_casual",
+      "source": "emma_casual.glb",
+      "source_sha256": "6057848309d174d6e21c40ebd947d013bb5e607eba5b584582a8587919857cb8",
+      "upstream_sha256": "dc825893bdb47fa25fe3017ab0c923018b57003a7d734a5206366fb95036769a",
+      "source_commit": "2fd9ec82fbe1613d40ae38aadcca3f410725f740",
+      "license": "MIT, Microsoft 2020 and Avatar Studio 2026",
+      "triangles": 9170,
+      "joints": 80,
+      "textures": 8,
+      "status": "clean Blender FBX roundtrip verified; Unreal import and visual acceptance pending",
+      "asset_name": "SK_EmmaCasual",
+      "destination": "/Game/Characters/DiversityWave2/EmmaCasual",
+      "fbx": "emma_casual/character.fbx",
+      "fbx_sha256": "89c97be4bd3ab8e6ae9c063806856bc60132c28d29477cb2f30b022d05286058",
+      "height_m": 1.74335,
+      "bounds_m": [
+        1.21724,
+        0.37613,
+        1.74335
+      ],
+      "skinned_meshes": 5,
+      "armatures": 1,
+      "bone_count": 80,
+      "material_plan": [
+        {
+          "name": "f001_head",
+          "base": "f001_head_color",
+          "normal": "f001_head_normal",
+          "roughness": "f001_head_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        },
+        {
+          "name": "f001_opacity",
+          "base": "f001_opacity_color",
+          "normal": null,
+          "roughness": null,
+          "alpha_mode": "BLEND",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 0.6000000238418579,
+          "metallic_factor": 0
+        },
+        {
+          "name": "f001_body",
+          "base": "f001_body_color",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        },
+        {
+          "name": "Shoes",
+          "base": "f001_body_color",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough_tga",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        }
+      ],
+      "decoded_textures": {
+        "f001_head_normal": {
+          "original_image_name": "f001_head_normal",
+          "file": "Textures/f001_head_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "5633da8b95674f4b5877cd461e1c2616dd98b5744619b41fe2e623b0f99ce2b2",
+          "sha256": "ce071801390d02806c4909b1fb4eb68d1c425bc5e7c52b1cd190aaeecdd752d7"
+        },
+        "f001_head_color": {
+          "original_image_name": "f001_head_color",
+          "file": "Textures/f001_head_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1536,
+            1536
+          ],
+          "source_sha256": "74f9b9dcedcc91d3cce13ab5df0bd0e5601ea849c901446a5fa5cc3d7832359e",
+          "sha256": "a87f32810a125d84ac3bdc36117567c772caab9874c456c8cc6978dc7e576d14"
+        },
+        "f001_head_rough": {
+          "original_image_name": "f001_head_rough",
+          "file": "Textures/f001_head_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "4bbeef002526e76f9a43b98391e95e9412d7027496cfb072218545889c190374",
+          "sha256": "d8e5b914a660faec1ff52ee0083b8aae1706a69c5537c686d0eb5f1e1e5d5d45"
+        },
+        "f001_opacity_color": {
+          "original_image_name": "f001_opacity_color",
+          "file": "Textures/f001_opacity_color.png",
+          "mode": "RGBA",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "6cf9227589bf34ab915cbda9e3624d0321452837b65d314b7d6479ee7695b3b8",
+          "sha256": "2d52819ca9244575ded1401535c214aba95e76964bddd3b9d730099127f88da9"
+        },
+        "f001_body_normal": {
+          "original_image_name": "f001_body_normal",
+          "file": "Textures/f001_body_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "15e4db3c358ecac607e6e779e1a07267a633fd9f57675bf8bcee5226e10d8df6",
+          "sha256": "00c359eb1ad38483ea4a7a85ca0c33ea12dbfcaa0da7cef498142893122cb361"
+        },
+        "f001_body_color": {
+          "original_image_name": "f001_body_color",
+          "file": "Textures/f001_body_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "a771b10a0c1c51663f5bb2c13fb114cbac888afa76e1286a2f9ab8061e0f61e6",
+          "sha256": "bd683227fee66e49d7b2e6ba3914bf505fc2c863fe9e2534aeb04d938f4afce1"
+        },
+        "f001_body_rough": {
+          "original_image_name": "f001_body_rough",
+          "file": "Textures/f001_body_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "62ba9619721137a1989e01d1958cb6bf5e634f453a1e2d0d1b7dd1f2ae2825dc",
+          "sha256": "e8edaeb890afa059b8f941c2b5ce99da4f8231e2e1a4e085b213f0c946f4adfe"
+        },
+        "f001_body_rough_tga": {
+          "original_image_name": "f001_body_rough.tga",
+          "file": "Textures/f001_body_rough_tga.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "62ba9619721137a1989e01d1958cb6bf5e634f453a1e2d0d1b7dd1f2ae2825dc",
+          "sha256": "e8edaeb890afa059b8f941c2b5ce99da4f8231e2e1a4e085b213f0c946f4adfe"
+        }
+      },
+      "roundtrip_pass": true,
+      "original_walk": {
+        "source": "original-analytic-ik-v1",
+        "file": "emma_casual/emma_casual_OriginalWalk_InPlace.fbx",
+        "sha256": "15e253b690c962a7f7e70972c3c2d620c1880471c07f62b775d612ecd9ca1b2b",
+        "report": "emma_casual/original-walk-roundtrip-report.json",
+        "cycle_m": 0.88,
+        "fps": 60,
+        "frame_count": 61,
+        "max_ankle_drift_m": 0.005105488220850718,
+        "max_pose_error_m": 7.489330879821549e-06,
+        "floor_m": [
+          0.017998699098825455,
+          0.01800129935145378
+        ],
+        "external_clip_frames": 0,
+        "roundtrip_pass": true,
+        "unreal_imported": false
+      },
+      "original_idle": {
+        "source": "original-standing-analytic-ik-v1",
+        "file": "emma_casual/emma_casual_OriginalStandingIdle.fbx",
+        "sha256": "e127085b0f7bc982f9738bfdbf6de3f84f7043c5d5541c8e2fa02448a49d0e0d",
+        "report": "emma_casual/original-idle-roundtrip-report.json",
+        "duration_s": 4.0,
+        "fps": 30,
+        "frame_count": 121,
+        "max_ankle_drift_m": 8.966029340422009e-05,
+        "max_pose_error_m": 7.1824005131388945e-06,
+        "floor_m": [
+          0.017999861389398575,
+          0.018000537529587746
+        ],
+        "external_clip_frames": 0,
+        "roundtrip_pass": true,
+        "unreal_imported": false
+      }
+    },
+    {
+      "id": "leo_smart",
+      "source": "leo_smart.glb",
+      "source_sha256": "697114448db4782f35f4939240e2472451a262e72aa760f865e976dd8a847880",
+      "upstream_sha256": "1b2075abd34048d3f3d63427996e08b4ce27a7628170a87cc65d8530abf8f015",
+      "source_commit": "2fd9ec82fbe1613d40ae38aadcca3f410725f740",
+      "license": "MIT, Microsoft 2020 and Avatar Studio 2026",
+      "triangles": 8202,
+      "joints": 80,
+      "textures": 10,
+      "status": "clean Blender FBX roundtrip verified; Unreal import and visual acceptance pending",
+      "asset_name": "SK_LeoSmart",
+      "destination": "/Game/Characters/DiversityWave2/LeoSmart",
+      "fbx": "leo_smart/character.fbx",
+      "fbx_sha256": "129e3c3c599b2a1003da4f97fc2284d590a5b6ae02a175a7af3d1096e0eaf3fb",
+      "height_m": 1.82086,
+      "bounds_m": [
+        1.34823,
+        0.3468,
+        1.82086
+      ],
+      "skinned_meshes": 5,
+      "armatures": 1,
+      "bone_count": 80,
+      "material_plan": [
+        {
+          "name": "m013_head",
+          "base": "m013_head_color",
+          "normal": "m013_head_normal",
+          "roughness": "m013_head_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        },
+        {
+          "name": "m013_opacity",
+          "base": "m013_opacity_color",
+          "normal": null,
+          "roughness": null,
+          "alpha_mode": "BLEND",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 0.6000000238418579,
+          "metallic_factor": 0
+        },
+        {
+          "name": "m013_body",
+          "base": "m013_body_color",
+          "normal": "m013_body_normal",
+          "roughness": "m013_body_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        },
+        {
+          "name": "Shoes",
+          "base": "m025_body_color",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        }
+      ],
+      "decoded_textures": {
+        "m013_head_normal": {
+          "original_image_name": "m013_head_normal",
+          "file": "Textures/m013_head_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "75649166ce0bec5c4db1c5efb0e1fbe099a68b17363866aa66cce3c54cd1139d",
+          "sha256": "6101fbdb89de9302ac047aacd2d83407d376ad4d9a9c0bfb2e5089daa0d64088"
+        },
+        "m013_head_color": {
+          "original_image_name": "m013_head_color",
+          "file": "Textures/m013_head_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1536,
+            1536
+          ],
+          "source_sha256": "0e121a44fe645982cbe23e6b2180727a66eee863b84f9b0e37935b31987f9fb3",
+          "sha256": "6ed588d25f4ad45184fa4bfc537cbb5b36403c9eb0504c6bf1a4e6b230ce9913"
+        },
+        "m013_head_rough": {
+          "original_image_name": "m013_head_rough",
+          "file": "Textures/m013_head_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "405568c4d619390052319a1c080b2eac9ab1c5f8f62f9a62dbc0768e18cd64a1",
+          "sha256": "112d924399bc728ecfaec70304d561cba42ea5118fab17ee36c1f7cee7607716"
+        },
+        "m013_opacity_color": {
+          "original_image_name": "m013_opacity_color",
+          "file": "Textures/m013_opacity_color.png",
+          "mode": "RGBA",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "8e50217f8ee47f0588b7f00c10b72b8cfdf1c3c9aee55e8daa35b92d925e855e",
+          "sha256": "c4750271d804400693b5e0c95b1cee282a262f036f48a3deb745799d606b9a7f"
+        },
+        "m013_body_normal": {
+          "original_image_name": "m013_body_normal",
+          "file": "Textures/m013_body_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "1a9303807271fd6bacb7386cdc84e7afd3322765c06d2acf2320ada0d73b3d53",
+          "sha256": "1f0a76f827b74b54e00822b0ec77f1ffcee7a1298d6bdafabe31111cc5df5576"
+        },
+        "m013_body_color": {
+          "original_image_name": "m013_body_color",
+          "file": "Textures/m013_body_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "a141c42471e92bfc9fb9c3eb21d24730ba5a6c21d3af39715600f452194d78e7",
+          "sha256": "aae99b405a91d078444f8b43cca8f4f68a3c67b6e75c6a59d4aad8426840ae3a"
+        },
+        "m013_body_rough": {
+          "original_image_name": "m013_body_rough",
+          "file": "Textures/m013_body_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "dc4a6b27b177260cccc266defa6688ea5fbe38b27a28f8f560cdbe0888bd8f4d",
+          "sha256": "96017b77be434f23d30448ef2ddbfd2a581c36f8b09c55463ebca9d79ce24db6"
+        },
+        "m025_body_normal": {
+          "original_image_name": "m025_body_normal",
+          "file": "Textures/m025_body_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "4f69701350990cd1d0ed2e0a15ea56ecdef0418afa624e4410e2172ab352683a",
+          "sha256": "af1b44aba61000dac1fb23994ccfb67b842ae3e360d765f83133823aabe83704"
+        },
+        "m025_body_color": {
+          "original_image_name": "m025_body_color",
+          "file": "Textures/m025_body_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "4a5e2b8937e5f0dcd1aed56cc4944a1bac50a5e287dfee9bacc0c52fc1a0fb3a",
+          "sha256": "8f8cda7b1626bbd1998a743cb850c885e1f9cd21540d12a32a09ddce0f8419be"
+        },
+        "m025_body_rough": {
+          "original_image_name": "m025_body_rough",
+          "file": "Textures/m025_body_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "4ed1e1f7fbeecca22e6b6e13b9b39d067645165177a0710060b89685693c304e",
+          "sha256": "6a90de9a46d5e1ddda2b92da5006a3cea5cadbd6c48d2cb9d5784b05057fbb53"
+        }
+      },
+      "roundtrip_pass": true,
+      "original_walk": {
+        "source": "original-analytic-ik-v1",
+        "file": "leo_smart/leo_smart_OriginalWalk_InPlace.fbx",
+        "sha256": "90bfa6fea13448b114a60e315fba4556e2262955864c11f739b3563fc52b441e",
+        "report": "leo_smart/original-walk-roundtrip-report.json",
+        "cycle_m": 0.88,
+        "fps": 60,
+        "frame_count": 61,
+        "max_ankle_drift_m": 6.140867867820976e-07,
+        "max_pose_error_m": 7.392426307201146e-06,
+        "floor_m": [
+          0.017999228090047836,
+          0.018001751974225044
+        ],
+        "external_clip_frames": 0,
+        "roundtrip_pass": true,
+        "unreal_imported": false
+      },
+      "original_idle": {
+        "source": "original-standing-analytic-ik-v1",
+        "file": "leo_smart/leo_smart_OriginalStandingIdle.fbx",
+        "sha256": "0d4b78760e9857fdb764857535674e6609bf75cbd1beb3518f977f3942d7a3be",
+        "report": "leo_smart/original-idle-roundtrip-report.json",
+        "duration_s": 4.0,
+        "fps": 30,
+        "frame_count": 121,
+        "max_ankle_drift_m": 0.00013542176305261934,
+        "max_pose_error_m": 6.936191425689009e-06,
+        "floor_m": [
+          0.01799844764173031,
+          0.018000608310103416
+        ],
+        "external_clip_frames": 0,
+        "roundtrip_pass": true,
+        "unreal_imported": false
+      }
+    },
+    {
+      "id": "mei_casual",
+      "source": "mei_casual.glb",
+      "source_sha256": "e299b5d25b16cca6b27dc529839370c15e434a6e2d3e7c16d186be572dc01cda",
+      "upstream_sha256": "8f4a07abd526c5bbd06ecedeea939ef493d513deeb49861d26b59a6ab5ae4e36",
+      "source_commit": "2fd9ec82fbe1613d40ae38aadcca3f410725f740",
+      "license": "MIT, Microsoft 2020 and Avatar Studio 2026",
+      "triangles": 9648,
+      "joints": 80,
+      "textures": 10,
+      "status": "clean Blender FBX roundtrip verified; Unreal import and visual acceptance pending",
+      "asset_name": "SK_MeiCasual",
+      "destination": "/Game/Characters/DiversityWave2/MeiCasual",
+      "fbx": "mei_casual/character.fbx",
+      "fbx_sha256": "02abb5c779957d00a55022036da442f77dba0e31bc84d244a26ed6248c371ce7",
+      "height_m": 1.74339,
+      "bounds_m": [
+        1.21724,
+        0.3276,
+        1.74339
+      ],
+      "skinned_meshes": 5,
+      "armatures": 1,
+      "bone_count": 80,
+      "material_plan": [
+        {
+          "name": "f003_head",
+          "base": "f003_head_color",
+          "normal": "f003_head_normal",
+          "roughness": "f003_head_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        },
+        {
+          "name": "f003_opacity",
+          "base": "f003_opacity_color",
+          "normal": null,
+          "roughness": null,
+          "alpha_mode": "BLEND",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 0.6000000238418579,
+          "metallic_factor": 0
+        },
+        {
+          "name": "f003_body",
+          "base": "f003_body_color",
+          "normal": "f003_body_normal",
+          "roughness": "f003_body_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        },
+        {
+          "name": "Shoes",
+          "base": "f001_body_color",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        }
+      ],
+      "decoded_textures": {
+        "f003_head_normal": {
+          "original_image_name": "f003_head_normal",
+          "file": "Textures/f003_head_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "55dab377548c892548e5ff9bd9e8efdafa6c87886d89399ff411790bec32b41d",
+          "sha256": "0594feeea268337b372fbc591acd096854f8d725426c241884774d9318a59cb4"
+        },
+        "f003_head_color": {
+          "original_image_name": "f003_head_color",
+          "file": "Textures/f003_head_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1536,
+            1536
+          ],
+          "source_sha256": "1242c5d4160441d4d3effccc111c09856cfcc66f2e75b7c94301178c3dc7382f",
+          "sha256": "224b43fa395ec9572edf0415784e5d89141dfc6b7d3a23467d73a4a0c0825a3f"
+        },
+        "f003_head_rough": {
+          "original_image_name": "f003_head_rough",
+          "file": "Textures/f003_head_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "5dbc861c87140cf018ac834ef15b6d6419c66cf28735141019176a9f2809b75c",
+          "sha256": "06e2f84be070af43c4a37f4c769cbf460f211ada838ed89cf2aff927c05ec595"
+        },
+        "f003_opacity_color": {
+          "original_image_name": "f003_opacity_color",
+          "file": "Textures/f003_opacity_color.png",
+          "mode": "RGBA",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "acea831f32a24fcfd235ff1fb920dee7485f8716b5d19ac07a572ac4f39270b8",
+          "sha256": "019f418fbf435b4466d0a33891b94bcb2e0d55c4ffeefaf32972dc0e8c1a2be4"
+        },
+        "f003_body_normal": {
+          "original_image_name": "f003_body_normal",
+          "file": "Textures/f003_body_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "bfa04ce5e89a21b386931607bf4cf56c6e127f6662f2c8c4ac2d9f6de670ba98",
+          "sha256": "d12fd2912282dd3ab7071be4f4c4117ee9bf9c07a7597779e67204e1ae2f0cc3"
+        },
+        "f003_body_color": {
+          "original_image_name": "f003_body_color",
+          "file": "Textures/f003_body_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "b54ea9e61fdf23d7fac60cc58ade4b92efe3aff0ed3771be826c32ab97a4505e",
+          "sha256": "949ac03f225aad8a5639947c4d314d4129ef5a493af8e2dbc735be359169da62"
+        },
+        "f003_body_rough": {
+          "original_image_name": "f003_body_rough",
+          "file": "Textures/f003_body_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "a8de17ce5091c26042ed68d18a29d88c32484e79f83dd4221ffa7a9b9d6a6c7f",
+          "sha256": "15a44fb1fcff9d8f5e157b4fcd2e0ce1d6eaf53657a7c2b13323077f985af5a2"
+        },
+        "f001_body_normal": {
+          "original_image_name": "f001_body_normal",
+          "file": "Textures/f001_body_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "15e4db3c358ecac607e6e779e1a07267a633fd9f57675bf8bcee5226e10d8df6",
+          "sha256": "00c359eb1ad38483ea4a7a85ca0c33ea12dbfcaa0da7cef498142893122cb361"
+        },
+        "f001_body_color": {
+          "original_image_name": "f001_body_color",
+          "file": "Textures/f001_body_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "a771b10a0c1c51663f5bb2c13fb114cbac888afa76e1286a2f9ab8061e0f61e6",
+          "sha256": "bd683227fee66e49d7b2e6ba3914bf505fc2c863fe9e2534aeb04d938f4afce1"
+        },
+        "f001_body_rough": {
+          "original_image_name": "f001_body_rough",
+          "file": "Textures/f001_body_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "62ba9619721137a1989e01d1958cb6bf5e634f453a1e2d0d1b7dd1f2ae2825dc",
+          "sha256": "e8edaeb890afa059b8f941c2b5ce99da4f8231e2e1a4e085b213f0c946f4adfe"
+        }
+      },
+      "roundtrip_pass": true,
+      "original_walk": {
+        "source": "original-analytic-ik-v1",
+        "file": "mei_casual/mei_casual_OriginalWalk_InPlace.fbx",
+        "sha256": "67231be3687f0ff4e8200817376fd432e10483a22bb4963af110c56e0ae43cc4",
+        "report": "mei_casual/original-walk-roundtrip-report.json",
+        "cycle_m": 0.88,
+        "fps": 60,
+        "frame_count": 61,
+        "max_ankle_drift_m": 0.005105502883593321,
+        "max_pose_error_m": 7.70832330014243e-06,
+        "floor_m": [
+          0.01799790747463703,
+          0.018000630661845207
+        ],
+        "external_clip_frames": 0,
+        "roundtrip_pass": true,
+        "unreal_imported": false
+      },
+      "original_idle": {
+        "source": "original-standing-analytic-ik-v1",
+        "file": "mei_casual/mei_casual_OriginalStandingIdle.fbx",
+        "sha256": "6e629e5d38c4eeb94673fbf34142443259b7aad0753ad4385b583a891dc2b456",
+        "report": "mei_casual/original-idle-roundtrip-report.json",
+        "duration_s": 4.0,
+        "fps": 30,
+        "frame_count": 121,
+        "max_ankle_drift_m": 8.974997034442765e-05,
+        "max_pose_error_m": 7.341254269631085e-06,
+        "floor_m": [
+          0.01799946278333664,
+          0.01800047792494297
+        ],
+        "external_clip_frames": 0,
+        "roundtrip_pass": true,
+        "unreal_imported": false
+      }
+    },
+    {
+      "id": "olivia_smart",
+      "source": "olivia_smart.glb",
+      "source_sha256": "24acb61efa6a02773f8726f6c9dee26678dfd4539562f7e2e57ffd212100498c",
+      "upstream_sha256": "fbb6e8319d4a6eb04f152b6d51fc10870222490ed78ceb67d63ab2e2425097f5",
+      "source_commit": "2fd9ec82fbe1613d40ae38aadcca3f410725f740",
+      "license": "MIT, Microsoft 2020 and Avatar Studio 2026",
+      "triangles": 10270,
+      "joints": 80,
+      "textures": 10,
+      "status": "clean Blender FBX roundtrip verified; Unreal import and visual acceptance pending",
+      "asset_name": "SK_OliviaSmart",
+      "destination": "/Game/Characters/DiversityWave2/OliviaSmart",
+      "fbx": "olivia_smart/character.fbx",
+      "fbx_sha256": "24f3184104368710e42d2cf8e91b9f3cf6a4ee4e20d258a06a2e5576476539da",
+      "height_m": 1.74319,
+      "bounds_m": [
+        1.21724,
+        0.37399,
+        1.74319
+      ],
+      "skinned_meshes": 5,
+      "armatures": 1,
+      "bone_count": 80,
+      "material_plan": [
+        {
+          "name": "f018_head",
+          "base": "f018_head_color",
+          "normal": "f018_head_normal",
+          "roughness": "f018_head_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        },
+        {
+          "name": "f018_opacity",
+          "base": "f018_opacity_color",
+          "normal": null,
+          "roughness": null,
+          "alpha_mode": "BLEND",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 0.6000000238418579,
+          "metallic_factor": 0
+        },
+        {
+          "name": "f018_body",
+          "base": "f018_body_color",
+          "normal": "f018_body_normal",
+          "roughness": "f018_body_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        },
+        {
+          "name": "Shoes",
+          "base": "f001_body_color",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough",
+          "alpha_mode": "OPAQUE",
+          "base_factor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "roughness_factor": 1,
+          "metallic_factor": 0
+        }
+      ],
+      "decoded_textures": {
+        "f018_head_normal": {
+          "original_image_name": "f018_head_normal",
+          "file": "Textures/f018_head_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "71e51158d33f9b16e4d2013a5b3ce0e51c1a6257b33c8ff155bd57e5847b9d26",
+          "sha256": "defd4ffc12a63d00366e0e5e3a322659ad3805ef233d610517c043cdbc343ac2"
+        },
+        "f018_head_color": {
+          "original_image_name": "f018_head_color",
+          "file": "Textures/f018_head_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1536,
+            1536
+          ],
+          "source_sha256": "5a8497de4c2bacd183ae3a27d670882f5ad296b4157e488e8df841c969f14b9d",
+          "sha256": "6fb464785da02269e0d16eea621b7b7450da42481fce3b45dc9a854ec6b88416"
+        },
+        "f018_head_rough": {
+          "original_image_name": "f018_head_rough",
+          "file": "Textures/f018_head_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "6d530edfb62e6dbd4b99da09ea61f8c4f1711256f28c3a768465a7b3c3a5e50b",
+          "sha256": "0162b70305df1ec6816437922c0d6898aa2bbde4a0660fee099efd1aa09f4fa1"
+        },
+        "f018_opacity_color": {
+          "original_image_name": "f018_opacity_color",
+          "file": "Textures/f018_opacity_color.png",
+          "mode": "RGBA",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "f4537295433c419ef18209e63b9e302430200da9b5755381da3bdcb09b51c3e5",
+          "sha256": "3b0f33c15d2163c3343aaec577927bf9b240c26b3f799c2c73091fb882392c68"
+        },
+        "f018_body_normal": {
+          "original_image_name": "f018_body_normal",
+          "file": "Textures/f018_body_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "4f5028f543e49f9086b16771b0a72193fc25e7e556686b137ce889a7ba706015",
+          "sha256": "3fbc6ae7b5612ef093b4b54f9b5196e80ab0baa5b75f1cbccf42154265003f7e"
+        },
+        "f018_body_color": {
+          "original_image_name": "f018_body_color",
+          "file": "Textures/f018_body_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "35876f11ed1c8639df075663ad7f36eb46ce26bc03069be2e2e7f1749b9478f2",
+          "sha256": "0220414504e4638b7059f989ce0418d01e28bac9a0cf87bf89f68b393e55cb89"
+        },
+        "f018_body_rough": {
+          "original_image_name": "f018_body_rough",
+          "file": "Textures/f018_body_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "456a69d8a396037664a6bfa95a6ec129eb670004396d621ffad4cafbb696764a",
+          "sha256": "9bbb434b6924192d1e4f52af3b4591c52dbe07b96575c7b482eeedef5e3d0178"
+        },
+        "f001_body_normal": {
+          "original_image_name": "f001_body_normal",
+          "file": "Textures/f001_body_normal.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "15e4db3c358ecac607e6e779e1a07267a633fd9f57675bf8bcee5226e10d8df6",
+          "sha256": "00c359eb1ad38483ea4a7a85ca0c33ea12dbfcaa0da7cef498142893122cb361"
+        },
+        "f001_body_color": {
+          "original_image_name": "f001_body_color",
+          "file": "Textures/f001_body_color.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "a771b10a0c1c51663f5bb2c13fb114cbac888afa76e1286a2f9ab8061e0f61e6",
+          "sha256": "bd683227fee66e49d7b2e6ba3914bf505fc2c863fe9e2534aeb04d938f4afce1"
+        },
+        "f001_body_rough": {
+          "original_image_name": "f001_body_rough",
+          "file": "Textures/f001_body_rough.png",
+          "mode": "RGB",
+          "dimensions": [
+            1024,
+            1024
+          ],
+          "source_sha256": "62ba9619721137a1989e01d1958cb6bf5e634f453a1e2d0d1b7dd1f2ae2825dc",
+          "sha256": "e8edaeb890afa059b8f941c2b5ce99da4f8231e2e1a4e085b213f0c946f4adfe"
+        }
+      },
+      "roundtrip_pass": true,
+      "original_walk": {
+        "source": "original-analytic-ik-v1",
+        "file": "olivia_smart/olivia_smart_OriginalWalk_InPlace.fbx",
+        "sha256": "a3fa0d5e15c5720a7237654f6bdfc5f1eb1b5d144183c3441df49d04ebaea259",
+        "report": "olivia_smart/original-walk-roundtrip-report.json",
+        "cycle_m": 0.88,
+        "fps": 60,
+        "frame_count": 61,
+        "max_ankle_drift_m": 0.005105488220850718,
+        "max_pose_error_m": 7.489330879821549e-06,
+        "floor_m": [
+          0.017998699098825455,
+          0.01800129935145378
+        ],
+        "external_clip_frames": 0,
+        "roundtrip_pass": true,
+        "unreal_imported": false
+      },
+      "original_idle": {
+        "source": "original-standing-analytic-ik-v1",
+        "file": "olivia_smart/olivia_smart_OriginalStandingIdle.fbx",
+        "sha256": "df180674f1b36073989440f1c0f1e1f9181461d769bdc542b8b30929acc406fa",
+        "report": "olivia_smart/original-idle-roundtrip-report.json",
+        "duration_s": 4.0,
+        "fps": 30,
+        "frame_count": 121,
+        "max_ankle_drift_m": 8.966029340422009e-05,
+        "max_pose_error_m": 7.1824005131388945e-06,
+        "floor_m": [
+          0.017999861389398575,
+          0.018000537529587746
+        ],
+        "external_clip_frames": 0,
+        "roundtrip_pass": true,
+        "unreal_imported": false
+      }
+    }
+  ]
+}

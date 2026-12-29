@@ -1,0 +1,322 @@
+{
+  "schema": "hq.office-furniture-reopen.v1",
+  "mesh_count": 5,
+  "meshes": [
+    {
+      "name": "SM_HQ_ErgoChair",
+      "asset_path": "/Game/Office/FurnitureV1/SM_HQ_ErgoChair.SM_HQ_ErgoChair",
+      "loaded": true,
+      "source_sha_ok": true,
+      "bounds_cm": [
+        [
+          -34.06255340576172,
+          -30.675945281982422,
+          -47.999996185302734
+        ],
+        [
+          31.39999771118164,
+          30.67594337463379,
+          61.63147735595703
+        ]
+      ],
+      "expected_cm": [
+        [
+          -34.0625524520874,
+          -30.675944685935974,
+          -47.999995946884155
+        ],
+        [
+          31.39999806880951,
+          30.675944685935974,
+          61.63147687911987
+        ]
+      ],
+      "max_bound_error_cm": 1.3113021850585938e-06,
+      "origin_relative_to_bounds_cm": [
+        34.06255340576172,
+        30.675945281982422,
+        47.999996185302734
+      ],
+      "slot_names": [
+        {
+          "slot": "M_HQ_Nylon",
+          "material": "M_HQ_Nylon",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_Nylon.M_HQ_Nylon"
+        },
+        {
+          "slot": "M_HQ_CharcoalFabric",
+          "material": "M_HQ_CharcoalFabric",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_CharcoalFabric.M_HQ_CharcoalFabric"
+        },
+        {
+          "slot": "M_HQ_BreathableMesh",
+          "material": "M_HQ_BreathableMesh",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_BreathableMesh.M_HQ_BreathableMesh"
+        },
+        {
+          "slot": "M_HQ_PowderCoat",
+          "material": "M_HQ_PowderCoat",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_PowderCoat.M_HQ_PowderCoat"
+        },
+        {
+          "slot": "M_HQ_BrushedAlloy",
+          "material": "M_HQ_BrushedAlloy",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_BrushedAlloy.M_HQ_BrushedAlloy"
+        },
+        {
+          "slot": "M_HQ_Rubber",
+          "material": "M_HQ_Rubber",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_Rubber.M_HQ_Rubber"
+        }
+      ],
+      "slots_ok": true,
+      "passed": true
+    },
+    {
+      "name": "SM_HQ_ChairArms",
+      "asset_path": "/Game/Office/FurnitureV1/SM_HQ_ChairArms.SM_HQ_ChairArms",
+      "loaded": true,
+      "source_sha_ok": true,
+      "bounds_cm": [
+        [
+          -13.711440086364746,
+          -30.299999237060547,
+          -5.8586931228637695
+        ],
+        [
+          13.5,
+          30.299997329711914,
+          21.25
+        ]
+      ],
+      "expected_cm": [
+        [
+          -13.711439073085785,
+          -30.299997329711914,
+          -5.8586932718753815
+        ],
+        [
+          13.499999046325684,
+          30.299997329711914,
+          21.24999910593033
+        ]
+      ],
+      "max_bound_error_cm": 1.9073486328125e-06,
+      "origin_relative_to_bounds_cm": [
+        13.711440086364746,
+        30.299999237060547,
+        5.8586931228637695
+      ],
+      "slot_names": [
+        {
+          "slot": "M_HQ_PowderCoat",
+          "material": "M_HQ_PowderCoat",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_PowderCoat.M_HQ_PowderCoat"
+        },
+        {
+          "slot": "M_HQ_Nylon",
+          "material": "M_HQ_Nylon",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_Nylon.M_HQ_Nylon"
+        }
+      ],
+      "slots_ok": true,
+      "passed": true
+    },
+    {
+      "name": "SM_HQ_Desk",
+      "asset_path": "/Game/Office/FurnitureV1/SM_HQ_Desk.SM_HQ_Desk",
+      "loaded": true,
+      "source_sha_ok": true,
+      "bounds_cm": [
+        [
+          -43.000003814697266,
+          -75.0,
+          -76.00000762939453
+        ],
+        [
+          43.000003814697266,
+          75.0,
+          0.0
+        ]
+      ],
+      "expected_cm": [
+        [
+          -43.00000071525574,
+          -75.0,
+          -76.00000500679016
+        ],
+        [
+          43.00000071525574,
+          75.0,
+          0.0
+        ]
+      ],
+      "max_bound_error_cm": 3.0994415283203125e-06,
+      "origin_relative_to_bounds_cm": [
+        43.000003814697266,
+        75.0,
+        76.00000762939453
+      ],
+      "slot_names": [
+        {
+          "slot": "M_HQ_NaturalOak",
+          "material": "M_HQ_NaturalOak",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_NaturalOak.M_HQ_NaturalOak"
+        },
+        {
+          "slot": "M_HQ_OakEdge",
+          "material": "M_HQ_OakEdge",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_OakEdge.M_HQ_OakEdge"
+        },
+        {
+          "slot": "M_HQ_PowderCoat",
+          "material": "M_HQ_PowderCoat",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_PowderCoat.M_HQ_PowderCoat"
+        },
+        {
+          "slot": "M_HQ_Nylon",
+          "material": "M_HQ_Nylon",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_Nylon.M_HQ_Nylon"
+        }
+      ],
+      "slots_ok": true,
+      "passed": true
+    },
+    {
+      "name": "SM_HQ_Cabinet",
+      "asset_path": "/Game/Office/FurnitureV1/SM_HQ_Cabinet.SM_HQ_Cabinet",
+      "loaded": true,
+      "source_sha_ok": true,
+      "bounds_cm": [
+        [
+          -34.29999923706055,
+          -16.750001907348633,
+          0.0
+        ],
+        [
+          30.500001907348633,
+          16.750001907348633,
+          57.20000457763672
+        ]
+      ],
+      "expected_cm": [
+        [
+          -34.299999475479126,
+          -16.750000417232513,
+          0.0
+        ],
+        [
+          30.500000715255737,
+          16.750000417232513,
+          57.200002670288086
+        ]
+      ],
+      "max_bound_error_cm": 1.9073486328125e-06,
+      "origin_relative_to_bounds_cm": [
+        34.29999923706055,
+        16.750001907348633,
+        -0.0
+      ],
+      "slot_names": [
+        {
+          "slot": "M_HQ_OakEdge",
+          "material": "M_HQ_OakEdge",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_OakEdge.M_HQ_OakEdge"
+        },
+        {
+          "slot": "M_HQ_NaturalOak",
+          "material": "M_HQ_NaturalOak",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_NaturalOak.M_HQ_NaturalOak"
+        },
+        {
+          "slot": "M_HQ_Nylon",
+          "material": "M_HQ_Nylon",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_Nylon.M_HQ_Nylon"
+        },
+        {
+          "slot": "M_HQ_BrushedAlloy",
+          "material": "M_HQ_BrushedAlloy",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_BrushedAlloy.M_HQ_BrushedAlloy"
+        }
+      ],
+      "slots_ok": true,
+      "passed": true
+    },
+    {
+      "name": "SM_HQ_Monitor",
+      "asset_path": "/Game/Office/FurnitureV1/SM_HQ_Monitor.SM_HQ_Monitor",
+      "loaded": true,
+      "source_sha_ok": true,
+      "bounds_cm": [
+        [
+          -11.25,
+          -29.499998092651367,
+          0.0
+        ],
+        [
+          11.25,
+          29.499998092651367,
+          45.599998474121094
+        ]
+      ],
+      "expected_cm": [
+        [
+          -11.249999701976776,
+          -29.499998688697815,
+          0.0
+        ],
+        [
+          11.249999701976776,
+          29.499998688697815,
+          45.60000002384186
+        ]
+      ],
+      "max_bound_error_cm": 1.5497207641601562e-06,
+      "origin_relative_to_bounds_cm": [
+        11.25,
+        29.499998092651367,
+        -0.0
+      ],
+      "slot_names": [
+        {
+          "slot": "M_HQ_MonitorHousing",
+          "material": "M_HQ_MonitorHousing",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_MonitorHousing.M_HQ_MonitorHousing"
+        },
+        {
+          "slot": "M_HQ_PowderCoat",
+          "material": "M_HQ_PowderCoat",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_PowderCoat.M_HQ_PowderCoat"
+        },
+        {
+          "slot": "M_HQ_Nylon",
+          "material": "M_HQ_Nylon",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_Nylon.M_HQ_Nylon"
+        },
+        {
+          "slot": "M_HQ_MatteScreen",
+          "material": "M_HQ_MatteScreen",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_MatteScreen.M_HQ_MatteScreen"
+        },
+        {
+          "slot": "M_HQ_DisplayMark",
+          "material": "M_HQ_DisplayMark",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_DisplayMark.M_HQ_DisplayMark"
+        },
+        {
+          "slot": "M_HQ_Rubber",
+          "material": "M_HQ_Rubber",
+          "material_path": "/Game/Office/FurnitureV1/M_HQ_Rubber.M_HQ_Rubber"
+        }
+      ],
+      "slots_ok": true,
+      "passed": true
+    }
+  ],
+  "oak_texture": "/Game/Office/FurnitureV1/HQ_Oak_Original.HQ_Oak_Original",
+  "oak_base_color_texture": "/Game/Office/FurnitureV1/HQ_Oak_Original.HQ_Oak_Original",
+  "oak_binding_error": null,
+  "oak_binding_ok": true,
+  "passed": true,
+  "note": "Fresh saved asset read, actual UE dimensions, origin-relative bounds, named materials and oak base color link; not native rendered quality or collision acceptance."
+}

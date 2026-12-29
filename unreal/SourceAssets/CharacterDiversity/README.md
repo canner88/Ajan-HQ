@@ -1,0 +1,11 @@
+# Public native character diversity pilot
+
+The three additional characters Aisha Formal, Daniel Formal, and Kenji Formal are derived from the repository's MIT Rocketbox/Avatar Studio GLBs. This release includes 54 native .uasset files (18 per character), plus the applicable notices and numerical verification. It does not contain raw FBX/BLEND/PNG exports or motion world sample matrices; those are reproducible locally and must not be copied from the original workstation.
+
+Source preparation inventory is retained as historical preparation metadata; the 3/3 import, walk import and fresh-disk exact skeleton/name/parent verification results are the separately dated validation reports under verification/. Source rigs contain 80 bones; Unreal adds the 81st Rig wrapper. Each character has five skinned meshes, 10 textures and one independently generated original analytic IK walk (61 frames at 60 Hz, 1 s, 0.88 m/cycle, zero external motion frames). Verified imported heights: 174.443, 181.916 and 182.328 cm respectively.
+
+## Reproduction (optional developer tooling)
+
+Run with the existing public humans/ GLBs and their manifest from the repository root. The source asset preparation scripts under unreal/Tools/ require a separately installed Blender 5.3.1, Python/Pillow, Node.js with Three.js development dependencies, and UE editor Python for import. Generate a new local FBX/BLEND baseline via character-baseline.py, then prepare-character-diversity.py with the public root, bake-diversity-original-walk.mjs with an explicit approved model id, and export-diversity-original-walk.py. Import scripts refuse destination overwrite. The included native uassets already eliminate the need to run these tools to build the published pilot.
+
+Four local characters including the MIT Elif pilot passed headless runtime use of their separate original gaits; this is not a 20-character native release. Worst planted-foot drift was 1.178 cm, toe-forward score 0.962, zero ground rejects or unwanted route collisions in the clear-lane test. Intentional obstacle test correctly stopped at 53.96 cm from the real wall. Graphical four-character acceptance is still a separate stage.

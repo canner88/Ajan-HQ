@@ -1,0 +1,250 @@
+{
+  "passed": true,
+  "models": [
+    {
+      "id": "andre_casual",
+      "passed": true,
+      "height_cm": 180.68532003462315,
+      "native_bones": 81,
+      "exact_source_bone_names": 80,
+      "exact_parent_relationships": 80,
+      "mapped_facial_names": 26,
+      "native_name_mapping": "observed mixamorig: prefix removal; literal Bip01 space to hyphen",
+      "source_root_name": "Rig",
+      "material_bindings": [
+        {
+          "material": "m007_head",
+          "base": "m007_head_color",
+          "normal": "m007_head_normal",
+          "roughness": "m007_head_rough"
+        },
+        {
+          "material": "m007_body",
+          "base": "m007_body_color",
+          "normal": "m007_body_normal",
+          "roughness": "m007_body_rough"
+        },
+        {
+          "material": "Shoes",
+          "base": "m025_body_color",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough"
+        }
+      ],
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "animation": "/Game/Characters/DiversityWave2/AndreCasual/Motions/A_AndreCasual_OriginalWalk_InPlace.A_AndreCasual_OriginalWalk_InPlace",
+      "idle_animation": "/Game/Characters/DiversityWave2/AndreCasual/Motions/A_AndreCasual_OriginalStandingIdle.A_AndreCasual_OriginalStandingIdle",
+      "idle_duration_sec": 4.0
+    },
+    {
+      "id": "arjun_smart",
+      "passed": true,
+      "height_cm": 181.0220150128007,
+      "native_bones": 81,
+      "exact_source_bone_names": 80,
+      "exact_parent_relationships": 80,
+      "mapped_facial_names": 26,
+      "native_name_mapping": "observed mixamorig: prefix removal; literal Bip01 space to hyphen",
+      "source_root_name": "Rig",
+      "material_bindings": [
+        {
+          "material": "m025_head",
+          "base": "m025_head_color",
+          "normal": "m025_head_normal",
+          "roughness": "m025_head_rough"
+        },
+        {
+          "material": "m025_body",
+          "base": "m025_body_color",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough"
+        },
+        {
+          "material": "Shoes",
+          "base": "m025_body_color",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough_tga"
+        }
+      ],
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "animation": "/Game/Characters/DiversityWave2/ArjunSmart/Motions/A_ArjunSmart_OriginalWalk_InPlace.A_ArjunSmart_OriginalWalk_InPlace",
+      "idle_animation": "/Game/Characters/DiversityWave2/ArjunSmart/Motions/A_ArjunSmart_OriginalStandingIdle.A_ArjunSmart_OriginalStandingIdle",
+      "idle_duration_sec": 4.0
+    },
+    {
+      "id": "emma_casual",
+      "passed": true,
+      "height_cm": 174.33474853634834,
+      "native_bones": 81,
+      "exact_source_bone_names": 80,
+      "exact_parent_relationships": 80,
+      "mapped_facial_names": 26,
+      "native_name_mapping": "observed mixamorig: prefix removal; literal Bip01 space to hyphen",
+      "source_root_name": "Rig",
+      "material_bindings": [
+        {
+          "material": "f001_head",
+          "base": "f001_head_color",
+          "normal": "f001_head_normal",
+          "roughness": "f001_head_rough"
+        },
+        {
+          "material": "f001_opacity",
+          "base": "f001_opacity_color",
+          "normal": null,
+          "roughness": null,
+          "alpha": "f001_opacity_color"
+        },
+        {
+          "material": "f001_body",
+          "base": "f001_body_color",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough"
+        },
+        {
+          "material": "Shoes",
+          "base": "f001_body_color",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough_tga"
+        }
+      ],
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "animation": "/Game/Characters/DiversityWave2/EmmaCasual/Motions/A_EmmaCasual_OriginalWalk_InPlace.A_EmmaCasual_OriginalWalk_InPlace",
+      "idle_animation": "/Game/Characters/DiversityWave2/EmmaCasual/Motions/A_EmmaCasual_OriginalStandingIdle.A_EmmaCasual_OriginalStandingIdle",
+      "idle_duration_sec": 4.0
+    },
+    {
+      "id": "leo_smart",
+      "passed": true,
+      "height_cm": 182.08620096743107,
+      "native_bones": 81,
+      "exact_source_bone_names": 80,
+      "exact_parent_relationships": 80,
+      "mapped_facial_names": 26,
+      "native_name_mapping": "observed mixamorig: prefix removal; literal Bip01 space to hyphen",
+      "source_root_name": "Rig",
+      "material_bindings": [
+        {
+          "material": "m013_head",
+          "base": "m013_head_color",
+          "normal": "m013_head_normal",
+          "roughness": "m013_head_rough"
+        },
+        {
+          "material": "m013_opacity",
+          "base": "m013_opacity_color",
+          "normal": null,
+          "roughness": null,
+          "alpha": "m013_opacity_color"
+        },
+        {
+          "material": "m013_body",
+          "base": "m013_body_color",
+          "normal": "m013_body_normal",
+          "roughness": "m013_body_rough"
+        },
+        {
+          "material": "Shoes",
+          "base": "m025_body_color",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough"
+        }
+      ],
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "animation": "/Game/Characters/DiversityWave2/LeoSmart/Motions/A_LeoSmart_OriginalWalk_InPlace.A_LeoSmart_OriginalWalk_InPlace",
+      "idle_animation": "/Game/Characters/DiversityWave2/LeoSmart/Motions/A_LeoSmart_OriginalStandingIdle.A_LeoSmart_OriginalStandingIdle",
+      "idle_duration_sec": 4.0
+    },
+    {
+      "id": "mei_casual",
+      "passed": true,
+      "height_cm": 174.33896496891975,
+      "native_bones": 81,
+      "exact_source_bone_names": 80,
+      "exact_parent_relationships": 80,
+      "mapped_facial_names": 26,
+      "native_name_mapping": "observed mixamorig: prefix removal; literal Bip01 space to hyphen",
+      "source_root_name": "Rig",
+      "material_bindings": [
+        {
+          "material": "f003_head",
+          "base": "f003_head_color",
+          "normal": "f003_head_normal",
+          "roughness": "f003_head_rough"
+        },
+        {
+          "material": "f003_opacity",
+          "base": "f003_opacity_color",
+          "normal": null,
+          "roughness": null,
+          "alpha": "f003_opacity_color"
+        },
+        {
+          "material": "f003_body",
+          "base": "f003_body_color",
+          "normal": "f003_body_normal",
+          "roughness": "f003_body_rough"
+        },
+        {
+          "material": "Shoes",
+          "base": "f001_body_color",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough"
+        }
+      ],
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "animation": "/Game/Characters/DiversityWave2/MeiCasual/Motions/A_MeiCasual_OriginalWalk_InPlace.A_MeiCasual_OriginalWalk_InPlace",
+      "idle_animation": "/Game/Characters/DiversityWave2/MeiCasual/Motions/A_MeiCasual_OriginalStandingIdle.A_MeiCasual_OriginalStandingIdle",
+      "idle_duration_sec": 4.0
+    },
+    {
+      "id": "olivia_smart",
+      "passed": true,
+      "height_cm": 174.3190167248249,
+      "native_bones": 81,
+      "exact_source_bone_names": 80,
+      "exact_parent_relationships": 80,
+      "mapped_facial_names": 26,
+      "native_name_mapping": "observed mixamorig: prefix removal; literal Bip01 space to hyphen",
+      "source_root_name": "Rig",
+      "material_bindings": [
+        {
+          "material": "f018_head",
+          "base": "f018_head_color",
+          "normal": "f018_head_normal",
+          "roughness": "f018_head_rough"
+        },
+        {
+          "material": "f018_opacity",
+          "base": "f018_opacity_color",
+          "normal": null,
+          "roughness": null,
+          "alpha": "f018_opacity_color"
+        },
+        {
+          "material": "f018_body",
+          "base": "f018_body_color",
+          "normal": "f018_body_normal",
+          "roughness": "f018_body_rough"
+        },
+        {
+          "material": "Shoes",
+          "base": "f001_body_color",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough"
+        }
+      ],
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "animation": "/Game/Characters/DiversityWave2/OliviaSmart/Motions/A_OliviaSmart_OriginalWalk_InPlace.A_OliviaSmart_OriginalWalk_InPlace",
+      "idle_animation": "/Game/Characters/DiversityWave2/OliviaSmart/Motions/A_OliviaSmart_OriginalStandingIdle.A_OliviaSmart_OriginalStandingIdle",
+      "idle_duration_sec": 4.0
+    }
+  ],
+  "note": "Asset read/graph/identity only; visual QA and runtime contact pending"
+}

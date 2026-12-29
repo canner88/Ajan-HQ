@@ -1,0 +1,123 @@
+{
+  "passed": true,
+  "models": [
+    {
+      "id": "aisha_formal",
+      "skeletal_asset": "/Game/Characters/Diversity/AishaFormal/SK_AishaFormal.SK_AishaFormal",
+      "bones": 81,
+      "root": "Rig",
+      "height_cm": 174.4434590935707,
+      "textures": 10,
+      "bindings": [
+        {
+          "material": "/Game/Characters/Diversity/AishaFormal/f014_head.f014_head",
+          "base": "f014_head_color",
+          "alpha": "opaque",
+          "normal": "f014_head_normal",
+          "roughness": "f014_head_rough"
+        },
+        {
+          "material": "/Game/Characters/Diversity/AishaFormal/f014_opacity.f014_opacity",
+          "base": "f014_opacity_color",
+          "alpha": "masked-provisional",
+          "normal": null,
+          "roughness": null
+        },
+        {
+          "material": "/Game/Characters/Diversity/AishaFormal/f014_body.f014_body",
+          "base": "f014_body_color",
+          "alpha": "opaque",
+          "normal": "f014_body_normal",
+          "roughness": "f014_body_rough"
+        },
+        {
+          "material": "/Game/Characters/Diversity/AishaFormal/Shoes.Shoes",
+          "base": "f001_body_color",
+          "alpha": "opaque",
+          "normal": "f001_body_normal",
+          "roughness": "f001_body_rough"
+        }
+      ],
+      "saved": true
+    },
+    {
+      "id": "daniel_formal",
+      "skeletal_asset": "/Game/Characters/Diversity/DanielFormal/SK_DanielFormal.SK_DanielFormal",
+      "bones": 81,
+      "root": "Rig",
+      "height_cm": 181.91585184633732,
+      "textures": 10,
+      "bindings": [
+        {
+          "material": "/Game/Characters/Diversity/DanielFormal/m020_head.m020_head",
+          "base": "m020_head_color",
+          "alpha": "opaque",
+          "normal": "m020_head_normal",
+          "roughness": "m020_head_rough"
+        },
+        {
+          "material": "/Game/Characters/Diversity/DanielFormal/m020_opacity.m020_opacity",
+          "base": "m020_opacity_color",
+          "alpha": "masked-provisional",
+          "normal": null,
+          "roughness": null
+        },
+        {
+          "material": "/Game/Characters/Diversity/DanielFormal/m020_body.m020_body",
+          "base": "m020_body_color",
+          "alpha": "opaque",
+          "normal": "m020_body_normal",
+          "roughness": "m020_body_rough"
+        },
+        {
+          "material": "/Game/Characters/Diversity/DanielFormal/Shoes.Shoes",
+          "base": "m025_body_color",
+          "alpha": "opaque",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough"
+        }
+      ],
+      "saved": true
+    },
+    {
+      "id": "kenji_formal",
+      "skeletal_asset": "/Game/Characters/Diversity/KenjiFormal/SK_KenjiFormal.SK_KenjiFormal",
+      "bones": 81,
+      "root": "Rig",
+      "height_cm": 182.32847509533167,
+      "textures": 10,
+      "bindings": [
+        {
+          "material": "/Game/Characters/Diversity/KenjiFormal/m008_head.m008_head",
+          "base": "m008_head_color",
+          "alpha": "opaque",
+          "normal": "m008_head_normal",
+          "roughness": "m008_head_rough"
+        },
+        {
+          "material": "/Game/Characters/Diversity/KenjiFormal/m008_opacity.m008_opacity",
+          "base": "m008_opacity_color",
+          "alpha": "masked-provisional",
+          "normal": null,
+          "roughness": null
+        },
+        {
+          "material": "/Game/Characters/Diversity/KenjiFormal/m008_body.m008_body",
+          "base": "m008_body_color",
+          "alpha": "opaque",
+          "normal": "m008_body_normal",
+          "roughness": "m008_body_rough"
+        },
+        {
+          "material": "/Game/Characters/Diversity/KenjiFormal/Shoes.Shoes",
+          "base": "m025_body_color",
+          "alpha": "opaque",
+          "normal": "m025_body_normal",
+          "roughness": "m025_body_rough"
+        }
+      ],
+      "saved": true
+    }
+  ],
+  "status": "Imported/numerical metadata only; shader/animation and visual QA still pending"
+}

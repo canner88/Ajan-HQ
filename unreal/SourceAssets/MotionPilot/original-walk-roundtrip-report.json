@@ -1,0 +1,30 @@
+{
+  "source": "original-analytic-ik-v1",
+  "target": "exact Elif clean baseline",
+  "bones": 80,
+  "frames": 61,
+  "fps": 60,
+  "duration_s": 1.0,
+  "action": "Rig|Scene",
+  "cycle_m": 0.88,
+  "rest_error_m": 1.3136918134130906e-06,
+  "roundtrip_rest_error_m": 2.082234008683316e-06,
+  "conversion_pose_error_m": 1.0970584623641991e-06,
+  "roundtrip_pose_error_m": 7.415226599989247e-06,
+  "external_clip_frames": 0,
+  "source_radius_m": 0.4208486518550457,
+  "source_planted_ankle_drift_m": [
+    0.005105170480139309,
+    0.005105203789081358
+  ],
+  "roundtrip_planted_ankle_drift_m": [
+    0.005105582435925876,
+    0.005105332493782144
+  ],
+  "roundtrip_floor_m": [
+    0.017998456954956055,
+    0.018000587821006775
+  ],
+  "passed": true,
+  "note": "In-place clip; apply .88m translation per cycle in Unreal. Blender FBX roundtrip only; Unreal import and animation playback not yet tested."
+}

@@ -1,0 +1,46 @@
+{
+  "source": "original-standing-analytic-ik-v1",
+  "target": "sophia_formal",
+  "bones": 80,
+  "frames": 121,
+  "fps": 30,
+  "duration_s": 4.0,
+  "action": "Rig|Scene",
+  "rest_error_m": 1.3136918134130906e-06,
+  "roundtrip_rest_error_m": 2.082234008683316e-06,
+  "conversion_pose_error_m": 1.1926843226090825e-06,
+  "roundtrip_pose_error_m": 7.249434303393652e-06,
+  "external_clip_frames": 0,
+  "source_radius_m": 0.2693562391684857,
+  "source_ankle_drift_m": [
+    8.970326913434085e-05,
+    8.970362103725497e-05
+  ],
+  "roundtrip_ankle_drift_m": [
+    8.954117091652616e-05,
+    8.937716608287573e-05
+  ],
+  "roundtrip_toe_drift_m": [
+    8.957291143898305e-05,
+    8.9423751745666e-05
+  ],
+  "roundtrip_floor_m": [
+    0.017999490723013878,
+    0.01800033077597618
+  ],
+  "roundtrip_shoe_sides_floor_m": [
+    [
+      0.018036020919680595,
+      0.018313417211174965
+    ],
+    [
+      0.017999490723013878,
+      0.01800033077597618
+    ]
+  ],
+  "roundtrip_min_toe_forward_dot": 0.9996874332427979,
+  "roundtrip_head_excursion_m": 0.012573830263265176,
+  "roundtrip_loop_matrix_delta": 0.0,
+  "passed": true,
+  "note": "Original no-root-travel stationary loop; exact Blender FBX roundtrip, no Unreal runtime acceptance yet."
+}

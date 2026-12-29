@@ -1,0 +1,47 @@
+{
+  "schema": "ultimate3d.character-pilot/1",
+  "source": "olivia_smart.glb",
+  "source_sha256": "24acb61efa6a02773f8726f6c9dee26678dfd4539562f7e2e57ffd212100498c",
+  "blender": "5.3.1",
+  "excluded_helpers": [
+    "Icosphere"
+  ],
+  "original": {
+    "meshes": 5,
+    "armatures": 1,
+    "bones": [
+      80
+    ],
+    "root_bones": [
+      1
+    ],
+    "skinned_meshes": 5,
+    "triangles": 10270,
+    "bounds_m": [
+      1.21724,
+      0.37399,
+      1.74319
+    ],
+    "actions": 0
+  },
+  "fbx_roundtrip": {
+    "meshes": 5,
+    "armatures": 1,
+    "bones": [
+      80
+    ],
+    "root_bones": [
+      1
+    ],
+    "skinned_meshes": 5,
+    "triangles": 10270,
+    "bounds_m": [
+      1.21724,
+      0.37398,
+      1.74319
+    ],
+    "actions": 0
+  },
+  "passed": true,
+  "claim": "FBX roundtrip only; Unreal import, animations, materials and visual QA not certified. Source rights must be recorded separately."
+}

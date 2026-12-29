@@ -1,0 +1,47 @@
+{
+  "schema": "ultimate3d.character-pilot/1",
+  "source": "leo_smart.glb",
+  "source_sha256": "697114448db4782f35f4939240e2472451a262e72aa760f865e976dd8a847880",
+  "blender": "5.3.1",
+  "excluded_helpers": [
+    "Icosphere"
+  ],
+  "original": {
+    "meshes": 5,
+    "armatures": 1,
+    "bones": [
+      80
+    ],
+    "root_bones": [
+      1
+    ],
+    "skinned_meshes": 5,
+    "triangles": 8202,
+    "bounds_m": [
+      1.34823,
+      0.3468,
+      1.82086
+    ],
+    "actions": 0
+  },
+  "fbx_roundtrip": {
+    "meshes": 5,
+    "armatures": 1,
+    "bones": [
+      80
+    ],
+    "root_bones": [
+      1
+    ],
+    "skinned_meshes": 5,
+    "triangles": 8202,
+    "bounds_m": [
+      1.34823,
+      0.34679,
+      1.82086
+    ],
+    "actions": 0
+  },
+  "passed": true,
+  "claim": "FBX roundtrip only; Unreal import, animations, materials and visual QA not certified. Source rights must be recorded separately."
+}

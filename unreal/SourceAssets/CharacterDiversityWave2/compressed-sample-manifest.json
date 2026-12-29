@@ -1,0 +1,86 @@
+[
+  {
+    "file": "andre_casual/original-walk-world-samples.json.gz",
+    "sha256_uncompressed": "c7e3294339fe965dac8dd214632cc347bba52b1992cd7a40c577ef64195ab8b5",
+    "sha256_compressed": "6c141312645474e1c367d20f4c1753ebde71252a152ae7570f094d9fbed73e2e",
+    "bytes_original": 1361313,
+    "bytes_compressed": 546429
+  },
+  {
+    "file": "andre_casual/original-idle-world-samples.json.gz",
+    "sha256_uncompressed": "6f7b6067c1f56138dd7250b5908233a46483ecf0e0520c25e3a475d963d82959",
+    "sha256_compressed": "06cb2b53d548c2f0afa0cfc8e09e658c808fcf3224203514e950216d96b74302",
+    "bytes_original": 2682348,
+    "bytes_compressed": 1066605
+  },
+  {
+    "file": "arjun_smart/original-walk-world-samples.json.gz",
+    "sha256_uncompressed": "5a4a1ebbbe270594b4581b42a3f1112f8e1ae7e34ce62244d491f80fc70a680b",
+    "sha256_compressed": "fa0ab13a1c22363f2d9d591d4a6366dbefc56fe8a729b52509778a5e269c5a88",
+    "bytes_original": 1361157,
+    "bytes_compressed": 546550
+  },
+  {
+    "file": "arjun_smart/original-idle-world-samples.json.gz",
+    "sha256_uncompressed": "7834db12495455e5c520035f768dad97ed5601a123794afe7631066aff95170a",
+    "sha256_compressed": "1f43bd9f0baa92b43478fa76352820a83c198ed2e10ed5904b3bd2da5029f564",
+    "bytes_original": 2681616,
+    "bytes_compressed": 1066344
+  },
+  {
+    "file": "emma_casual/original-walk-world-samples.json.gz",
+    "sha256_uncompressed": "d32cbad6ce6c5e1413dd9d2a62c1660a55f322f47eb67fe744b4dc2e827c62ac",
+    "sha256_compressed": "6f6cf7394d81c7aef62c87baf9413a9e06b35acee37e2b869ab25e881bde3823",
+    "bytes_original": 1361774,
+    "bytes_compressed": 546819
+  },
+  {
+    "file": "emma_casual/original-idle-world-samples.json.gz",
+    "sha256_uncompressed": "03e91bc3aba5f993b2d2af44b8c0a964233b97a35929d6c6ee8ae01ab314fc5f",
+    "sha256_compressed": "b70cb95814273a18f3a8056bc7ca95769d419380c584b2c7dbbd5f281d647836",
+    "bytes_original": 2683198,
+    "bytes_compressed": 1068121
+  },
+  {
+    "file": "leo_smart/original-walk-world-samples.json.gz",
+    "sha256_uncompressed": "f22d51ba078610e6e1afa6a03e8d29cb8111ce014488f5d7d4074a9e8e9c23e0",
+    "sha256_compressed": "8d41b7d2d2dd63de209d2388bd77624ce86837af882bde90d7dfad5964c3349e",
+    "bytes_original": 1360897,
+    "bytes_compressed": 546356
+  },
+  {
+    "file": "leo_smart/original-idle-world-samples.json.gz",
+    "sha256_uncompressed": "7941910b8b7f0ba35ec8bcc1f8aeea0a0e254389fb48329800e362318625fc1a",
+    "sha256_compressed": "87c7bf4e45c30ab5da94a35fe9a72e94e0c3bc9bad3938be367a0f44209add58",
+    "bytes_original": 2681124,
+    "bytes_compressed": 1066084
+  },
+  {
+    "file": "mei_casual/original-walk-world-samples.json.gz",
+    "sha256_uncompressed": "11fde06865ffc886424a23d0e56bc6d5fdeea8e9312b25c4f3f98d97e84c5097",
+    "sha256_compressed": "9a58f68d274b658bc042772d6814c13caf9f09e84a813abd291cdd15f8d99ac5",
+    "bytes_original": 1361723,
+    "bytes_compressed": 546806
+  },
+  {
+    "file": "mei_casual/original-idle-world-samples.json.gz",
+    "sha256_uncompressed": "95e9382ca5f0fdebcc182d2209a7fc56a78c76f3b63cd22432e810cf2223f369",
+    "sha256_compressed": "a6a3a50fbb1a966b937f6348d30c89ce640082492422cd3e23781b06b5b41a86",
+    "bytes_original": 2682885,
+    "bytes_compressed": 1067998
+  },
+  {
+    "file": "olivia_smart/original-walk-world-samples.json.gz",
+    "sha256_uncompressed": "b67292c43cde220a3cff19b91f97380ac38593e9e86542e86545c9734df5024a",
+    "sha256_compressed": "e467822f584177d332f31918bcdb9a19781c0946f1c0db21f07ed672e90569ac",
+    "bytes_original": 1361776,
+    "bytes_compressed": 546820
+  },
+  {
+    "file": "olivia_smart/original-idle-world-samples.json.gz",
+    "sha256_uncompressed": "e047b39708d537484ee8cbd7922e33580aa10f6a6a4d6898a09715f4cdeb3a8d",
+    "sha256_compressed": "803da848b0cc80406b90289c6558e512a6e36c395a40e834674e00121b54c86d",
+    "bytes_original": 2683200,
+    "bytes_compressed": 1068119
+  }
+]

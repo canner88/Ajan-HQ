@@ -1,0 +1,35 @@
+{
+  "passed": true,
+  "animations": [
+    {
+      "id": "sophia_formal",
+      "path": "/Game/Characters/ElifPilot/Motions/A_Elif_OriginalStandingIdle.A_Elif_OriginalStandingIdle",
+      "same_skeleton": true,
+      "duration_sec": 4.0,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "aisha_formal",
+      "path": "/Game/Characters/Diversity/AishaFormal/Motions/A_AishaFormal_OriginalStandingIdle.A_AishaFormal_OriginalStandingIdle",
+      "same_skeleton": true,
+      "duration_sec": 4.0,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "daniel_formal",
+      "path": "/Game/Characters/Diversity/DanielFormal/Motions/A_DanielFormal_OriginalStandingIdle.A_DanielFormal_OriginalStandingIdle",
+      "same_skeleton": true,
+      "duration_sec": 4.0,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "kenji_formal",
+      "path": "/Game/Characters/Diversity/KenjiFormal/Motions/A_KenjiFormal_OriginalStandingIdle.A_KenjiFormal_OriginalStandingIdle",
+      "same_skeleton": true,
+      "duration_sec": 4.0,
+      "external_clip_frames": 0
+    }
+  ],
+  "source": "original-standing-analytic-ik-v1",
+  "status": "Import only; playback, transitions and visual quality not yet accepted"
+}

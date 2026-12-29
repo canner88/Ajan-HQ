@@ -35,8 +35,12 @@ npm run build --prefix shared-src
 node --test tests/public-portable-smoke.test.mjs
 ~~~
 
-[Doğrulama sonuçları ve bilinen temiz kurulum sınırları](docs/public-release-validation.md). [Hareket doğrulaması](docs/character-motion-v11.md), [yerleşim](docs/office-layout-v13.md), [mobilya/malzeme](docs/office-realism-v14.md), [yerel onay ve olay metadatası](docs/agent-workspace.md). Humanoit ayrı yardımcı uygulamadır: [kurulum](docs/humanoit-helper.md). Unreal PC sürümü ayrı bir geliştirme aşamasıdır.
+[Doğrulama sonuçları ve bilinen temiz kurulum sınırları](docs/public-release-validation.md). [Hareket doğrulaması](docs/character-motion-v11.md), [yerleşim](docs/office-layout-v13.md), [mobilya/malzeme](docs/office-realism-v14.md), [yerel onay ve olay metadatası](docs/agent-workspace.md). Humanoit ayrı yardımcı uygulamadır: [kurulum](docs/humanoit-helper.md). Unreal PC sürümü ayrı native istemci olarak geliştirilir.
 
 ## Lisans
 
 [Rocketbox](docs/ROCKETBOX-NOTICES.md), [Avatar Studio](docs/AVATAR-STUDIO-LICENSE.txt), [NVIDIA SimReady](shared-assets/ATTRIBUTION.txt), [üçüncü taraf bildirimleri](docs/third-party/). TinyASR ikili/model dosyaları ve dağıtım izni olmayan hareketler dahil değildir.
+
+## Unreal PC — native sürüm
+
+[Unreal 5.9 kaynakları ve Windows kurulum adımları](unreal/README.md). Web Light yerinde kalır; native istemci aynı yerel veriyi salt okunur kullanır. On farklı görsel karakter, özgün yürüme/bekleme hareketleri, dokuz ayrı canlı profil eşleştirmesi, çevrimdışı çalışma ve dört yeni oda gerçek native ortamında doğrulandı. [Ölçülen test sonuçları ve bilinen sınırlar](unreal/Docs/PUBLIC-VALIDATION.md). Tam 20 ayrı native avatar, canlı ses/mimik ve VR ayrı geliştirme aşamalarıdır.

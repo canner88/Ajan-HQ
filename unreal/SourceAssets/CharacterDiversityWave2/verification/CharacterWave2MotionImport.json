@@ -1,0 +1,114 @@
+{
+  "passed": true,
+  "animations": [
+    {
+      "id": "andre_casual",
+      "clip": "original_walk",
+      "path": "/Game/Characters/DiversityWave2/AndreCasual/Motions/A_AndreCasual_OriginalWalk_InPlace.A_AndreCasual_OriginalWalk_InPlace",
+      "skeleton": "/Game/Characters/DiversityWave2/AndreCasual/SK_AndreCasual_Skeleton.SK_AndreCasual_Skeleton",
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "andre_casual",
+      "clip": "original_idle",
+      "path": "/Game/Characters/DiversityWave2/AndreCasual/Motions/A_AndreCasual_OriginalStandingIdle.A_AndreCasual_OriginalStandingIdle",
+      "skeleton": "/Game/Characters/DiversityWave2/AndreCasual/SK_AndreCasual_Skeleton.SK_AndreCasual_Skeleton",
+      "duration_sec": 4.0,
+      "same_skeleton": true,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "arjun_smart",
+      "clip": "original_walk",
+      "path": "/Game/Characters/DiversityWave2/ArjunSmart/Motions/A_ArjunSmart_OriginalWalk_InPlace.A_ArjunSmart_OriginalWalk_InPlace",
+      "skeleton": "/Game/Characters/DiversityWave2/ArjunSmart/SK_ArjunSmart_Skeleton.SK_ArjunSmart_Skeleton",
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "arjun_smart",
+      "clip": "original_idle",
+      "path": "/Game/Characters/DiversityWave2/ArjunSmart/Motions/A_ArjunSmart_OriginalStandingIdle.A_ArjunSmart_OriginalStandingIdle",
+      "skeleton": "/Game/Characters/DiversityWave2/ArjunSmart/SK_ArjunSmart_Skeleton.SK_ArjunSmart_Skeleton",
+      "duration_sec": 4.0,
+      "same_skeleton": true,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "emma_casual",
+      "clip": "original_walk",
+      "path": "/Game/Characters/DiversityWave2/EmmaCasual/Motions/A_EmmaCasual_OriginalWalk_InPlace.A_EmmaCasual_OriginalWalk_InPlace",
+      "skeleton": "/Game/Characters/DiversityWave2/EmmaCasual/SK_EmmaCasual_Skeleton.SK_EmmaCasual_Skeleton",
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "emma_casual",
+      "clip": "original_idle",
+      "path": "/Game/Characters/DiversityWave2/EmmaCasual/Motions/A_EmmaCasual_OriginalStandingIdle.A_EmmaCasual_OriginalStandingIdle",
+      "skeleton": "/Game/Characters/DiversityWave2/EmmaCasual/SK_EmmaCasual_Skeleton.SK_EmmaCasual_Skeleton",
+      "duration_sec": 4.0,
+      "same_skeleton": true,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "leo_smart",
+      "clip": "original_walk",
+      "path": "/Game/Characters/DiversityWave2/LeoSmart/Motions/A_LeoSmart_OriginalWalk_InPlace.A_LeoSmart_OriginalWalk_InPlace",
+      "skeleton": "/Game/Characters/DiversityWave2/LeoSmart/SK_LeoSmart_Skeleton.SK_LeoSmart_Skeleton",
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "leo_smart",
+      "clip": "original_idle",
+      "path": "/Game/Characters/DiversityWave2/LeoSmart/Motions/A_LeoSmart_OriginalStandingIdle.A_LeoSmart_OriginalStandingIdle",
+      "skeleton": "/Game/Characters/DiversityWave2/LeoSmart/SK_LeoSmart_Skeleton.SK_LeoSmart_Skeleton",
+      "duration_sec": 4.0,
+      "same_skeleton": true,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "mei_casual",
+      "clip": "original_walk",
+      "path": "/Game/Characters/DiversityWave2/MeiCasual/Motions/A_MeiCasual_OriginalWalk_InPlace.A_MeiCasual_OriginalWalk_InPlace",
+      "skeleton": "/Game/Characters/DiversityWave2/MeiCasual/SK_MeiCasual_Skeleton.SK_MeiCasual_Skeleton",
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "mei_casual",
+      "clip": "original_idle",
+      "path": "/Game/Characters/DiversityWave2/MeiCasual/Motions/A_MeiCasual_OriginalStandingIdle.A_MeiCasual_OriginalStandingIdle",
+      "skeleton": "/Game/Characters/DiversityWave2/MeiCasual/SK_MeiCasual_Skeleton.SK_MeiCasual_Skeleton",
+      "duration_sec": 4.0,
+      "same_skeleton": true,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "olivia_smart",
+      "clip": "original_walk",
+      "path": "/Game/Characters/DiversityWave2/OliviaSmart/Motions/A_OliviaSmart_OriginalWalk_InPlace.A_OliviaSmart_OriginalWalk_InPlace",
+      "skeleton": "/Game/Characters/DiversityWave2/OliviaSmart/SK_OliviaSmart_Skeleton.SK_OliviaSmart_Skeleton",
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "olivia_smart",
+      "clip": "original_idle",
+      "path": "/Game/Characters/DiversityWave2/OliviaSmart/Motions/A_OliviaSmart_OriginalStandingIdle.A_OliviaSmart_OriginalStandingIdle",
+      "skeleton": "/Game/Characters/DiversityWave2/OliviaSmart/SK_OliviaSmart_Skeleton.SK_OliviaSmart_Skeleton",
+      "duration_sec": 4.0,
+      "same_skeleton": true,
+      "external_clip_frames": 0
+    }
+  ],
+  "status": "Import only; runtime motion and appearance not yet accepted"
+}

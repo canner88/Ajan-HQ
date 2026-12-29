@@ -1,0 +1,6 @@
+Original animation provenance: Elif_OriginalWalk_InPlace.fbx
+Generated for the Ajan HQ project by an original analytic two-bone inverse kinematics procedure (Tools/bake-elif-original-walk.mjs; Tools/export-elif-original-walk.py).
+Inputs: existing Sophia/Elif GLB rest skeleton and skinned mesh geometry only. No downloaded clips, no OpenGame motion data, no Quaternius curves, no observed human mocap, no Mixamo animation data, and no external reference time series. The existing rig has Mixamo-compatible bone names; that is not motion provenance.
+Motion formula: 0.88m in-place cycle, 60% linear stance phase, smooth polynomial swing trajectory, sine arm/torso swing and computed inverse kinematics. Floor calibrated to visible skinned vertex geometry. 61 samples at 60Hz, 1s.
+The animation source is original project work. FBX contains the existing Rocketbox-derived character geometry (no embedded textures), which remains subject to the existing AVATAR-STUDIO-LICENSE.txt and ROCKETBOX-NOTICES.md under CharacterPilotClean. This note does not relicense third-party character assets.
+Verify original-walk-roundtrip-report.json (external_clip_frames = 0) before import. Runtime source prefers the original Unreal animation. The separately named StandardWalk / OpenGame files are private licensed derivative material and must not be committed or redistributed.

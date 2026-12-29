@@ -1,0 +1,47 @@
+{
+  "schema": "ultimate3d.character-pilot/1",
+  "source": "emma_casual.glb",
+  "source_sha256": "6057848309d174d6e21c40ebd947d013bb5e607eba5b584582a8587919857cb8",
+  "blender": "5.3.1",
+  "excluded_helpers": [
+    "Icosphere"
+  ],
+  "original": {
+    "meshes": 5,
+    "armatures": 1,
+    "bones": [
+      80
+    ],
+    "root_bones": [
+      1
+    ],
+    "skinned_meshes": 5,
+    "triangles": 9170,
+    "bounds_m": [
+      1.21724,
+      0.37613,
+      1.74335
+    ],
+    "actions": 0
+  },
+  "fbx_roundtrip": {
+    "meshes": 5,
+    "armatures": 1,
+    "bones": [
+      80
+    ],
+    "root_bones": [
+      1
+    ],
+    "skinned_meshes": 5,
+    "triangles": 9170,
+    "bounds_m": [
+      1.21724,
+      0.37612,
+      1.74335
+    ],
+    "actions": 0
+  },
+  "passed": true,
+  "claim": "FBX roundtrip only; Unreal import, animations, materials and visual QA not certified. Source rights must be recorded separately."
+}

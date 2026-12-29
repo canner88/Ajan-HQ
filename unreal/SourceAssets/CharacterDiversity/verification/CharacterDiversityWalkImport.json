@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "animations": [
+    {
+      "id": "aisha_formal",
+      "path": "/Game/Characters/Diversity/AishaFormal/Motions/A_AishaFormal_OriginalWalk_InPlace.A_AishaFormal_OriginalWalk_InPlace",
+      "skeleton": "/Game/Characters/Diversity/AishaFormal/SK_AishaFormal_Skeleton.SK_AishaFormal_Skeleton",
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "cycle_m": 0.88,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "daniel_formal",
+      "path": "/Game/Characters/Diversity/DanielFormal/Motions/A_DanielFormal_OriginalWalk_InPlace.A_DanielFormal_OriginalWalk_InPlace",
+      "skeleton": "/Game/Characters/Diversity/DanielFormal/SK_DanielFormal_Skeleton.SK_DanielFormal_Skeleton",
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "cycle_m": 0.88,
+      "external_clip_frames": 0
+    },
+    {
+      "id": "kenji_formal",
+      "path": "/Game/Characters/Diversity/KenjiFormal/Motions/A_KenjiFormal_OriginalWalk_InPlace.A_KenjiFormal_OriginalWalk_InPlace",
+      "skeleton": "/Game/Characters/Diversity/KenjiFormal/SK_KenjiFormal_Skeleton.SK_KenjiFormal_Skeleton",
+      "duration_sec": 1.0,
+      "same_skeleton": true,
+      "cycle_m": 0.88,
+      "external_clip_frames": 0
+    }
+  ],
+  "source": "Original analytic IK, exact per-character rest pose, no external motion",
+  "status": "Import only; runtime motion and appearance not yet accepted"
+}

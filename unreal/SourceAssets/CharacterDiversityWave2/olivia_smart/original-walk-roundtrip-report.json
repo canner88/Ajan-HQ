@@ -1,0 +1,30 @@
+{
+  "source": "original-analytic-ik-v1",
+  "target": "olivia_smart exact clean baseline",
+  "bones": 80,
+  "frames": 61,
+  "fps": 60,
+  "duration_s": 1.0,
+  "action": "Rig|Scene",
+  "cycle_m": 0.88,
+  "rest_error_m": 1.6220377689057354e-06,
+  "roundtrip_rest_error_m": 1.0111195527799288e-06,
+  "conversion_pose_error_m": 1.1236247652920695e-06,
+  "roundtrip_pose_error_m": 7.489330879821549e-06,
+  "external_clip_frames": 0,
+  "source_radius_m": 0.4197922805585255,
+  "source_planted_ankle_drift_m": [
+    0.0051051699797309835,
+    0.005105206139325386
+  ],
+  "roundtrip_planted_ankle_drift_m": [
+    0.005105488220850718,
+    0.005105260630448638
+  ],
+  "roundtrip_floor_m": [
+    0.017998699098825455,
+    0.01800129935145378
+  ],
+  "passed": true,
+  "note": "In-place clip; apply cycle_m translation per cycle in Unreal. Blender FBX roundtrip only; Unreal import and animation playback not yet tested."
+}

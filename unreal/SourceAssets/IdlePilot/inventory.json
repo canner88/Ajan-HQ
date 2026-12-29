@@ -1,0 +1,206 @@
+{
+  "schema": 1,
+  "source": "original-standing-analytic-ik-v1",
+  "models": {
+    "sophia_formal": {
+      "sha256": "19e18759e3e492964a26b9c482f8830b4444df431b8a69649710fce6e4e71243",
+      "bytes": 3476988,
+      "qa": {
+        "source": "original-standing-analytic-ik-v1",
+        "target": "sophia_formal",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 1.3136918134130906e-06,
+        "roundtrip_rest_error_m": 2.082234008683316e-06,
+        "conversion_pose_error_m": 1.1926843226090825e-06,
+        "roundtrip_pose_error_m": 7.249434303393652e-06,
+        "external_clip_frames": 0,
+        "source_radius_m": 0.2693562391684857,
+        "source_ankle_drift_m": [
+          8.970326913434085e-05,
+          8.970362103725497e-05
+        ],
+        "roundtrip_ankle_drift_m": [
+          8.954117091652616e-05,
+          8.937716608287573e-05
+        ],
+        "roundtrip_toe_drift_m": [
+          8.957291143898305e-05,
+          8.9423751745666e-05
+        ],
+        "roundtrip_floor_m": [
+          0.017999490723013878,
+          0.01800033077597618
+        ],
+        "roundtrip_shoe_sides_floor_m": [
+          [
+            0.018036020919680595,
+            0.018313417211174965
+          ],
+          [
+            0.017999490723013878,
+            0.01800033077597618
+          ]
+        ],
+        "roundtrip_min_toe_forward_dot": 0.9996874332427979,
+        "roundtrip_head_excursion_m": 0.012573830263265176,
+        "roundtrip_loop_matrix_delta": 0.0,
+        "passed": true,
+        "note": "Original no-root-travel stationary loop; exact Blender FBX roundtrip, no Unreal runtime acceptance yet."
+      }
+    },
+    "aisha_formal": {
+      "sha256": "d360863cc180c5d6f4cbf00a093db27cd8c682534fe3bca466c1f7ce4cc31d9d",
+      "bytes": 3656668,
+      "qa": {
+        "source": "original-standing-analytic-ik-v1",
+        "target": "aisha_formal",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 2.0841526030247147e-06,
+        "roundtrip_rest_error_m": 2.2092070811500266e-06,
+        "conversion_pose_error_m": 1.0927589204298618e-06,
+        "roundtrip_pose_error_m": 7.1700180041943395e-06,
+        "external_clip_frames": 0,
+        "source_radius_m": 0.2750713376084649,
+        "source_ankle_drift_m": [
+          8.970335668832083e-05,
+          8.970338299147532e-05
+        ],
+        "roundtrip_ankle_drift_m": [
+          8.970532949912649e-05,
+          8.980934672712757e-05
+        ],
+        "roundtrip_toe_drift_m": [
+          8.966065497393755e-05,
+          8.976475581769614e-05
+        ],
+        "roundtrip_floor_m": [
+          0.01800047978758812,
+          0.018001189455389977
+        ],
+        "roundtrip_shoe_sides_floor_m": [
+          [
+            0.018036486580967903,
+            0.018313782289624214
+          ],
+          [
+            0.01800047978758812,
+            0.018001189455389977
+          ]
+        ],
+        "roundtrip_min_toe_forward_dot": 0.9996874332427979,
+        "roundtrip_head_excursion_m": 0.012573875832563272,
+        "roundtrip_loop_matrix_delta": 0.0,
+        "passed": true,
+        "note": "Original no-root-travel stationary loop; exact Blender FBX roundtrip, no Unreal runtime acceptance yet."
+      }
+    },
+    "daniel_formal": {
+      "sha256": "bc58bcb74e87311bf4d7d4c0498827f6ff3e038413bffe65345784f02ebc431e",
+      "bytes": 3230300,
+      "qa": {
+        "source": "original-standing-analytic-ik-v1",
+        "target": "daniel_formal",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 1.0666567187412548e-06,
+        "roundtrip_rest_error_m": 2.5154290015708436e-06,
+        "conversion_pose_error_m": 1.4447980242581381e-06,
+        "roundtrip_pose_error_m": 6.936191425689009e-06,
+        "external_clip_frames": 0,
+        "source_radius_m": 0.3225039305727956,
+        "source_ankle_drift_m": [
+          0.00013522289239965079,
+          0.00013522338527792153
+        ],
+        "roundtrip_ankle_drift_m": [
+          0.0001351835039463787,
+          0.00013542176305261934
+        ],
+        "roundtrip_toe_drift_m": [
+          0.00013521356220276407,
+          0.00013549815004574548
+        ],
+        "roundtrip_floor_m": [
+          0.01799844764173031,
+          0.018000608310103416
+        ],
+        "roundtrip_shoe_sides_floor_m": [
+          [
+            0.01799844764173031,
+            0.018348393961787224
+          ],
+          [
+            0.018000101670622826,
+            0.018349656835198402
+          ]
+        ],
+        "roundtrip_min_toe_forward_dot": 0.9996873736381531,
+        "roundtrip_head_excursion_m": 0.013276253166331319,
+        "roundtrip_loop_matrix_delta": 0.0,
+        "passed": true,
+        "note": "Original no-root-travel stationary loop; exact Blender FBX roundtrip, no Unreal runtime acceptance yet."
+      }
+    },
+    "kenji_formal": {
+      "sha256": "db361c5e3e2c17f203cfe4e8f737de22e111776cca9cda2f02d6d13dba8e676d",
+      "bytes": 3205212,
+      "qa": {
+        "source": "original-standing-analytic-ik-v1",
+        "target": "kenji_formal",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 1.2651954619364357e-06,
+        "roundtrip_rest_error_m": 2.6664440291989506e-06,
+        "conversion_pose_error_m": 1.2705701129388974e-06,
+        "roundtrip_pose_error_m": 7.115564114157903e-06,
+        "external_clip_frames": 0,
+        "source_radius_m": 0.3227025375428767,
+        "source_ankle_drift_m": [
+          0.00013522259284407188,
+          0.00013522324579590933
+        ],
+        "roundtrip_ankle_drift_m": [
+          0.00013540686547967358,
+          0.00013490031536808213
+        ],
+        "roundtrip_toe_drift_m": [
+          0.00013542735571106206,
+          0.0001349450500809673
+        ],
+        "roundtrip_floor_m": [
+          0.0179985873401165,
+          0.01800035685300827
+        ],
+        "roundtrip_shoe_sides_floor_m": [
+          [
+            0.0179985873401165,
+            0.018348416313529015
+          ],
+          [
+            0.01799977757036686,
+            0.01834920421242714
+          ]
+        ],
+        "roundtrip_min_toe_forward_dot": 0.9996874928474426,
+        "roundtrip_head_excursion_m": 0.01327630499054636,
+        "roundtrip_loop_matrix_delta": 0.0,
+        "passed": true,
+        "note": "Original no-root-travel stationary loop; exact Blender FBX roundtrip, no Unreal runtime acceptance yet."
+      }
+    }
+  }
+}

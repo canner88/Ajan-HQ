@@ -1,0 +1,376 @@
+{
+  "schema": "hq.original-furniture.v1",
+  "blender": "5.3.1",
+  "source": "Original Blender geometry and deterministic generated oak pixels; no copied/downloaded models or images",
+  "total_source_bytes": 1583158,
+  "files": [
+    {
+      "name": "SM_HQ_ErgoChair",
+      "description": "Seat-plane pivot, +X logical front, curved mesh-back and twin casters; no arms on active seats",
+      "logical": {
+        "bounds_m": [
+          [
+            -0.340625524520874,
+            -0.30675944685935974,
+            -0.47999995946884155
+          ],
+          [
+            0.3139999806880951,
+            0.30675944685935974,
+            0.6163147687911987
+          ]
+        ],
+        "triangles": 14790,
+        "materials": [
+          "M_HQ_Nylon",
+          "M_HQ_CharcoalFabric",
+          "M_HQ_BreathableMesh",
+          "M_HQ_PowderCoat",
+          "M_HQ_BrushedAlloy",
+          "M_HQ_Rubber"
+        ]
+      },
+      "export": {
+        "bounds_m": [
+          [
+            -0.30675944685935974,
+            -0.3139999806880951,
+            -0.47999995946884155
+          ],
+          [
+            0.30675944685935974,
+            0.340625524520874,
+            0.6163147687911987
+          ]
+        ],
+        "triangles": 14790,
+        "materials": [
+          "M_HQ_Nylon",
+          "M_HQ_CharcoalFabric",
+          "M_HQ_BreathableMesh",
+          "M_HQ_PowderCoat",
+          "M_HQ_BrushedAlloy",
+          "M_HQ_Rubber"
+        ]
+      },
+      "file": "SM_HQ_ErgoChair.fbx",
+      "bytes": 309692,
+      "sha256": "b456ee607d549bc1b74f9fb16a994129e4e986d5b342c967f90473013aec73b3",
+      "roundtrip": {
+        "bounds_m": [
+          [
+            -0.30675944685935974,
+            -0.3139999806880951,
+            -0.47999995946884155
+          ],
+          [
+            0.30675944685935974,
+            0.340625524520874,
+            0.6163147687911987
+          ]
+        ],
+        "triangles": 14790,
+        "materials": [
+          "M_HQ_Nylon",
+          "M_HQ_CharcoalFabric",
+          "M_HQ_BreathableMesh",
+          "M_HQ_PowderCoat",
+          "M_HQ_BrushedAlloy",
+          "M_HQ_Rubber"
+        ]
+      },
+      "max_bound_delta_m": 0.0,
+      "passed": true
+    },
+    {
+      "name": "SM_HQ_ChairArms",
+      "description": "Optional armrest pair; exact same seat-plane pivot; never add to active calibrated chairs without contact test",
+      "logical": {
+        "bounds_m": [
+          [
+            -0.13711439073085785,
+            -0.30299997329711914,
+            -0.058586932718753815
+          ],
+          [
+            0.13499999046325684,
+            0.30299997329711914,
+            0.21249999105930328
+          ]
+        ],
+        "triangles": 528,
+        "materials": [
+          "M_HQ_PowderCoat",
+          "M_HQ_Nylon"
+        ]
+      },
+      "export": {
+        "bounds_m": [
+          [
+            -0.30299997329711914,
+            -0.13500000536441803,
+            -0.058586932718753815
+          ],
+          [
+            0.30299997329711914,
+            0.13711440563201904,
+            0.21249999105930328
+          ]
+        ],
+        "triangles": 528,
+        "materials": [
+          "M_HQ_PowderCoat",
+          "M_HQ_Nylon"
+        ]
+      },
+      "file": "SM_HQ_ChairArms.fbx",
+      "bytes": 25548,
+      "sha256": "fafcbe4e194803c6417d92a6b4c4bf3c43ef405156ce7ba6fcba59d2f7027afc",
+      "roundtrip": {
+        "bounds_m": [
+          [
+            -0.30299997329711914,
+            -0.13500000536441803,
+            -0.058586932718753815
+          ],
+          [
+            0.30299997329711914,
+            0.13711440563201904,
+            0.21249999105930328
+          ]
+        ],
+        "triangles": 528,
+        "materials": [
+          "M_HQ_PowderCoat",
+          "M_HQ_Nylon"
+        ]
+      },
+      "max_bound_delta_m": 0.0,
+      "passed": true
+    },
+    {
+      "name": "SM_HQ_Desk",
+      "description": "Worktop plane pivot, nominal 86 x 150 cm, floor -76 cm, actual original oak texture and steel legs",
+      "logical": {
+        "bounds_m": [
+          [
+            -0.4300000071525574,
+            -0.75,
+            -0.7600000500679016
+          ],
+          [
+            0.4300000071525574,
+            0.75,
+            0.0
+          ]
+        ],
+        "triangles": 3008,
+        "materials": [
+          "M_HQ_NaturalOak",
+          "M_HQ_OakEdge",
+          "M_HQ_PowderCoat",
+          "M_HQ_Nylon"
+        ]
+      },
+      "export": {
+        "bounds_m": [
+          [
+            -0.75,
+            -0.43000003695487976,
+            -0.7600000500679016
+          ],
+          [
+            0.75,
+            0.43000003695487976,
+            0.0
+          ]
+        ],
+        "triangles": 3008,
+        "materials": [
+          "M_HQ_NaturalOak",
+          "M_HQ_OakEdge",
+          "M_HQ_PowderCoat",
+          "M_HQ_Nylon"
+        ]
+      },
+      "file": "SM_HQ_Desk.fbx",
+      "bytes": 70652,
+      "sha256": "bc1a5f628b54b7f25c8f08b2e190a7c7bc9d3b6240d095283025b1f9fff2851e",
+      "roundtrip": {
+        "bounds_m": [
+          [
+            -0.7500000596046448,
+            -0.43000003695487976,
+            -0.7600000500679016
+          ],
+          [
+            0.7500000596046448,
+            0.43000003695487976,
+            0.0
+          ]
+        ],
+        "triangles": 3008,
+        "materials": [
+          "M_HQ_NaturalOak",
+          "M_HQ_OakEdge",
+          "M_HQ_PowderCoat",
+          "M_HQ_Nylon"
+        ]
+      },
+      "max_bound_delta_m": 5.960464477539063e-08,
+      "passed": true
+    },
+    {
+      "name": "SM_HQ_Cabinet",
+      "description": "Drawer pedestal base pivot, 33.5 cm width, roughly 65 cm depth including handles",
+      "logical": {
+        "bounds_m": [
+          [
+            -0.34299999475479126,
+            -0.16750000417232513,
+            0.0
+          ],
+          [
+            0.3050000071525574,
+            0.16750000417232513,
+            0.5720000267028809
+          ]
+        ],
+        "triangles": 1860,
+        "materials": [
+          "M_HQ_OakEdge",
+          "M_HQ_NaturalOak",
+          "M_HQ_Nylon",
+          "M_HQ_BrushedAlloy"
+        ]
+      },
+      "export": {
+        "bounds_m": [
+          [
+            -0.16750001907348633,
+            -0.3050000071525574,
+            0.0
+          ],
+          [
+            0.16750001907348633,
+            0.34299999475479126,
+            0.5720000267028809
+          ]
+        ],
+        "triangles": 1860,
+        "materials": [
+          "M_HQ_OakEdge",
+          "M_HQ_NaturalOak",
+          "M_HQ_Nylon",
+          "M_HQ_BrushedAlloy"
+        ]
+      },
+      "file": "SM_HQ_Cabinet.fbx",
+      "bytes": 49676,
+      "sha256": "a485510e1cfe9e3ab5622ecea31a08e3578b4842a9bd3e69be1929cbc380b223",
+      "roundtrip": {
+        "bounds_m": [
+          [
+            -0.16750001907348633,
+            -0.3050000071525574,
+            0.0
+          ],
+          [
+            0.16750001907348633,
+            0.34299999475479126,
+            0.5720000267028809
+          ]
+        ],
+        "triangles": 1860,
+        "materials": [
+          "M_HQ_OakEdge",
+          "M_HQ_NaturalOak",
+          "M_HQ_Nylon",
+          "M_HQ_BrushedAlloy"
+        ]
+      },
+      "max_bound_delta_m": 0.0,
+      "passed": true
+    },
+    {
+      "name": "SM_HQ_Monitor",
+      "description": "Desk-plane pivot at stand base; 59cm monitor with matte display, bevel housing, articulated stand and discrete cable",
+      "logical": {
+        "bounds_m": [
+          [
+            -0.11249999701976776,
+            -0.29499998688697815,
+            0.0
+          ],
+          [
+            0.11249999701976776,
+            0.29499998688697815,
+            0.4560000002384186
+          ]
+        ],
+        "triangles": 3256,
+        "materials": [
+          "M_HQ_MonitorHousing",
+          "M_HQ_PowderCoat",
+          "M_HQ_Nylon",
+          "M_HQ_MatteScreen",
+          "M_HQ_DisplayMark",
+          "M_HQ_Rubber"
+        ]
+      },
+      "export": {
+        "bounds_m": [
+          [
+            -0.29499998688697815,
+            -0.11250000447034836,
+            0.0
+          ],
+          [
+            0.29499998688697815,
+            0.11250000447034836,
+            0.4560000002384186
+          ]
+        ],
+        "triangles": 3256,
+        "materials": [
+          "M_HQ_MonitorHousing",
+          "M_HQ_PowderCoat",
+          "M_HQ_Nylon",
+          "M_HQ_MatteScreen",
+          "M_HQ_DisplayMark",
+          "M_HQ_Rubber"
+        ]
+      },
+      "file": "SM_HQ_Monitor.fbx",
+      "bytes": 75244,
+      "sha256": "287b614e57fd0261eada640c35256a45fccb0be9fd372b09e48d12aea03479fe",
+      "roundtrip": {
+        "bounds_m": [
+          [
+            -0.29499998688697815,
+            -0.11249999701976776,
+            0.0
+          ],
+          [
+            0.29499998688697815,
+            0.11249999701976776,
+            0.4560000002384186
+          ]
+        ],
+        "triangles": 3256,
+        "materials": [
+          "M_HQ_MonitorHousing",
+          "M_HQ_PowderCoat",
+          "M_HQ_Nylon",
+          "M_HQ_MatteScreen",
+          "M_HQ_DisplayMark",
+          "M_HQ_Rubber"
+        ]
+      },
+      "max_bound_delta_m": 7.450580596923828e-09,
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "claim": "Blender FBX re-import geometry/slot validation only; Unreal import and rendering pending."
+}

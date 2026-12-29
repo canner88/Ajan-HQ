@@ -1,0 +1,10 @@
+# Original standing idle loops
+
+Four independently authored 4-second loops for the current four native character pilots. Motion is a mathematical standing pose, bilateral fixed ankle targets, two-bone IK, relaxed arm targets, subtle periodic weight shift and breathing/spine/head movement. No downloaded motion, OpenGame, Quaternius, Mixamo animation, or externally sourced observed motion/time series is read. The existing skeleton has compatible bone names; this is not motion provenance. The model/mesh remains subject to its existing MIT notices under CharacterPilotClean and CharacterDiversity; the FBX includes that mesh with no embedded textures.
+
+- Source: Tools/bake-original-idle.mjs and Tools/export-original-idle.py.
+- Per-model FBX and original-idle-roundtrip-report.json under IdlePilot/sophia_formal, aisha_formal, daniel_formal, kenji_formal.
+- All source and Blender roundtrip checks pass (see inventory.json). 80 bones, 121 frames at 30fps, 4.000s; exact loop matrix closure, no root travel. Actual skinned geometry floor near 1.8cm, compatible with native tile offset of -1.6cm. Maximum roundtrip joint pose error below 8 micrometres; ankle/toe drift below 0.14mm; measured both shoe-side floors ~1.80–1.835cm and toe-forward dot >.99968.
+- Optional Tools/import-original-idle.py uses exact hash-verified FBX, existing per-character skeleton, animation-only FBX import, 30fps and exact allowlisted Unreal destinations A_Elif_OriginalStandingIdle / A_AishaFormal_OriginalStandingIdle / A_DanielFormal_OriginalStandingIdle / A_KenjiFormal_OriginalStandingIdle in each model's existing Motions directory. Never overwrites, checks all four targets before any write. Requires the same Python Editor and FBX import plugin context as original walk import. It was not executed by the asset author.
+
+Public status: all four original idle clips were imported to the exact per-model skeletons and verified, see verification/CharacterIdleImport.json. All ten native pilots including the initial four passed connected and offline headless walk/idle tests. Raw FBX and world matrices are omitted, so regenerate them with the included scripts if required.

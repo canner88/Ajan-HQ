@@ -1,0 +1,46 @@
+{
+  "source": "original-standing-analytic-ik-v1",
+  "target": "andre_casual",
+  "bones": 80,
+  "frames": 121,
+  "fps": 30,
+  "duration_s": 4.0,
+  "action": "Rig|Scene",
+  "rest_error_m": 1.384525577343299e-06,
+  "roundtrip_rest_error_m": 8.531489215289383e-07,
+  "conversion_pose_error_m": 1.7897684156895084e-06,
+  "roundtrip_pose_error_m": 6.919806950522582e-06,
+  "external_clip_frames": 0,
+  "source_radius_m": 0.3186639761816727,
+  "source_ankle_drift_m": [
+    0.00013522353512100777,
+    0.00013522315812450735
+  ],
+  "roundtrip_ankle_drift_m": [
+    0.0001354516071234797,
+    0.00013513863190677076
+  ],
+  "roundtrip_toe_drift_m": [
+    0.0001354591531558264,
+    0.00013517403168661305
+  ],
+  "roundtrip_floor_m": [
+    0.017998527735471725,
+    0.018000798299908638
+  ],
+  "roundtrip_shoe_sides_floor_m": [
+    [
+      0.017998527735471725,
+      0.018348246812820435
+    ],
+    [
+      0.018000341951847076,
+      0.018349770456552505
+    ]
+  ],
+  "roundtrip_min_toe_forward_dot": 0.9996873736381531,
+  "roundtrip_head_excursion_m": 0.01327635636927757,
+  "roundtrip_loop_matrix_delta": 0.0,
+  "passed": true,
+  "note": "Original no-root-travel stationary loop; exact Blender FBX roundtrip, no Unreal runtime acceptance yet."
+}

@@ -1,0 +1,97 @@
+{
+  "license": "MIT, Microsoft 2020 and Avatar Studio 2026",
+  "source": "https://github.com/memoriesrohit/avatar-studio",
+  "source_commit": "2fd9ec82fbe1613d40ae38aadcca3f410725f740",
+  "models": [
+    {
+      "file": "aisha_formal.glb",
+      "bytes": 4069872,
+      "sha256": "5942ed1f008dfcbaedb84a904329ff7235701005f1d36f1ce45cddbac88a7eb0",
+      "source_sha256": "523b302d8278f41eec63931763cd7fee98ad566bce498761d4f2cdae041897a6",
+      "joints": 80,
+      "textures": 10,
+      "triangles": 9406
+    },
+    {
+      "file": "andre_casual.glb",
+      "bytes": 2903936,
+      "sha256": "5077db0548af41cafb0562f07fd66d696d0eb6945769a6e70d0a675f88b96219",
+      "source_sha256": "65c2dd49191505efe01546ff73dd98a0eada760059628612f1aa5e07785b2953",
+      "joints": 80,
+      "textures": 9,
+      "triangles": 7336
+    },
+    {
+      "file": "arjun_smart.glb",
+      "bytes": 2688532,
+      "sha256": "48008ecc2b5f6a63d15b0afee7aceb538695674d7488a7f577a44c45db20cd81",
+      "source_sha256": "1112221255e1da4da05b5200f314694c98e37988f00937048a5cea1327debd32",
+      "joints": 80,
+      "textures": 7,
+      "triangles": 7564
+    },
+    {
+      "file": "daniel_formal.glb",
+      "bytes": 3562160,
+      "sha256": "8a09fec7ff1f2c355edea00bb06b55fa302c1aa360cb96ed9f2c0d104351a20d",
+      "source_sha256": "11cd9aba59f694ddd09e32e838b61df70c408c5a8ddf69faa038efeeeebee869",
+      "joints": 80,
+      "textures": 10,
+      "triangles": 8424
+    },
+    {
+      "file": "emma_casual.glb",
+      "bytes": 3926664,
+      "sha256": "6057848309d174d6e21c40ebd947d013bb5e607eba5b584582a8587919857cb8",
+      "source_sha256": "dc825893bdb47fa25fe3017ab0c923018b57003a7d734a5206366fb95036769a",
+      "joints": 80,
+      "textures": 8,
+      "triangles": 9170
+    },
+    {
+      "file": "kenji_formal.glb",
+      "bytes": 3217708,
+      "sha256": "b35c5db3fec139b67a5927e3893943e8bb8d52dd7dc33cf67443351e8960ecb7",
+      "source_sha256": "7246b4e2c7d1579fce6b53f223d133109a98c0243fda619a983f069460ecfe53",
+      "joints": 80,
+      "textures": 10,
+      "triangles": 8062
+    },
+    {
+      "file": "leo_smart.glb",
+      "bytes": 3362896,
+      "sha256": "697114448db4782f35f4939240e2472451a262e72aa760f865e976dd8a847880",
+      "source_sha256": "1b2075abd34048d3f3d63427996e08b4ce27a7628170a87cc65d8530abf8f015",
+      "joints": 80,
+      "textures": 10,
+      "triangles": 8202
+    },
+    {
+      "file": "mei_casual.glb",
+      "bytes": 4297876,
+      "sha256": "e299b5d25b16cca6b27dc529839370c15e434a6e2d3e7c16d186be572dc01cda",
+      "source_sha256": "8f4a07abd526c5bbd06ecedeea939ef493d513deeb49861d26b59a6ab5ae4e36",
+      "joints": 80,
+      "textures": 10,
+      "triangles": 9648
+    },
+    {
+      "file": "olivia_smart.glb",
+      "bytes": 4410232,
+      "sha256": "24acb61efa6a02773f8726f6c9dee26678dfd4539562f7e2e57ffd212100498c",
+      "source_sha256": "fbb6e8319d4a6eb04f152b6d51fc10870222490ed78ceb67d63ab2e2425097f5",
+      "joints": 80,
+      "textures": 10,
+      "triangles": 10270
+    },
+    {
+      "file": "sophia_formal.glb",
+      "bytes": 3539292,
+      "sha256": "cf303cbd95f884587d36bf03331ca826fbb9c64160a0845dc5c5939807e04bb6",
+      "source_sha256": "329af2fbc680355ac09488a4eedae15650ad0a6b48e71aef304129aed2e170a3",
+      "joints": 80,
+      "textures": 10,
+      "triangles": 8708
+    }
+  ]
+}

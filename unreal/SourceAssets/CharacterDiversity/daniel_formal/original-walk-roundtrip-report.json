@@ -1,0 +1,30 @@
+{
+  "source": "original-analytic-ik-v1",
+  "target": "daniel_formal exact clean baseline",
+  "bones": 80,
+  "frames": 61,
+  "fps": 60,
+  "duration_s": 1.0,
+  "action": "Rig|Scene",
+  "cycle_m": 0.88,
+  "rest_error_m": 1.0666567187412548e-06,
+  "roundtrip_rest_error_m": 2.5154290015708436e-06,
+  "conversion_pose_error_m": 1.4546960493817186e-06,
+  "roundtrip_pose_error_m": 7.3200506416377154e-06,
+  "external_clip_frames": 0,
+  "source_radius_m": 0.4959343096645003,
+  "source_planted_ankle_drift_m": [
+    9.533784134374557e-08,
+    2.8433316046072576e-07
+  ],
+  "roundtrip_planted_ankle_drift_m": [
+    3.9994716641289507e-07,
+    6.568630534775632e-07
+  ],
+  "roundtrip_floor_m": [
+    0.01799953542649746,
+    0.018001368269324303
+  ],
+  "passed": true,
+  "note": "In-place clip; apply cycle_m translation per cycle in Unreal. Blender FBX roundtrip only; Unreal import and animation playback not yet tested."
+}

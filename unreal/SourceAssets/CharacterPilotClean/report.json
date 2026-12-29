@@ -1,0 +1,42 @@
+{
+  "source": "sophia_formal.glb",
+  "blender": "5.3.1",
+  "original": {
+    "meshes": 5,
+    "armatures": 1,
+    "bones": [
+      80
+    ],
+    "root_bones": [
+      1
+    ],
+    "skinned_meshes": 5,
+    "triangles": 8708,
+    "bounds_m": [
+      1.21732,
+      0.34014,
+      1.73439
+    ],
+    "actions": 0
+  },
+  "fbx_roundtrip": {
+    "meshes": 5,
+    "armatures": 1,
+    "bones": [
+      80
+    ],
+    "root_bones": [
+      1
+    ],
+    "skinned_meshes": 5,
+    "triangles": 8708,
+    "bounds_m": [
+      1.21732,
+      0.34014,
+      1.73439
+    ],
+    "actions": 0
+  },
+  "passed": true,
+  "note": "No animation clips in original GLB; no UE import or visual validation yet."
+}

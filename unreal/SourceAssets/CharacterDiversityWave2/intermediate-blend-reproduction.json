@@ -1,0 +1,38 @@
+[
+  {
+    "id": "andre_casual",
+    "intermediate_blend_sha256": "e5820bdcf20491c97380c736e0c329ff2e60405b959763328ab49f0cf888fa4e",
+    "bytes": 1322301,
+    "reproduce": "Ultimate 3D Blender-CharacterPilot.ps1, exact source GLB, exclude Icosphere"
+  },
+  {
+    "id": "arjun_smart",
+    "intermediate_blend_sha256": "3aa1e5696e842a3a1c760f0766f666a07941b560258f628b2438c595e7a7f491",
+    "bytes": 938907,
+    "reproduce": "Ultimate 3D Blender-CharacterPilot.ps1, exact source GLB, exclude Icosphere"
+  },
+  {
+    "id": "emma_casual",
+    "intermediate_blend_sha256": "ff037d08249012528ccca386dabc36d2fe12dbfb7d4d972c73c504e68728c893",
+    "bytes": 1551813,
+    "reproduce": "Ultimate 3D Blender-CharacterPilot.ps1, exact source GLB, exclude Icosphere"
+  },
+  {
+    "id": "leo_smart",
+    "intermediate_blend_sha256": "d2195eed1d3637a817682f7ba394a3a6e5cc429b63bd82f0eaa50ee5e447acdc",
+    "bytes": 1464834,
+    "reproduce": "Ultimate 3D Blender-CharacterPilot.ps1, exact source GLB, exclude Icosphere"
+  },
+  {
+    "id": "mei_casual",
+    "intermediate_blend_sha256": "ea116d31cfbc94d1bf6b9cac345b77e0e94563930301ef7f7eb001af234ea8dc",
+    "bytes": 1867085,
+    "reproduce": "Ultimate 3D Blender-CharacterPilot.ps1, exact source GLB, exclude Icosphere"
+  },
+  {
+    "id": "olivia_smart",
+    "intermediate_blend_sha256": "85112b76f66057745d16114d6e2626971ffdac5110370b386076d8ca0fd3f380",
+    "bytes": 1961192,
+    "reproduce": "Ultimate 3D Blender-CharacterPilot.ps1, exact source GLB, exclude Icosphere"
+  }
+]

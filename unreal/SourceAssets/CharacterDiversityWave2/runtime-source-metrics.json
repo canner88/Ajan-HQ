@@ -1,0 +1,152 @@
+[
+  {
+    "id": "andre_casual",
+    "height_cm": 180.685,
+    "walk_radius_m": [
+      0.3017157205661404,
+      0.4959342824284135
+    ],
+    "walk_floor_m": [
+      0.01799999999999989,
+      0.01800000000000006
+    ],
+    "walk_max_ankle_drift_m": 7.323424020544422e-07,
+    "walk_pose_error_m": 7.149677696928762e-06,
+    "idle_radius_m": 0.3186639761816727,
+    "idle_floor_m": [
+      0.017998527735471725,
+      0.018000798299908638
+    ],
+    "idle_max_ankle_drift_m": 0.0001354516071234797,
+    "idle_pose_error_m": 6.919806950522582e-06,
+    "idle_loop_matrix_delta": 0.0,
+    "idle_min_toe_forward_dot": 0.9996873736381531,
+    "source_rest_bones": 80,
+    "external_clip_frames": 0
+  },
+  {
+    "id": "arjun_smart",
+    "height_cm": 181.022,
+    "walk_radius_m": [
+      0.3017156651829254,
+      0.4959340614252323
+    ],
+    "walk_floor_m": [
+      0.017999999999999905,
+      0.01800000000000007
+    ],
+    "walk_max_ankle_drift_m": 3.3118327461001407e-07,
+    "walk_pose_error_m": 7.499017929898616e-06,
+    "idle_radius_m": 0.3197843444494104,
+    "idle_floor_m": [
+      0.01799825020134449,
+      0.018000787124037743
+    ],
+    "idle_max_ankle_drift_m": 0.00013555603333876125,
+    "idle_pose_error_m": 7.3013639485907345e-06,
+    "idle_loop_matrix_delta": 0.0,
+    "idle_min_toe_forward_dot": 0.9996874928474426,
+    "source_rest_bones": 80,
+    "external_clip_frames": 0
+  },
+  {
+    "id": "emma_casual",
+    "height_cm": 174.335,
+    "walk_radius_m": [
+      0.2629052198758687,
+      0.4197922805585255
+    ],
+    "walk_floor_m": [
+      0.017999999999999964,
+      0.018000000000000124
+    ],
+    "walk_max_ankle_drift_m": 0.005105488220850718,
+    "walk_pose_error_m": 7.489330879821549e-06,
+    "idle_radius_m": 0.2723279995037824,
+    "idle_floor_m": [
+      0.017999861389398575,
+      0.018000537529587746
+    ],
+    "idle_max_ankle_drift_m": 8.966029340422009e-05,
+    "idle_pose_error_m": 7.1824005131388945e-06,
+    "idle_loop_matrix_delta": 0.0,
+    "idle_min_toe_forward_dot": 0.9996874332427979,
+    "source_rest_bones": 80,
+    "external_clip_frames": 0
+  },
+  {
+    "id": "leo_smart",
+    "height_cm": 182.08599999999998,
+    "walk_radius_m": [
+      0.3019622730186016,
+      0.49593429564724134
+    ],
+    "walk_floor_m": [
+      0.01799999999999989,
+      0.018000000000000033
+    ],
+    "walk_max_ankle_drift_m": 6.140867867820976e-07,
+    "walk_pose_error_m": 7.392426307201146e-06,
+    "idle_radius_m": 0.3203519465389376,
+    "idle_floor_m": [
+      0.01799844764173031,
+      0.018000608310103416
+    ],
+    "idle_max_ankle_drift_m": 0.00013542176305261934,
+    "idle_pose_error_m": 6.936191425689009e-06,
+    "idle_loop_matrix_delta": 0.0,
+    "idle_min_toe_forward_dot": 0.9996873736381531,
+    "source_rest_bones": 80,
+    "external_clip_frames": 0
+  },
+  {
+    "id": "mei_casual",
+    "height_cm": 174.339,
+    "walk_radius_m": [
+      0.2644580994500182,
+      0.41979206249644974
+    ],
+    "walk_floor_m": [
+      0.01799999999999995,
+      0.018000000000000186
+    ],
+    "walk_max_ankle_drift_m": 0.005105502883593321,
+    "walk_pose_error_m": 7.70832330014243e-06,
+    "idle_radius_m": 0.27219203791138497,
+    "idle_floor_m": [
+      0.01799946278333664,
+      0.01800047792494297
+    ],
+    "idle_max_ankle_drift_m": 8.974997034442765e-05,
+    "idle_pose_error_m": 7.341254269631085e-06,
+    "idle_loop_matrix_delta": 0.0,
+    "idle_min_toe_forward_dot": 0.9996874332427979,
+    "source_rest_bones": 80,
+    "external_clip_frames": 0
+  },
+  {
+    "id": "olivia_smart",
+    "height_cm": 174.319,
+    "walk_radius_m": [
+      0.26670668992404795,
+      0.4197922805585255
+    ],
+    "walk_floor_m": [
+      0.017999999999999964,
+      0.018000000000000124
+    ],
+    "walk_max_ankle_drift_m": 0.005105488220850718,
+    "walk_pose_error_m": 7.489330879821549e-06,
+    "idle_radius_m": 0.27223633232786953,
+    "idle_floor_m": [
+      0.017999861389398575,
+      0.018000537529587746
+    ],
+    "idle_max_ankle_drift_m": 8.966029340422009e-05,
+    "idle_pose_error_m": 7.1824005131388945e-06,
+    "idle_loop_matrix_delta": 0.0,
+    "idle_min_toe_forward_dot": 0.9996874332427979,
+    "source_rest_bones": 80,
+    "external_clip_frames": 0
+  }
+]

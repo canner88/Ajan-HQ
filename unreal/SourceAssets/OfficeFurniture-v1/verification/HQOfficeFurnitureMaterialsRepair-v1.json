@@ -1,0 +1,268 @@
+{
+  "schema": "hq.furniture.materials.v1",
+  "mode": "repair-and-read",
+  "saved_materials": [
+    "M_HQ_NaturalOak",
+    "M_HQ_OakEdge",
+    "M_HQ_PowderCoat",
+    "M_HQ_CharcoalFabric",
+    "M_HQ_BreathableMesh",
+    "M_HQ_Nylon",
+    "M_HQ_BrushedAlloy",
+    "M_HQ_Rubber",
+    "M_HQ_MatteScreen",
+    "M_HQ_MonitorHousing",
+    "M_HQ_DisplayMark"
+  ],
+  "material_count": 11,
+  "original_oak_texture": "/Game/Office/FurnitureV1/HQ_Oak_Original.HQ_Oak_Original",
+  "materials": [
+    {
+      "name": "M_HQ_NaturalOak",
+      "path": "/Game/Office/FurnitureV1/M_HQ_NaturalOak.M_HQ_NaturalOak",
+      "instanced_static_meshes": true,
+      "base_color": null,
+      "expected_base_color": null,
+      "base_texture": "/Game/Office/FurnitureV1/HQ_Oak_Original.HQ_Oak_Original",
+      "expected_texture": "/Game/Office/FurnitureV1/HQ_Oak_Original.HQ_Oak_Original",
+      "roughness": 0.41999998688697815,
+      "expected_roughness": 0.42,
+      "metallic": 0.0,
+      "expected_metallic": 0.0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "M_HQ_OakEdge",
+      "path": "/Game/Office/FurnitureV1/M_HQ_OakEdge.M_HQ_OakEdge",
+      "instanced_static_meshes": true,
+      "base_color": [
+        0.30000001192092896,
+        0.12999999523162842,
+        0.04500000178813934
+      ],
+      "expected_base_color": [
+        0.3,
+        0.13,
+        0.045
+      ],
+      "base_texture": null,
+      "expected_texture": null,
+      "roughness": 0.4699999988079071,
+      "expected_roughness": 0.47,
+      "metallic": 0.0,
+      "expected_metallic": 0.0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "M_HQ_PowderCoat",
+      "path": "/Game/Office/FurnitureV1/M_HQ_PowderCoat.M_HQ_PowderCoat",
+      "instanced_static_meshes": true,
+      "base_color": [
+        0.03099999949336052,
+        0.035999998450279236,
+        0.04100000113248825
+      ],
+      "expected_base_color": [
+        0.031,
+        0.036,
+        0.041
+      ],
+      "base_texture": null,
+      "expected_texture": null,
+      "roughness": 0.49000000953674316,
+      "expected_roughness": 0.49,
+      "metallic": 0.3499999940395355,
+      "expected_metallic": 0.35,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "M_HQ_CharcoalFabric",
+      "path": "/Game/Office/FurnitureV1/M_HQ_CharcoalFabric.M_HQ_CharcoalFabric",
+      "instanced_static_meshes": true,
+      "base_color": [
+        0.07000000029802322,
+        0.07900000363588333,
+        0.08699999749660492
+      ],
+      "expected_base_color": [
+        0.07,
+        0.079,
+        0.087
+      ],
+      "base_texture": null,
+      "expected_texture": null,
+      "roughness": 0.8799999952316284,
+      "expected_roughness": 0.88,
+      "metallic": 0.0,
+      "expected_metallic": 0.0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "M_HQ_BreathableMesh",
+      "path": "/Game/Office/FurnitureV1/M_HQ_BreathableMesh.M_HQ_BreathableMesh",
+      "instanced_static_meshes": true,
+      "base_color": [
+        0.04800000041723251,
+        0.0560000017285347,
+        0.06199999898672104
+      ],
+      "expected_base_color": [
+        0.048,
+        0.056,
+        0.062
+      ],
+      "base_texture": null,
+      "expected_texture": null,
+      "roughness": 0.8899999856948853,
+      "expected_roughness": 0.89,
+      "metallic": 0.0,
+      "expected_metallic": 0.0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "M_HQ_Nylon",
+      "path": "/Game/Office/FurnitureV1/M_HQ_Nylon.M_HQ_Nylon",
+      "instanced_static_meshes": true,
+      "base_color": [
+        0.020999999716877937,
+        0.02500000037252903,
+        0.03099999949336052
+      ],
+      "expected_base_color": [
+        0.021,
+        0.025,
+        0.031
+      ],
+      "base_texture": null,
+      "expected_texture": null,
+      "roughness": 0.5799999833106995,
+      "expected_roughness": 0.58,
+      "metallic": 0.0,
+      "expected_metallic": 0.0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "M_HQ_BrushedAlloy",
+      "path": "/Game/Office/FurnitureV1/M_HQ_BrushedAlloy.M_HQ_BrushedAlloy",
+      "instanced_static_meshes": true,
+      "base_color": [
+        0.4399999976158142,
+        0.49000000953674316,
+        0.5199999809265137
+      ],
+      "expected_base_color": [
+        0.44,
+        0.49,
+        0.52
+      ],
+      "base_texture": null,
+      "expected_texture": null,
+      "roughness": 0.30000001192092896,
+      "expected_roughness": 0.3,
+      "metallic": 0.800000011920929,
+      "expected_metallic": 0.8,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "M_HQ_Rubber",
+      "path": "/Game/Office/FurnitureV1/M_HQ_Rubber.M_HQ_Rubber",
+      "instanced_static_meshes": true,
+      "base_color": [
+        0.01899999938905239,
+        0.020999999716877937,
+        0.023000000044703484
+      ],
+      "expected_base_color": [
+        0.019,
+        0.021,
+        0.023
+      ],
+      "base_texture": null,
+      "expected_texture": null,
+      "roughness": 0.9200000166893005,
+      "expected_roughness": 0.92,
+      "metallic": 0.0,
+      "expected_metallic": 0.0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "M_HQ_MatteScreen",
+      "path": "/Game/Office/FurnitureV1/M_HQ_MatteScreen.M_HQ_MatteScreen",
+      "instanced_static_meshes": true,
+      "base_color": [
+        0.02500000037252903,
+        0.04500000178813934,
+        0.061000000685453415
+      ],
+      "expected_base_color": [
+        0.025,
+        0.045,
+        0.061
+      ],
+      "base_texture": null,
+      "expected_texture": null,
+      "roughness": 0.27000001072883606,
+      "expected_roughness": 0.27,
+      "metallic": 0.0,
+      "expected_metallic": 0.0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "M_HQ_MonitorHousing",
+      "path": "/Game/Office/FurnitureV1/M_HQ_MonitorHousing.M_HQ_MonitorHousing",
+      "instanced_static_meshes": true,
+      "base_color": [
+        0.023000000044703484,
+        0.02800000086426735,
+        0.03500000014901161
+      ],
+      "expected_base_color": [
+        0.023,
+        0.028,
+        0.035
+      ],
+      "base_texture": null,
+      "expected_texture": null,
+      "roughness": 0.4300000071525574,
+      "expected_roughness": 0.43,
+      "metallic": 0.0,
+      "expected_metallic": 0.0,
+      "errors": [],
+      "passed": true
+    },
+    {
+      "name": "M_HQ_DisplayMark",
+      "path": "/Game/Office/FurnitureV1/M_HQ_DisplayMark.M_HQ_DisplayMark",
+      "instanced_static_meshes": true,
+      "base_color": [
+        0.1899999976158142,
+        0.2800000011920929,
+        0.3400000035762787
+      ],
+      "expected_base_color": [
+        0.19,
+        0.28,
+        0.34
+      ],
+      "base_texture": null,
+      "expected_texture": null,
+      "roughness": 0.550000011920929,
+      "expected_roughness": 0.55,
+      "metallic": 0.0,
+      "expected_metallic": 0.0,
+      "errors": [],
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "note": "Verified actual UMaterial usage flag and base/roughness/metallic graph inputs. Runtime shader compilation and RTX rendering still separate checks."
+}
