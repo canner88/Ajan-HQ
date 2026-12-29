@@ -72,14 +72,14 @@ export function createOfficeServer({stateFile=join(root,'portfolio-state.json'),
   if(path==='/studio/proofs')return json(res,200,proofRegistry());
   if(path?.startsWith('/studio-proof/')||path?.startsWith('/demos/')){const rel=proofFile(path);if(!rel)return json(res,404,{error:'Kanıt/demo bulunamadı'});return file(res,join(root,rel));}
   if(/^\/humans\/(aisha_formal|andre_casual|arjun_smart|daniel_formal|emma_casual|kenji_formal|leo_smart|mei_casual|olivia_smart|sophia_formal)\.glb$/.test(path)){return file(res,join(root,'humans',path.split('/').pop()))}
-  if(/^\/materials\/(stone-color|stone-normal|wood-color|wood-normal|fabric)\.webp$/.test(path))return file(res,join(root,'materials',path.split('/').pop()));
+  if(/^\/materials\/(stone-color|stone-normal|wood-color|wood-normal|fabric|v14-(?:oak|stone|cloth)-(?:diff|normal|rough))\.webp$/.test(path))return file(res,join(root,'materials',path.split('/').pop()));
   if(path==='/lite'||path==='/lite/')return file(res,join(root,'public','lite.html'));
   if(path==='/lite.js'||path==='/lite.css')return file(res,join(root,'public',path.slice(1)));
   if(path==='/dashboard')return file(res,join(root,'public','index.html'));
   if(path==='/shared-office'||path==='/shared-office/')return file(res,join(root,'shared-ui','index.html'));
   if(path==='/shared-office/character-lab.html')return file(res,join(root,'shared-ui','character-lab.html'));
   if(/^\/shared-office\/assets\/[a-zA-Z0-9_-]+\.(js|css)$/.test(path))return file(res,join(root,'shared-ui','assets',path.split('/').pop()));
-  if(/^\/shared-assets\/(chair_office_amf_black_a01|computer_monitor_office_a01|computer_keyboard_a01|computer_mouse_office_b01|computer_printer_office_a01)\.glb$/.test(path))return file(res,join(root,'shared-assets',path.split('/').pop()));
+  if(/^\/shared-assets\/(chair_office_amf_black_a01|computer_monitor_office_a01|computer_keyboard_a01|computer_mouse_office_b01|computer_printer_office_a01|drawer_cabinet_polyhaven)\.glb$/.test(path))return file(res,join(root,'shared-assets',path.split('/').pop()));
   if(path==='/tinyasr-assets/worker.js'){res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'none'");return file(res,join(root,'integrations','tinyasr-local','worker.js'))}
   if(/^\/tinyasr-assets\/(tinyasr\.wasm|silero_vad\.onnx\.gz|tr-az\.tzf\.gz|LICENSE|manifest\.json)$/.test(path)){return file(res,join(root,'integrations','tinyasr-local',path.split('/').pop()))}
   if(path==='/shared-asset-attribution')return file(res,join(root,'shared-assets','ATTRIBUTION.txt'));

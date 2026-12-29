@@ -1,0 +1,100 @@
+[
+  {
+    "asset": "oak",
+    "kind": "diff",
+    "size": 641756,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_diff_1k.jpg",
+    "md5": "39a99df4e328d62d74f3122722a64a95"
+  },
+  {
+    "asset": "oak",
+    "kind": "normal",
+    "size": 484844,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_nor_gl_1k.jpg",
+    "md5": "d05406f5fdaf51f0d7b115b35d9af1b7"
+  },
+  {
+    "asset": "oak",
+    "kind": "rough",
+    "size": 865194,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/oak_veneer_01/oak_veneer_01_rough_1k.jpg",
+    "md5": "a19b44176a078b9ae93314133848c9aa"
+  },
+  {
+    "asset": "cloth",
+    "kind": "diff",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_diff_1k.jpg",
+    "md5": "5c0981092ba0129d5951720ea23d50c2",
+    "size": 942966
+  },
+  {
+    "asset": "cloth",
+    "kind": "normal",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_nor_gl_1k.jpg",
+    "md5": "a6371d03b033a1c20e1c2758136ac757",
+    "size": 1045151
+  },
+  {
+    "asset": "cloth",
+    "kind": "rough",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/poly_wool_herringbone/poly_wool_herringbone_rough_1k.jpg",
+    "md5": "9f85f667517ee9c7f3cc85214058a7d8",
+    "size": 857426
+  },
+  {
+    "asset": "drawer_cabinet",
+    "kind": "textures/drawer_cabinet_arm_1k.jpg",
+    "size": 124942,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/drawer_cabinet/drawer_cabinet_arm_1k.jpg",
+    "md5": "ce7a177bd99d4aa87a95f84dab5eb7a6"
+  },
+  {
+    "asset": "drawer_cabinet",
+    "kind": "textures/drawer_cabinet_nor_gl_1k.jpg",
+    "size": 61593,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/drawer_cabinet/drawer_cabinet_nor_gl_1k.jpg",
+    "md5": "151891cdd9db147046f951525f849f7f"
+  },
+  {
+    "asset": "drawer_cabinet",
+    "kind": "textures/drawer_cabinet_diff_1k.jpg",
+    "size": 150011,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/drawer_cabinet/drawer_cabinet_diff_1k.jpg",
+    "md5": "bb0311ae77d1779bc5b37396a029f6f3"
+  },
+  {
+    "asset": "drawer_cabinet",
+    "kind": "drawer_cabinet.bin",
+    "size": 798852,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/4k/drawer_cabinet/drawer_cabinet.bin",
+    "md5": "1f0d93118e12628d0b79c7dd8d11b80e"
+  },
+  {
+    "asset": "drawer_cabinet",
+    "kind": "gltf",
+    "size": 8031,
+    "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/drawer_cabinet/drawer_cabinet_1k.gltf",
+    "md5": "4ee75e02d0a2c383c61950c614d78cf8"
+  },
+  {
+    "asset": "stone",
+    "kind": "diff",
+    "size": 557814,
+    "md5": "929f604bfe0f38041afdcf4676a9f777",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_floor_tiles_02/large_floor_tiles_02_diff_1k.jpg"
+  },
+  {
+    "asset": "stone",
+    "kind": "normal",
+    "size": 228980,
+    "md5": "3e7cb144a9928dcc8edc336614814d45",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_floor_tiles_02/large_floor_tiles_02_nor_gl_1k.jpg"
+  },
+  {
+    "asset": "stone",
+    "kind": "rough",
+    "size": 435217,
+    "md5": "543d5f2cb129ac96ccc76f2c427c622e",
+    "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/large_floor_tiles_02/large_floor_tiles_02_rough_1k.jpg"
+  }
+]

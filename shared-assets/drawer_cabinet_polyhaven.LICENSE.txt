@@ -1,0 +1,5 @@
+Source: Drawer Cabinet, Ulan Cabanilla / Poly Haven
+https://polyhaven.com/a/drawer_cabinet
+License: Creative Commons CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+Adapted using Blender 4.3.2: decimate ratio .22; images resized to 512 pixels; exported to GLB. Source file hashes: docs/v14-material-sources.json.

@@ -20,7 +20,8 @@ export function buildOfficeExtension(parent,mat,block,summaryCallback=()=>[]){
  const cy=(r1,r2,h,x,y,z,m,seg=12)=>{const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r1,r2,h,seg),m);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;root.add(mesh);return mesh;};
  const f=id=>{const a=extensionFootprint(id);if(!a)throw Error('unknown footprint '+id);return a;};
  for(const a of EXTENSION_FOOTPRINTS)block?.(a.x,a.z,a.w,a.d);
- b(6,.15,11,-11,-.075,0,mat.roomTile);
+ const wingFloor=mat.roomTile.clone();for(const k of ['map','normalMap','roughnessMap']){if(wingFloor[k]){wingFloor[k]=wingFloor[k].clone();wingFloor[k].repeat.x=6/1.8;}}
+ b(6,.15,11,-11,-.075,0,wingFloor);
  b(6,.10,11,-11,2.91,0,paint.plaster,.006,ceiling);
  for(const a of EXTENSION_FOOTPRINTS.filter(a=>a.kind==='wall')){
   const corridor=a.id.startsWith('corridor-wall');
