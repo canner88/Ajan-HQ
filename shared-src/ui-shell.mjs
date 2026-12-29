@@ -1,4 +1,4 @@
-export const PANEL_TITLES=Object.freeze({zones:'Ofis alanları',agents:'Ajanlar',tasks:'Görev yönetimi',activity:'Canlı hareketler'});
+export const PANEL_TITLES=Object.freeze({operations:'Operasyon merkezi',zones:'Ofis alanları',agents:'Ajanlar',tasks:'Görev yönetimi',activity:'Canlı hareketler'});
 export function shellState(state,action){switch(action.type){case 'panel':return PANEL_TITLES[action.panel]?{...state,panel:action.panel,inspector:true,nav:false}:state;case 'inspector':return {...state,inspector:!state.inspector,nav:false};case 'nav':return state.narrow?{...state,nav:!state.nav,inspector:false}:{...state,compact:!state.compact,nav:false};case 'close':return {...state,nav:false,inspector:false};case 'resize':return {...state,narrow:!!action.narrow,nav:false,inspector:!action.narrow};default:return state;}}
 export function mountShell(doc=document){
  const $=id=>doc.getElementById(id),m=matchMedia('(max-width:1040px)'),body=doc.body;

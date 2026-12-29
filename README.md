@@ -1,4 +1,4 @@
-# Ajan HQ — V14 Web Light
+# Ajan HQ — V16 Web Light
 Tek bir ortak 3B ofiste ajanları, görevleri, kararları ve test kanıtlarını yöneten yerel çalışma alanı. Three.js, iskeletli insanlar, FPS ve üstten kamera, dokuz işlevsel alan, üç dörder kişilik çalışma adası ve ayrı yönetim masası, doğal dolaşım. OpenBot bağlantısı isteğe bağlıdır.
 
 ## Başlat
@@ -27,3 +27,6 @@ node tools/start.mjs
 [V14 gerçekçi mobilyalar ve malzemeler](docs/office-realism-v14.md). [V13 3×4 oturma düzeni ve mobilya](docs/office-layout-v13.md). V12 biyomekanik yürüyüş: 24/24 odaklı test geçti. [V12 kaynakları ve doğrulama](docs/character-biomechanics-v12.md). V11 karakter ve animasyon turu: 21/21 odaklı test geçti. [Hareket doğrulaması](docs/character-motion-v11.md). Geçmiş V10 Windows koşusunda 195/195 test geçti. Temiz kaynak kurulumu temel olarak bağımsız çalışır. Gerçek sağlayıcı, RTX 4060 ön plan performansı ve mikrofon kabulü ayrı aşamalardır. Tam entegrasyon testleri mevcut yerel veri ve isteğe bağlı model dosyaları gerektirebilir. [Kalite kapıları](docs/hq-release-readiness.md), [test çıktısı](evidence/hq-final-quality-tests.txt).
 ## Lisans ve kaynaklar
 Üçüncü taraf varlıkların lisansları korunur: [Rocketbox](docs/ROCKETBOX-NOTICES.md), [Avatar Studio](docs/AVATAR-STUDIO-LICENSE.txt), [NVIDIA SimReady](shared-assets/ATTRIBUTION.txt) ve [bağımlılık bildirimleri](docs/third-party/). TinyASR ikili/model dosyaları dağıtılmaz. Depo görünürlüğü, üçüncü taraf lisanslarının dışında yeni bir yeniden dağıtım lisansı verildiği anlamına gelmez.
+
+## V16 operations
+Read-only agent PC, explicit provider scope alerts, grouped attention queue and observed session lineage. [Local approval and event metadata guide](docs/agent-workspace.md). Humanoit remains separate: [helper setup](docs/humanoit-helper.md).

@@ -54,7 +54,15 @@ export function normalizeProviderEvent(raw,state,now=Date.now()){
  if(['test-start','test-pass','test-fail'].includes(kind))category='test';
  if(kind==='failure'||kind==='test-fail'){errorCode=pick(raw.errorCode??'unknown',errorCodes,'Unknown error category');severity=pick(raw.severity??'moderate',severities,'Unknown severity')}
  if(kind==='message'){fail(!validId(raw.targetRunId),'Invalid target run');targetRunId=raw.targetRunId;targetSource=pick(raw.targetSource??source,SOURCES,'Invalid target source');fail(source===targetSource&&targetRunId===raw.runId,'Self message is not collaboration')}
- return {eventId:raw.eventId,source,runId:raw.runId,taskId:raw.taskId,observedAt:normalized,sequence,kind,phase:canonical[kind],category,errorCode,severity,targetRunId,targetSource,usage};
+ const metadata={};
+ // Optional, explicitly reported identifiers; never infer parent, model or scope
+ // from prompts, raw provider logs, command lines or a planned task.
+ if(raw.observedProject!=null){fail(!validId(raw.observedProject)||/^(sk-|ghp_|github_pat_|AKIA)/i.test(raw.observedProject),'Invalid observed project');metadata.observedProject=raw.observedProject}
+ if(raw.agentId!=null){fail(typeof raw.agentId!=='string'||!(/^[a-f0-9]{24}$/).test(raw.agentId),'Invalid agent identity');metadata.agentId=raw.agentId}
+ if(raw.model!=null){fail(typeof raw.model!=='string'||!(/^[A-Za-z0-9][A-Za-z0-9._:/-]{0,79}$/).test(raw.model)||/^(sk-|ghp_|github_pat_|AKIA)/i.test(raw.model),'Invalid model label');metadata.model=raw.model}
+ if(raw.parentRunId!=null){fail(!validId(raw.parentRunId),'Invalid parent run');const parentSource=pick(raw.parentSource??source,SOURCES,'Invalid parent source');fail(parentSource===source&&raw.parentRunId===raw.runId,'Run cannot parent itself');metadata.parentRunId=raw.parentRunId;metadata.parentSource=parentSource}
+ else fail(raw.parentSource!=null,'Parent source requires parent run');
+ return {eventId:raw.eventId,source,runId:raw.runId,taskId:raw.taskId,observedAt:normalized,sequence,kind,phase:canonical[kind],category,errorCode,severity,targetRunId,targetSource,usage,...metadata};
 }
 function checkHistory(events){
  const runs=new Map();
@@ -71,7 +79,13 @@ function checkHistory(events){
    if(e.usage.currency){fail(row.currency&&row.currency!==e.usage.currency,'Run currency cannot change');row.currency=e.usage.currency;}
    fail(row.inputTokens!==null&&row.cachedInputTokens!==null&&row.cachedInputTokens>row.inputTokens,'Cached tokens exceed measured input');
   }
+  if(e.agentId){fail(row.agentId&&row.agentId!==e.agentId,'Run agent identity changed');row.agentId=e.agentId}
+  if(e.parentRunId){const parent=e.parentSource+'|'+e.parentRunId;fail(row.parent&&row.parent!==parent,'Run parent changed');row.parent=parent}
   runs.set(k,row);
+ }
+ for(const k of runs.keys()){
+  const seen=new Set([k]);let parent=runs.get(k)?.parent;
+  while(parent&&runs.has(parent)){fail(seen.has(parent),'Run parent cycle');seen.add(parent);parent=runs.get(parent)?.parent}
  }
  for(const e of events)if(e.kind==='message'){
   const dest=runs.get(e.targetSource+'|'+e.targetRunId);
@@ -102,6 +116,11 @@ function runsOf(events,now){
  for(const e of [...events].sort(order)){
   const k=key(e),r=runs.get(k)??{source:e.source,runId:e.runId,taskId:e.taskId,phase:null,phaseAt:null,observedAt:e.observedAt,kind:e.kind,count:0,category:null,errorCode:null,severity:null,inputTokens:null,outputTokens:null,cachedInputTokens:null,reportedCostMicros:null,currency:null};
   r.count++;r.observedAt=e.observedAt;r.kind=e.kind;
+  if(e.kind!=='usage'&&e.kind!=='message'){r.lastAction=e.kind;r.lastActionAt=e.observedAt;r.lastTool=e.category??null}
+  if(e.model)r.model=e.model;
+  if(e.agentId)r.agentId=e.agentId;
+  if(e.parentRunId){r.parentRunId=e.parentRunId;r.parentSource=e.parentSource}
+  if(e.observedProject){r.observedProject=e.observedProject;r.scopeAt=e.observedAt}
   if(e.phase!==null){r.phase=e.phase;r.phaseAt=e.observedAt;r.category=e.category;r.errorCode=e.errorCode;r.severity=e.severity}
   if(e.usage){for(const field of usageKeys){if(e.usage[field]!==null)r[field]=e.usage[field]}if(e.usage.currency)r.currency=e.usage.currency}
   runs.set(k,r);

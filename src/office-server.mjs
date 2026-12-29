@@ -11,10 +11,11 @@ import {validateProviderEventFile,providerEventView} from './v8-events.mjs';
 import {readOpenBotPresence} from './openbot-presence.mjs';
 import {decisionCenter} from './decision-center.mjs';
 import {proofRegistry,proofFile} from './evidence-registry.mjs';
+import {listWorkspace,readWorkspacePreview} from './agent-workspace.mjs';
 const root=resolve(fileURLToPath(new URL('..',import.meta.url)));
 const security={'X-Content-Type-Options':'nosniff','X-Frame-Options':'DENY','Referrer-Policy':'no-referrer','Permissions-Policy':'geolocation=(), camera=(), microphone=()','Content-Security-Policy':"default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self' blob:; img-src 'self' data: blob:; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",'Cache-Control':'no-store'};
 const mime={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',mjs:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',json:'application/json; charset=utf-8',webp:'image/webp',glb:'model/gltf-binary',txt:'text/plain; charset=utf-8',wav:'audio/wav',wasm:'application/wasm',gz:'application/gzip',png:'image/png',woff2:'font/woff2',svg:'image/svg+xml'};
-export function createOfficeServer({stateFile=join(root,'portfolio-state.json'),observationFile=join(root,'observations.json'),providerEventFile=join(root,'v8-events.json'),openbotDb=null,port=4786,interval=800,uiDir=join(root,'office-ui')}={}){
+export function createOfficeServer({stateFile=join(root,'portfolio-state.json'),observationFile=join(root,'observations.json'),providerEventFile=join(root,'v8-events.json'),workspaceRegistryFile=join(root,'agent-workspaces.json'),openbotDb=null,port=4786,interval=800,uiDir=join(root,'office-ui')}={}){
  let current=null, fingerprint=null, busy=null, timer,observations=[],observerStatus='not-connected',providerEvents=[],providerStatus='not-connected',diagnosticsState=null,archivedTests=[]; const clients=new Set();
  const gateway=chatGateway({credentials:()=>localCredentials(openbotDb?join(dirname(openbotDb),'automation'):null),receiptDir:join(root,'conversation-receipts')});
  const visible=()=>readOpenBotPresence(openbotDb).agents.map(a=>a.id);
@@ -56,6 +57,14 @@ export function createOfficeServer({stateFile=join(root,'portfolio-state.json'),
    try{let body='';for await(const chunk of req){body+=chunk.toString('utf8');if(body.length>5000)return json(res,413,{error:'Mesaj fazla uzun'})}return json(res,200,await gateway.send(JSON.parse(body),visible()))}catch{return json(res,409,{error:'Ajan meşgul, izin yok, limit dolu veya önceki konuşma sonuçlanmadı.'})}
   }
   if(req.method!=='GET'){res.setHeader('Allow','GET');return json(res,405,{error:'Salt okunur'})}
+  if(path==='/api/agent-workspace'||path==='/api/agent-workspace/preview'){
+   const q=new URL(req.url,'http://localhost').searchParams,agent=q.get('agent'),allowed=visible();
+   if(path.endsWith('/preview')){
+    const preview=await readWorkspacePreview(workspaceRegistryFile,agent,q.get('file'),allowed);
+    return preview?json(res,200,preview):json(res,404,{error:'İzinli önizleme bulunamadı'});
+   }
+   return json(res,200,await listWorkspace(workspaceRegistryFile,agent,allowed));
+  }
   if(path==='/api/openbot-chat-capabilities')return json(res,200,await gateway.capabilities(visible()));
   if(/^\/api\/openbot-chat\/[a-f0-9-]{36}\/voice$/.test(path)){try{const key=path.split('/').at(-2),v=await gateway.status(key,visible());if(v.phase!=='completed'||!v.answer)return json(res,409,{error:'Tamamlanmış gerçek yanıt yok'});const profiles=JSON.parse(await readFile(join(root,'agent-assignments.json'),'utf8')).profiles;const p=profiles.find(x=>x.id===v.agent);const wav=await localTTS(root,{text:v.answer.slice(0,2000),rate:Math.round((p?.rate??1)*100),pitch:Math.round(((p?.pitch??1)-1)*100)});res.writeHead(200,{'Content-Type':'audio/wav'});return res.end(wav)}catch{return json(res,503,{error:'Yerel ses oluşturulamadı'})}}
   if(/^\/api\/openbot-chat\/[a-f0-9-]{36}$/.test(path)){try{return json(res,200,await gateway.status(path.split('/').pop(),visible()))}catch(e){if(e?.code==='NO_RECEIPT')return json(res,404,{error:'Bu istek için yerel teslim kaydı bulunamadı.'});return json(res,503,{error:'Gerçek yanıt doğrulanamadı; yeniden gönderilmedi.'})}}

@@ -27,3 +27,6 @@
 /shared-ui/assets/*
 **/*.log
 **/__pycache__/
+
+/agent-workspaces.json
+/agent-workspaces.json.*.tmp
