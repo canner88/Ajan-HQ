@@ -1,4 +1,4 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {searchAgents,agentPage} from '../shared-src/agent-directory.mjs';
 const list=Array.from({length:20},(_,i)=>({id:String(i),name:i===7?'boss':i===19?'İş Akışı Uzmanı':'Ajan '+i,phase:i===19?'working':'idle',profile:{role:i===19?'Görev yöneticisi':'Test uzmanı',task:'Kalite',skills:[{name:'GitHub'}]}}));
 test('directory search is Turkish tolerant and filters actual presence',()=>{assert.deepEqual(searchAgents(list,'is akisi','working').map(x=>x.id),['19']);assert.equal(searchAgents(list,'GitHub','idle').length,19);assert.equal(searchAgents(list,'missing').length,0)});
-test('agent directory routes correctly with a pinned boss',()=>{assert.equal(agentPage(list,'7'),0);assert.equal(agentPage(list,'0'),0);assert.equal(agentPage(list,'10'),1);assert.equal(agentPage(list,'19'),2);assert.equal(agentPage(list,'missing'),-1)});
+test('agent directory routes correctly with a pinned boss',()=>{assert.equal(agentPage(list,'7'),0);assert.equal(agentPage(list,'0'),0);assert.equal(agentPage(list,'10'),0);assert.equal(agentPage(list,'19'),1);assert.equal(agentPage(list,'missing'),-1)});

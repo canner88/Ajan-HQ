@@ -1,7 +1,8 @@
+import {OFFICE_STATIONS,ISLANDS,ISLAND_SPINE_WIDTH,stationFootprint} from '../shared-src/office-layout.mjs';
 import test from 'node:test';import assert from 'node:assert/strict';import {ZONES,NEW_FOOTPRINTS,zoneSummary,metricText} from '../shared-src/office-zone-data.mjs';import {EXTENSION_FOOTPRINTS} from '../shared-src/office-extension-data.mjs';import {boxRect,walkable,walkStep} from '../shared-src/walk.mjs';
 const existing=[[-6.65,2.95,2.5,.09],[-3.65,2.95,1,.09],[-3.1,4.22,.09,2.55],[3.25,2.95,1.55,.09],[6.8,2.95,2.4,.09],[2.47,4.22,.09,2.55],[4.4,4.4,2.7,.85],[5.9,-4.65,1.5,.7],[-7.15,-4.55,.8,.8],[7.1,-4.5,.8,.8],[3.6,3.62,.57,.57],[5.15,3.62,.57,.57],[-7.18,4.32,.9,.39]];
 for(let k=0;k<5;k++)existing.push([-5.8+k*1.04,-5.13,1,.45]);
-for(let i=0;i<10;i++){const row=Math.floor(i/5),x=i===7?-5.25:[-5.35,-3.15,-.05,2.15,5.35][i%5],z=i===7?3.86:row===0?-.58:.58;existing.push([x,z,2.1,.98],[x,z+(row===0?-1:1),.72,.88]);}
+for(const station of OFFICE_STATIONS){const fp=stationFootprint(station);for(const f of [fp.desk,fp.chair])existing.push([f.x,f.z,f.w,f.d]);}for(const a of ISLANDS)existing.push([a.x,a.z,ISLAND_SPINE_WIDTH,.10]);
 const obstacles=[...existing.map(x=>boxRect(...x)),...NEW_FOOTPRINTS.map(f=>boxRect(f.x,f.z,f.w,f.d)),...EXTENSION_FOOTPRINTS.map(f=>boxRect(f.x,f.z,f.w,f.d)),boxRect(-8,-3.16,.16,4.68),boxRect(-8,3.16,.16,4.68)];
 test('nine zones share one office and do not obstruct the spawn',()=>{assert.equal(new Set(ZONES.map(z=>z.id)).size,9);assert.ok(walkable(0,3.7,obstacles));for(const f of NEW_FOOTPRINTS)assert.equal(walkable(f.x,f.z,obstacles),false);});
 test('every zone has a reachable interior waypoint',()=>{

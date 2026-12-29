@@ -17,13 +17,14 @@ export function interiorMaterials(renderer,scene,onProgress=()=>{}){
  const tile=new THREE.MeshStandardMaterial({map:stone,normalMap:stoneN,normalScale:new THREE.Vector2(.21,.21),roughness:.64,metalness:.01,color:'#b1b1ae'});
  const wallTile=tile.clone();wallTile.map=stone.clone();wallTile.map.repeat.set(2,.7);wallTile.normalMap=stoneN.clone();wallTile.normalMap.repeat.set(2,.7);wallTile.color.set('#c2bdb4');
  const roomTile=tile.clone();roomTile.map=stone.clone();roomTile.map.repeat.set(9,8);roomTile.normalMap=stoneN.clone();roomTile.normalMap.repeat.set(9,8);
- const veneer=new THREE.MeshStandardMaterial({map:wood,normalMap:woodN,normalScale:new THREE.Vector2(.28,.28),roughness:.47,metalness:.01,color:'#e2c0a0'});
- const walnut=veneer.clone();walnut.color.set('#a98d79');
+ const veneer=new THREE.MeshStandardMaterial({map:wood,normalMap:woodN,normalScale:new THREE.Vector2(.28,.28),roughness:.47,metalness:.01,color:'#e4dacb'});
+ const walnut=veneer.clone();walnut.color.set('#a89b8c');
  const textile=new THREE.MeshStandardMaterial({map:fabric,roughness:.93,metalness:0,color:'#a9a9a9',side:THREE.DoubleSide});
  const glass=new THREE.MeshPhysicalMaterial({color:'#d0dfdf',transparent:true,opacity:.105,roughness:.08,metalness:.03,depthWrite:false,side:THREE.DoubleSide});
  // Self-contained environment reflections; no cloud HDRI requests.
  try{const pmrem=new THREE.PMREMGenerator(renderer);const env=new RoomEnvironment();scene.environment=pmrem.fromScene(env,.02).texture;scene.environmentIntensity=.48;env.dispose();pmrem.dispose()}catch{}
- return {tile,roomTile,wallTile,veneer,walnut,textile,glass,black:mat('#252627',.47,.20),frame:mat('#292a2a',.32,.48),chrome:mat('#919b9e',.19,.78),charcoal:mat('#222527',.64,.08),gray:mat('#a5a5a1',.75,.02),white:mat('#d6d2ca',.7,.02),screen:mat('#111619',.24,.3)};
+ const acoustic=textile.clone();acoustic.map=null;acoustic.bumpMap=fabric;acoustic.bumpScale=.003;acoustic.color.set('#bdbfbd');acoustic.roughness=.96;
+ return {tile,roomTile,wallTile,veneer,walnut,textile,acoustic,glass,black:mat('#252627',.47,.20),frame:mat('#292a2a',.32,.48),chrome:mat('#919b9e',.19,.78),charcoal:mat('#222527',.64,.08),gray:mat('#a5a5a1',.75,.02),white:mat('#d6d2ca',.7,.02),screen:mat('#111619',.24,.3)};
 }
 const rCache=new Map();
 export function round(parent,w,h,d,x,y,z,material,r=.018){const key=[w,h,d,r].join(',');let geo=rCache.get(key);if(!geo){const policy=bevelPolicy(w,h,d,r,fullBevels);geo=policy.kind==='box'?new THREE.BoxGeometry(w,h,d):new RoundedBoxGeometry(w,h,d,policy.segments,policy.radius);rCache.set(key,geo)}const mesh=new THREE.Mesh(geo,material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh}

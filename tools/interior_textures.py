@@ -17,7 +17,7 @@ dy,dx=np.gradient(height);norm=np.stack([-dx*12,-dy*12,np.ones_like(dx)],axis=-1
 # Natural warm oak/walnut top: elongated, correlated grain with variable tone, no photograph used.
 wav=noise(8)*8+noise(80)*3;phase=y*.17+np.sin(x*.008+y*.0017)*2.1+noise(12)*2.8
 grain=np.sin(phase)*4+np.sin(phase*2.2)*2.7+noise(110)*3.4+rng.normal(0,1.2,(N,N))
-wood=np.stack([178+wav+grain,127+wav+grain*.82,83+wav+grain*.6],axis=-1)
+wood=np.stack([170+wav+grain,143+wav+grain*.82,117+wav+grain*.6],axis=-1)
 save('wood-color.webp',wood)
 dy,dx=np.gradient(grain/1000);norm=np.stack([-dx*8,-dy*8,np.ones_like(dx)],axis=-1);norm/=np.linalg.norm(norm,axis=-1,keepdims=True);save('wood-normal.webp',(norm*.5+.5)*255)
 # Woven black upholstery and divider textile.

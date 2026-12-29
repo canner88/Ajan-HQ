@@ -14,5 +14,5 @@ export function mountShell(doc=document){
  const settings=$('settingsDialog');$('settingsOpen').onclick=()=>{if(!settings.open){$('settingsPerf').textContent=$('perfStatus').textContent;$('settingsGpu').textContent=$('scene').dataset.gpu??'GPU bilgisi yok';settings.showModal();}};
  $('settingsClose').onclick=()=>settings.close();$('reset').addEventListener('click',()=>{if(settings.open)settings.close()});
  const observer=new MutationObserver(()=>{$('settingsPerf').textContent=$('perfStatus').textContent;});observer.observe($('perfStatus'),{childList:true,characterData:true,subtree:true});
- render();if(typeof location!=='undefined'&&location.hash==='#settings')$('settingsOpen').click();return {show:panel=>dispatch({type:'panel',panel}),camera:id=>{for(const name of ['overview','interior','walk'])$(name).setAttribute('aria-pressed',String(name===id));},zone:title=>{$('workspaceTitle').textContent=title;}};
+ render();if(typeof location!=='undefined'&&location.hash==='#settings')$('settingsOpen').click();return {show:panel=>dispatch({type:'panel',panel}),camera:id=>{for(const name of ['overview','islands','interior','walk'])$(name).setAttribute('aria-pressed',String(name===id));},zone:title=>{$('workspaceTitle').textContent=title;}};
 }

@@ -29,7 +29,7 @@ export function buildFactoryHall(parent){
  return group;
 }
 export function shadowFootprints(stations){
- const rows=[];for(const s of stations){const angle=s.rotation??0;const x=s.x,z=s.z;rows.push({x,z,w:2.33,d:1.02,angle});rows.push({x:x+Math.sin(angle)*.96,z:z+Math.cos(angle)*.96,w:1.06,d:1.03,angle});}
+ const rows=[];for(const s of stations){const angle=s.rotation??0;const x=s.x,z=s.z;rows.push({x,z,w:(s.width??2.1)+.23,d:1.02,angle});rows.push({x:x+Math.sin(angle)*.96,z:z+Math.cos(angle)*.96,w:1.06,d:1.03,angle});}
  rows.push({x:4.4,z:4.4,w:3,d:1.15,angle:0},{x:.05,z:4.86,w:2.25,d:.9,angle:0},{x:3.15,z:-4.93,w:2,d:.85,angle:0},{x:5.9,z:-4.65,w:1.6,d:.9,angle:0});return rows;
 }
 export function contactShadows(parent,footprints){

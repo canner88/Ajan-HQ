@@ -1,6 +1,6 @@
 import {EXTENSION_ZONES} from './office-extension-data.mjs';
 export const ZONES=Object.freeze([
-{id:'office',title:'Ortak çalışma alanı',description:'Canlı ajanlar ve birebir görüşme',camera:[7.1,1.95,4.9],target:[-2,1.1,-.55],waypoint:[0,3.7]},
+{id:'office',title:'Ortak çalışma alanı',description:'Üç çalışma adasında 12 ajan istasyonu ve birebir görüşme',camera:[7.1,2.12,2.65],target:[-1,1.05,-.40],waypoint:[0,3.7]},
 {id:'boss',title:'Yönetim',description:'Öncelikler, onaylar ve engeller',camera:[-3.3,1.85,2.45],target:[-5.25,1.1,3.86],waypoint:[-4.6,2.55]},
 {id:'meeting',title:'Toplantı',description:'Canlı durum, toplantı ve görevler',camera:[6.6,1.85,2.45],target:[4.5,1.2,4.4],waypoint:[4.65,2.5]},
 {id:'qa',title:'Kalite ve sunum',description:'Gerçek test ve sürüm kanıtları',camera:[1.5,1.85,-2.8],target:[.2,1.45,-4.85],waypoint:[.2,-3.3]},
