@@ -4,7 +4,7 @@ import {GLTFLoader} from '../shared-src/node_modules/three/examples/jsm/loaders/
 import {HUMAN_FILES,poseRig} from '../shared-src/human.js';import {fitContacts} from '../shared-src/contacts.js';
 globalThis.self??=globalThis;globalThis.ProgressEvent??=class ProgressEvent{};
 const sha=b=>createHash('sha256').update(b).digest('hex');
-const files=['human.js','contacts.js','collision-math.mjs','social-motion.mjs'];const sourceFiles={};for(const n of files)sourceFiles[n]=sha(await fs.readFile(new URL('../shared-src/'+n,import.meta.url)));
+const files=['human.js','contacts.js','collision-math.mjs','social-motion.mjs','human-performance.mjs','office-motion-curves.json'];const sourceFiles={};for(const n of files)sourceFiles[n]=sha(await fs.readFile(new URL('../shared-src/'+n,import.meta.url)));
 const entries={};for(const name of HUMAN_FILES){
  const bytes=await fs.readFile(new URL('../humans/'+name+'.glb',import.meta.url)),len=bytes.readUInt32LE(12),json=JSON.parse(bytes.toString('utf8',20,20+len));
  json.buffers[0].uri='data:application/octet-stream;base64,'+bytes.subarray(28+len).toString('base64');delete json.extensionsUsed;delete json.extensionsRequired;delete json.images;delete json.textures;json.materials=json.materials.map(m=>({name:m.name}));

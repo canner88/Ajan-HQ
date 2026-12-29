@@ -37,7 +37,7 @@ test('all actual GLBs: deep furniture intersections through sit/stand and gait e
  const cache=JSON.parse(await readFile(new URL('../../shared-src/fit-cache.json',import.meta.url),'utf8')).entries;
  const collisions=[],envelopes=[];
  for(const name of HUMAN_FILES){
-  const a=poseRig(await geometry(name)),g=new THREE.Group();g.position.z=.87;g.rotation.y=Math.PI;g.add(a.root);g.updateMatrixWorld(true);
+  const a=poseRig(await geometry(name)),g=new THREE.Group();g.position.z=.87;g.rotation.y=Math.PI;g.add(a.root);g.updateMatrixWorld(true);a.name=name;
   for(const reverse of [false,true]){
    for(let i=0;i<=32;i++){
     const progress=(reverse?32-i:i)/32;g.position.z=.87+.13*progress;g.updateMatrixWorld(true);

@@ -67,7 +67,7 @@ export function createOfficeLife({scene,stations,obstacles,zones,applyLocomotion
  function requestHome(m){if(m.state==='waiting-start'){putBack(m.s);return;}if(m.state==='rising'){m.requestReturn=true;return;}if(m.state==='waiting-return'&&m.age<2)return;if(m.state==='sitting'||m.state==='turn-home'||m.state==='returning')return;
  if(routeTo(m,m.home)){m.state='returning';m.age=0;}else{m.state='waiting-return';m.age=0;}}
  function setStand(m,dt,focus=null){
- m.gaitBlend=Math.max(0,(m.gaitBlend??0)-dt*3.5);if(m.gaitBlend>0)applyLocomotion(m.actor,{mode:'walk',phase:m.phase,speed:0,blend:m.gaitBlend});else applyLocomotion(m.actor,{mode:'stand',phase:m.phase,speed:0});
+ m.gaitBlend=Math.max(0,(m.gaitBlend??0)-dt*3.5);if(m.gaitBlend>0)applyLocomotion(m.actor,{mode:'walk',phase:m.phase,speed:0,blend:m.gaitBlend});else applyLocomotion(m.actor,{mode:'stand',phase:m.phase,speed:0,idleTime:elapsed});
  if(focus){const here=pos(m.s),yaw=Math.atan2(focus.x-here.x,focus.z-here.z);m.actor.group.rotation.y=approachAngle(m.actor.group.rotation.y,yaw,dt*2.2);}
  }
  function followRoute(m,dt){

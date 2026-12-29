@@ -77,6 +77,7 @@ export function createOfficeServer({stateFile=join(root,'portfolio-state.json'),
   if(path==='/lite.js'||path==='/lite.css')return file(res,join(root,'public',path.slice(1)));
   if(path==='/dashboard')return file(res,join(root,'public','index.html'));
   if(path==='/shared-office'||path==='/shared-office/')return file(res,join(root,'shared-ui','index.html'));
+  if(path==='/shared-office/character-lab.html')return file(res,join(root,'shared-ui','character-lab.html'));
   if(/^\/shared-office\/assets\/[a-zA-Z0-9_-]+\.(js|css)$/.test(path))return file(res,join(root,'shared-ui','assets',path.split('/').pop()));
   if(/^\/shared-assets\/(chair_office_amf_black_a01|computer_monitor_office_a01|computer_keyboard_a01|computer_mouse_office_b01|computer_printer_office_a01)\.glb$/.test(path))return file(res,join(root,'shared-assets',path.split('/').pop()));
   if(path==='/tinyasr-assets/worker.js'){res.setHeader('Content-Security-Policy',"default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'none'");return file(res,join(root,'integrations','tinyasr-local','worker.js'))}

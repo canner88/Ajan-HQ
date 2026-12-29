@@ -23,7 +23,7 @@ function check(a,name,mode){
 }
 test('all ten actual GLBs: calibrated sit-stand-walk and foot/arm stride, then exact seated restore',async()=>{
  for(const name of HUMAN_FILES){
-  const a=poseRig(await loadGeometry(name)),carrier=new THREE.Group();carrier.add(a.root);carrier.rotation.y=.47;carrier.position.set(2,0,-1);carrier.updateMatrixWorld(true);
+  const a=poseRig(await loadGeometry(name)),carrier=new THREE.Group();carrier.add(a.root);carrier.rotation.y=.47;carrier.position.set(2,0,-1);carrier.updateMatrixWorld(true);a.name=name;
   a.lengths=Object.fromEntries(['Left','Right'].map(s=>[s,[pos(a.b[s+'UpLeg']).distanceTo(pos(a.b[s+'Leg'])),pos(a.b[s+'Leg']).distanceTo(pos(a.b[s+'Foot']))]]));
   const seatedY=a.root.position.y,seatedHead=pos(a.b.Head).y,seatedHand=pos(a.b.LeftHand).clone(),groupBefore=carrier.position.clone();
   for(let i=0;i<=32;i++){applyLocomotion(a,{mode:'transition',progress:i/32});check(a,name,'transition '+i)}

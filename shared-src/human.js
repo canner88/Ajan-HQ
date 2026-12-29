@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js';
 import {socialStep,socialOffsets} from './social-motion.mjs';
+import {motionCurve,postureMix,facePose,fingerTap} from './human-performance.mjs';
 export const HUMAN_FILES=['aisha_formal','andre_casual','arjun_smart','daniel_formal','emma_casual','kenji_formal','leo_smart','mei_casual','olivia_smart','sophia_formal'];
 export const HUMAN_ROLES={elif:'sophia_formal',product:'olivia_smart',research:'aisha_formal',engineering:'daniel_formal',creative:'emma_casual',qa:'mei_casual',knowledge:'kenji_formal',operations:'andre_casual',growth:'leo_smart',finance:'arjun_smart'};
 export const humanFor=role=>HUMAN_ROLES[role]??'daniel_formal';
@@ -89,7 +90,17 @@ export function poseRig(root){
  if(finalSoles.length)root.position.y+=.018-Math.min(...finalSoles.map(p=>p.y));
  root.updateMatrixWorld(true);
  const morphs=[];root.traverse(o=>{if(o.isSkinnedMesh&&o.morphTargetDictionary&&o.morphTargetInfluences)morphs.push(o)});
- return {root,b,all,poses,morphs,bones:all.length,bindPose,bindY,seatedY:root.position.y};
+ const fingerAxes={};
+ for(const [side,sign] of [['Left',1],['Right',-1]]){
+  const hand=b[side+'Hand'],mid=b[side+'HandMiddle1'],idx=b[side+'HandIndex1'],pink=b[side+'HandPinky1'];if(!hand||!mid||!idx||!pink)continue;
+  const f=worldPos(mid).sub(worldPos(hand)).normalize(),l=worldPos(idx).sub(worldPos(pink)).normalize(),normal=f.cross(l).normalize().multiplyScalar(sign);
+  for(const digit of ['Index','Middle','Ring','Pinky'])for(const segment of [1,2]){
+   const n=side+'Hand'+digit+segment,j=b[n],child=b[side+'Hand'+digit+(segment+1)];if(!j||!child)continue;
+   const d=worldPos(child).sub(worldPos(j)).normalize(),axis=d.cross(normal).normalize().applyQuaternion(j.getWorldQuaternion(new THREE.Quaternion()).invert());
+   if(axis.lengthSq()>.9)fingerAxes[n]=axis;
+  }
+ }
+ return {root,b,all,poses,morphs,bones:all.length,bindPose,bindY,seatedY:root.position.y,fingerAxes};
 }
 export function applyBlend(actor,left,right,mix){restoreSeatedRoot(actor);for(const [n,joint] of actor.all)joint.quaternion.slerpQuaternions(actor.poses[left][n],actor.poses[right][n],mix);actor.root.updateMatrixWorld(true);actor.root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()})}
 export function applyPose(actor,key){const pose=actor.poses[key];if(!pose)return;restoreSeatedRoot(actor);for(const [n,joint] of actor.all)joint.quaternion.copy(pose[n]);actor.root.updateMatrixWorld(true);actor.root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()})}
@@ -112,12 +123,19 @@ function aimLeg(a,side,sign,target,toeDir){
  const K=H.clone().addScaledVector(d,along).addScaledVector(front,bend),F=H.clone().addScaledVector(d,len);
  aim(root,hip,knee,K.sub(H));aim(root,knee,ankle,F.sub(worldPos(knee)));aim(root,ankle,b[side+'ToeBase'],toeDir);
 }
-function poseStandingArms(a,phase=0,walking=false){
+function poseStandingArms(a,phase=0,walking=false,authored=null){
  const {root,b}=a;
  for(const [side,sign] of [['Left',1],['Right',-1]]){
   const shoulder=worldPos(b[side+'Arm']),elbow=worldPos(b[side+'ForeArm']),wrist=worldPos(b[side+'Hand']);
   const reach=shoulder.distanceTo(elbow)+elbow.distanceTo(wrist)-.035,z=walking?-sign*.15*Math.cos(phase*Math.PI*2):.035,x=sign*.075;
-  const y=-Math.sqrt(Math.max(.01,reach*reach-x*x-z*z));twoBoneArm(root,b,side,sign,shoulder.clone().add(v(x,y,z)),v(sign*.035,-1,.10+z*.35),.18);
+  const y=-Math.sqrt(Math.max(.01,reach*reach-x*x-z*z)),offset=v(x,y,z);
+  if(authored){const source=v(...authored[sign===1?'l':'r']).multiplyScalar(reach+.035);
+   // Retarget only the upper body; existing shoe/contact solving stays authoritative.
+   // Bound the authored swing to the office's measured navigation envelope.
+   source.x=sign*THREE.MathUtils.clamp(Math.abs(source.x),.035,.12);source.z=THREE.MathUtils.clamp(source.z,-.19,.19);
+   offset.lerp(source,.48);
+  }
+  twoBoneArm(root,b,side,sign,shoulder.clone().add(offset),v(sign*.035,-1,.10+offset.z*.35),.18);
  }
 }
 function gaitOffset(phase){const p=((phase%1)+1)%1;if(p<.5)return {z:.18-.72*p,y:0};
@@ -137,11 +155,13 @@ function prepareLocomotion(a){
   }
   poseStandingArms(a);floorRig(a);const stand=rigFrame(a),ankles={Left:worldPos(b.LeftFoot),Right:worldPos(b.RightFoot)},walk=[],transition=[];
   for(let i=0;i<WALK_FRAMES;i++){
-   const phase=i/WALK_FRAMES;assignFrame(a,stand);worldRotation(root,b.Spine2,Y,.042*Math.cos(phase*Math.PI*2));worldRotation(root,b.Spine1,X,.035);
+   const phase=i/WALK_FRAMES,authored=motionCurve(a.name?.includes('formal')?'formal':'casual',phase);assignFrame(a,stand);
+   worldRotation(root,b.Spine2,Y,.042*Math.cos(phase*Math.PI*2)*.65+THREE.MathUtils.clamp(authored.twist,-.14,.14)*.22);
+   worldRotation(root,b.Spine1,X,.025+THREE.MathUtils.clamp(authored.lean,0,.18)*.14);
    for(const [side,sign] of [['Left',1],['Right',-1]]){
     const o=gaitOffset(phase+(sign<0?.5:0)),target=ankles[side].clone().add(v(0,.035+o.y,o.z));aimLeg(a,side,sign,target,toeDirs[side]);
    }
-   poseStandingArms(a,phase,true);floorRig(a);walk.push(rigFrame(a));
+   poseStandingArms(a,phase,true,authored);floorRig(a);walk.push(rigFrame(a));
   }
   const seated={y:a.seatedY,pose:a.poses.idleA};
   for(let i=0;i<=TRANSITION_FRAMES;i++){
@@ -159,7 +179,7 @@ function interpolateFrame(a,left,right,mix,stand=null,stride=1){
  a.root.updateMatrixWorld(true);a.root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()});
 }
 export const LOCOMOTION_CYCLE_METERS=.72;
-export function applyLocomotion(a,{mode='stand',phase=0,progress=0,speed=1,blend=1}={}){
+export function applyLocomotion(a,{mode='stand',phase=0,progress=0,speed=1,blend=1,idleTime=null}={}){
  const L=prepareLocomotion(a);a.locomotionMode=mode;
  if(mode==='transition'){
   const u=THREE.MathUtils.clamp(Number.isFinite(progress)?progress:0,0,1)*TRANSITION_FRAMES,i=Math.floor(u);
@@ -173,6 +193,11 @@ export function applyLocomotion(a,{mode='stand',phase=0,progress=0,speed=1,blend
   interpolateFrame(a,L.walk[i],L.walk[(i+1)%WALK_FRAMES],u-i,L.stand,stride);return;
  }
  interpolateFrame(a,L.stand,L.stand,0);
+ if(Number.isFinite(idleTime)){
+  const authored=motionCurve('standing',(idleTime+(a.phase??0))/2.5),carrier=a.root.parent?.getWorldQuaternion(new THREE.Quaternion())??new THREE.Quaternion();
+  worldRotation(a.root,a.b.Spine2,X.clone().applyQuaternion(carrier),THREE.MathUtils.clamp(authored.lean-.04,-.05,.05)*.22);
+  worldRotation(a.root,a.b.Head,Y.clone().applyQuaternion(carrier),Math.sin(idleTime*.74+(a.phase??0))*.035);
+ }
 }
 // Apply after a standing locomotion pose. Phase is elapsed seconds; it is
 // purely visual, not inferred speech. Every frame restarts at the same calibrated
@@ -207,11 +232,11 @@ export function applySocialGesture(a,{phase=0,intensity=1,lead=false}={}){
  root.updateMatrixWorld(true);root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()});return true;
 }
 export async function makeHuman(name){
- const gltf=await load(name),root=clone(gltf.scene);root.name='Human_'+name;let meshes=0,maps=0;root.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false;o.receiveShadow=true;meshes++;for(const mat of (Array.isArray(o.material)?o.material:[o.material]))if(mat?.map)maps++}});
+ const gltf=await load(name),root=clone(gltf.scene);root.name='Human_'+name;let meshes=0,maps=0;root.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false;o.receiveShadow=true;o.castShadow=(Array.isArray(o.material)?o.material:[o.material]).every(m=>!m.transparent);meshes++;for(const mat of (Array.isArray(o.material)?o.material:[o.material]))if(mat?.map)maps++}});
  if(meshes<3||maps<3)throw Error('Human textures missing');const actor=poseRig(root);actor.texturedMaterials=maps;actor.phase=0;actor.last=0;actor.target=new THREE.Quaternion();actor.micro=new THREE.Quaternion();actor.group=new THREE.Group();actor.group.rotation.y=Math.PI;actor.group.add(root);actor.name=name;applyPose(actor,'idleA');return actor
 }
 export function animateHuman(a,seconds,status,focus=null){
- const pair=MOTION_STATES[status]??MOTION_STATES.queued,phase=a.phase??0,active=status==='running',blend=(1+Math.sin(seconds*(active?.58:.34)+phase))/2;
+ const pair=MOTION_STATES[status]??MOTION_STATES.queued,phase=a.phase??0,active=status==='running',blend=postureMix(seconds,phase,active);
  const dt=a.last?Math.min(.1,Math.max(.001,seconds-a.last)):.03;a.last=seconds;const damping=1-Math.exp(-dt*5);
  a.socialState=socialStep(a.socialState,focus,dt,seconds,phase);const social=socialOffsets(a.socialState);
  if(a.motionStatus===undefined)a.motionStatus=status;
@@ -223,14 +248,19 @@ export function animateHuman(a,seconds,status,focus=null){
   if(trans){const leg=Math.min(trans.route.length,Math.floor(elapsed/.65)),t=THREE.MathUtils.smoothstep(elapsed-leg*.65,0,.65);const from=leg? a.poses[trans.route[leg-1]][key]:trans.from[key],to=leg<trans.route.length?a.poses[trans.route[leg]][key]:target.clone();target.slerpQuaternions(from,to,t)}
   let amp=0,axis=Z;
   if(key==='Head'){amp=Math.sin(seconds*.9+phase)*.025;axis=Y}
-  else if(key==='Spine2'){amp=Math.sin(seconds*1.5+phase)*.006;axis=X}
+  else if(key==='Spine2'){const breath=motionCurve('seated',(seconds+phase)/1.66667);amp=THREE.MathUtils.clamp((breath.lean-.14)*.045,-.004,.004)+Math.sin(seconds*1.16+phase)*.002;axis=X}
   else if(key==='LeftEye'||key==='RightEye'){amp=Math.sin(seconds*1.7+phase)*.018;axis=Y}
-  else if(active&&!trans&&/Hand(Index|Middle|Ring|Pinky)[12]$/.test(key)){amp=Math.sin(seconds*(9+(key.length%3))+phase+key.charCodeAt(0))*.06;axis=Z}
+  else if(active&&!trans&&a.fingerAxes?.[key]){
+   const digit=['Index','Middle','Ring','Pinky'].findIndex(n=>key.includes(n)),side=key.startsWith('Left')?'Left':'Right';
+   amp=fingerTap(seconds,phase,digit,side)*(key.endsWith('1')?.045:.065);axis=a.fingerAxes[key];
+  }
   else if(active&&!trans&&key.endsWith('ForeArm')){amp=Math.sin(seconds*7+phase+(key.startsWith('Right')?1.8:0))*.009;axis=Z}
   if(amp)target.multiply(a.micro.setFromAxisAngle(axis,amp));const gaze=social[key];if(gaze){target.multiply(a.micro.setFromAxisAngle(Y,gaze.yaw));target.multiply(a.micro.setFromAxisAngle(X,gaze.pitch))}joint.quaternion.slerp(target,damping);
  }
- const period=3.6+(phase%1.3),t=(seconds+phase)%period,blink=t<.18?Math.sin(t/.18*Math.PI):0;
- for(const mesh of a.morphs){const d=mesh.morphTargetDictionary,w=mesh.morphTargetInfluences;for(const k of ['eyeBlinkLeft','eyeBlinkRight'])if(d[k]!==undefined)w[d[k]]=blink;for(const k of ['mouthSmileLeft','mouthSmileRight'])if(d[k]!==undefined)w[d[k]]=status==='done'?.10:0;}
 }
-
-
+export function animateFace(a,seconds,status='queued',speech=0){
+ const pose=facePose(seconds,a.phase??0,status,speech),dt=a.lastFace==null?.05:Math.min(.2,Math.max(.001,seconds-a.lastFace));a.lastFace=seconds;
+ for(const mesh of a.morphs){const d=mesh.morphTargetDictionary,w=mesh.morphTargetInfluences;
+  for(const [key,goal] of Object.entries(pose)){if(d[key]===undefined)continue;const alpha=key.startsWith('eyeBlink')?1:1-Math.exp(-dt*13);w[d[key]]+=(goal-w[d[key]])*alpha}
+ }
+}

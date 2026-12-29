@@ -1,4 +1,4 @@
-# Ajan HQ — V10 Web Light
+# Ajan HQ — V11 Web Light
 Tek bir ortak 3B ofiste ajanları, görevleri, kararları ve test kanıtlarını yöneten yerel çalışma alanı. Three.js, iskeletli insanlar, FPS ve üstten kamera, dokuz işlevsel alan, doğal dolaşım. OpenBot bağlantısı isteğe bağlıdır.
 
 ## Başlat
@@ -8,6 +8,7 @@ Tek bir ortak 3B ofiste ajanları, görevleri, kararları ve test kanıtlarını
 4. Tarayıcıda **http://127.0.0.1:4796/shared-office/** aç.
 
 Başlangıç için npm kurulumu, ücretli API ya da gerçek OpenBot hesabı gerekmez. Uygulama önceden derlenmiş UI ve lisanslı 3B modelleri içerir. İlk açılışta yalnız boş yerel kayıtlar ve örnek HQ görev şablonları hazırlanır; gerçek ajan veya tamamlanmış iş uydurulmaz. Mevcut kayıtlar üzerine yazılmaz.
+- Karakter stüdyosu (10 rig / bağımsız hareket önizlemesi): http://127.0.0.1:4796/shared-office/character-lab.html
 - Kararlar: http://127.0.0.1:4796/decisions/
 - Hafif görünüm: http://127.0.0.1:4796/lite/
 - Farklı port: `node tools/start.mjs --port 4797`
@@ -23,6 +24,6 @@ npm ci --prefix shared-src
 npm run build --prefix shared-src
 node tools/start.mjs
 ```
-Geçmiş V10 Windows koşusunda 195/195 test geçti. Temiz kaynak kurulumu temel olarak bağımsız çalışır. Gerçek sağlayıcı, RTX 4060 ön plan performansı ve mikrofon kabulü ayrı aşamalardır. Tam entegrasyon testleri mevcut yerel veri ve isteğe bağlı model dosyaları gerektirebilir. [Kalite kapıları](docs/hq-release-readiness.md), [test çıktısı](evidence/hq-final-quality-tests.txt).
+V11 karakter ve animasyon turu: 21/21 odaklı test geçti. [Hareket doğrulaması](docs/character-motion-v11.md). Geçmiş V10 Windows koşusunda 195/195 test geçti. Temiz kaynak kurulumu temel olarak bağımsız çalışır. Gerçek sağlayıcı, RTX 4060 ön plan performansı ve mikrofon kabulü ayrı aşamalardır. Tam entegrasyon testleri mevcut yerel veri ve isteğe bağlı model dosyaları gerektirebilir. [Kalite kapıları](docs/hq-release-readiness.md), [test çıktısı](evidence/hq-final-quality-tests.txt).
 ## Lisans ve kaynaklar
 Üçüncü taraf varlıkların lisansları korunur: [Rocketbox](docs/ROCKETBOX-NOTICES.md), [Avatar Studio](docs/AVATAR-STUDIO-LICENSE.txt), [NVIDIA SimReady](shared-assets/ATTRIBUTION.txt) ve [bağımlılık bildirimleri](docs/third-party/). TinyASR ikili/model dosyaları dağıtılmaz. Depo görünürlüğü, üçüncü taraf lisanslarının dışında yeni bir yeniden dağıtım lisansı verildiği anlamına gelmez.
