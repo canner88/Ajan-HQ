@@ -47,13 +47,13 @@ test('all actual GLBs: deep furniture intersections through sit/stand and gait e
   }
   g.position.z=.87;g.updateMatrixWorld(true);
   let radius=0,x=0,z=0;
-  for(let i=0;i<48;i++){
-   applyLocomotion(a,{mode:'walk',phase:i/48,speed:.87});
+  for(let i=0;i<120;i++){
+   applyLocomotion(a,{mode:'walk',phase:i/120,speed:.87});
    for(const {p} of points(a)){radius=Math.max(radius,Math.hypot(p.x,p.z-.87));x=Math.max(x,Math.abs(p.x));z=Math.max(z,Math.abs(p.z-.87));}
   }
   envelopes.push({name,radius,x,z});
  }
- assert.ok(Math.max(...envelopes.map(e=>e.radius))<.44,'walking envelope exceeded .44m radius');
+ assert.ok(Math.max(...envelopes.map(e=>e.radius))<.44,'walking envelope exceeded .44m radius: '+JSON.stringify(envelopes));
  console.log('gait envelopes (meters)',JSON.stringify(envelopes));
  console.log('collision samples',collisions.length,JSON.stringify(collisions.slice(0,18)));
  assert.equal(collisions.length,0,'deep vertex collisions: '+JSON.stringify(collisions.slice(0,4)));

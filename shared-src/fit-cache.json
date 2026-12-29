@@ -1,12 +1,14 @@
 {
   "version": 1,
   "sourceFiles": {
-    "human.js": "f7d10b651e78e5872785d43fda137c34afb522b24d158e6c433fd943ac4d3721",
+    "human.js": "76e188578985544b56bbdbde10e1858dd03f9546491744d96987b51bcdf35dae",
     "contacts.js": "cd5723eeea69b1cf9ba354e46577102d2887e9c26fd6e476fc46d26e4b8adb1b",
     "collision-math.mjs": "277fec9e114830ef01cece3c916e4aca70d1bec74e4072cc862c26bc63059063",
     "social-motion.mjs": "7a10147bbc32c3a025c5505cb3b53e3aa662ea62a87a0ec0371510c96312d07e",
     "human-performance.mjs": "d351a85bbd759184b4b9084fcfc467c9c2303d7686fb4b39a1d1af98574d468a",
-    "office-motion-curves.json": "a3cd92b6c68c92e81b872899672798a6b96acba1c83575325a9b212af98eb65e"
+    "office-motion-curves.json": "a3cd92b6c68c92e81b872899672798a6b96acba1c83575325a9b212af98eb65e",
+    "biomechanical-gait.mjs": "5bed5484987483fa775ce2cf375a354c8cc07f797b1bfbaa4114078cdb2e3dd1",
+    "gait-reference.json": "86393fc6b884a62c84a19e10c2b91203a58e496d3f51ad9d469a0d021ac776ff"
   },
   "entries": {
     "aisha_formal": {

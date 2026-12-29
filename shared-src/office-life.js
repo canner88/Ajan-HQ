@@ -1,3 +1,4 @@
+import {CYCLE_METERS} from './biomechanical-gait.mjs';
 import * as THREE from 'three';
 import {boxRect,walkable,bounds} from './walk.mjs';
 import {BODY_RADIUS,MIN_AGENT_DISTANCE,findRoute,safeMove,circleObstacle,rectOverlap,pairSpots,approachAngle,distance} from './crowd-motion.mjs';
@@ -80,7 +81,7 @@ export function createOfficeLife({scene,stations,obstacles,zones,applyLocomotion
  const speed=.87*Math.max(0,1-facing/.96);
  const move=safeMove(a,target,dt,speed,obstacles,otherBodies(m.s));
  m.actor.group.position.set(move.x,0,move.z);
- if(move.moved>.0001){m.phase+=move.moved/.72;m.stuck=0;m.gaitBlend=Math.min(1,(m.gaitBlend??0)+dt*3.8);applyLocomotion(m.actor,{mode:'walk',phase:m.phase,speed:speed,blend:m.gaitBlend});}
+ if(move.moved>.0001){m.phase+=move.moved/CYCLE_METERS;m.stuck=0;m.gaitBlend=Math.min(1,(m.gaitBlend??0)+dt*3.8);applyLocomotion(m.actor,{mode:'walk',phase:m.phase,speed:speed,blend:m.gaitBlend});}
  else{m.stuck+=dt;setStand(m,dt);}
  if(move.arrived){m.index++;if(m.index>=m.route.length)return true;}
  if(m.stuck>2.5){if(!routeTo(m,m.goal,true)&&m.stuck>7){if(m.state==='outbound'){m.requestReturn=true;pair&&(pair.returning=true);}else{m.state='waiting-return';m.age=0;}}}

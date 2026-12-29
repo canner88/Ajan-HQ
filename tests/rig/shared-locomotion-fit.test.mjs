@@ -2,6 +2,7 @@ import test from 'node:test';import assert from 'node:assert/strict';import {rea
 import * as THREE from '../../shared-src/node_modules/three/build/three.module.js';
 import {GLTFLoader} from '../../shared-src/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
 import {HUMAN_FILES,poseRig,applyPose,applyLocomotion,LOCOMOTION_CYCLE_METERS} from '../../shared-src/human.js';
+import {gaitFoot} from '../../shared-src/biomechanical-gait.mjs';
 globalThis.self??=globalThis;globalThis.ProgressEvent??=class ProgressEvent {};
 async function loadGeometry(name){
  const bytes=await readFile(new URL('../../humans/'+name+'.glb',import.meta.url)),len=bytes.readUInt32LE(12),json=JSON.parse(bytes.toString('utf8',20,20+len));
@@ -28,11 +29,11 @@ test('all ten actual GLBs: calibrated sit-stand-walk and foot/arm stride, then e
   const seatedY=a.root.position.y,seatedHead=pos(a.b.Head).y,seatedHand=pos(a.b.LeftHand).clone(),groupBefore=carrier.position.clone();
   for(let i=0;i<=32;i++){applyLocomotion(a,{mode:'transition',progress:i/32});check(a,name,'transition '+i)}
   const standHead=pos(a.b.Head).y;assert.ok(standHead-seatedHead>.22,name+' rise '+(standHead-seatedHead));assert.equal(a.root.parent,carrier);assert.ok(carrier.position.equals(groupBefore));
-  const f=[],hands=[],planted=[[],[]];for(let i=0;i<48;i++){applyLocomotion(a,{mode:'walk',phase:i/48,speed:i<24?.35:.9});check(a,name,'walk '+i);const left=carrier.worldToLocal(pos(a.b.LeftFoot)),right=carrier.worldToLocal(pos(a.b.RightFoot));assert.ok(left.x>right.x+.04,name+' crossed feet');f.push(left.z-right.z);planted[i<24?0:1].push((i<24?left.z:right.z)+LOCOMOTION_CYCLE_METERS*i/48);hands.push(carrier.worldToLocal(pos(a.b.LeftHand)).z-carrier.worldToLocal(pos(a.b.RightHand)).z);}
+  const f=[],hands=[],planted=[[],[]];for(let i=0;i<120;i++){applyLocomotion(a,{mode:'walk',phase:i/120,speed:i<60?.35:.9});check(a,name,'walk '+i);const left=carrier.worldToLocal(pos(a.b.LeftFoot)),right=carrier.worldToLocal(pos(a.b.RightFoot));assert.ok(left.x>right.x+.04,name+' crossed feet');f.push(left.z-right.z);for(const [idx,foot] of [[0,left],[1,right]]){const ref=gaitFoot(i/120+idx*.5);if(ref.stance)planted[idx].push(foot.z+LOCOMOTION_CYCLE_METERS*ref.phase);}hands.push(carrier.worldToLocal(pos(a.b.LeftHand)).z-carrier.worldToLocal(pos(a.b.RightHand)).z);}
   for(const p of planted)assert.ok(Math.max(...p)-Math.min(...p)<.002,name+' stance foot drift '+(Math.max(...p)-Math.min(...p)));
   assert.ok(Math.min(...f)<-.19&&Math.max(...f)>.19,name+' insufficient stride');assert.ok(Math.min(...hands)<-.11&&Math.max(...hands)>.11,name+' insufficient arm swing');
   for(let i=32;i>=0;i--){applyLocomotion(a,{mode:'transition',progress:i/32});check(a,name,'reverse '+i)}
   applyPose(a,'idleA');assert.ok(Math.abs(a.root.position.y-seatedY)<1e-9);assert.ok(pos(a.b.LeftHand).distanceTo(seatedHand)<1e-6);
  }
- assert.equal(LOCOMOTION_CYCLE_METERS,.72);
+ assert.equal(LOCOMOTION_CYCLE_METERS,.62);
 });
