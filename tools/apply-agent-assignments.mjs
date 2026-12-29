@@ -4,7 +4,9 @@ import {createHash} from 'node:crypto';
 import {localCredentials} from '../src/openbot-chat.mjs';
 const alias=id=>createHash('sha256').update(id).digest('hex').slice(0,24);
 const config=JSON.parse(fs.readFileSync('agent-assignments.json','utf8'));
-const creds=()=>localCredentials('C:\\Users\\caner\\AppData\\Roaming\\OpenBot\\automation');
+const automationRoot=process.env.AJAN_HQ_OPENBOT_AUTOMATION || (process.env.APPDATA?path.join(process.env.APPDATA,'OpenBot','automation'):null);
+if(!automationRoot)throw Error('Set AJAN_HQ_OPENBOT_AUTOMATION to your own OpenBot automation directory.');
+const creds=()=>localCredentials(automationRoot);
 async function call(p,opts={}){const {origin,token}=creds(),r=await fetch(origin+p,{...opts,headers:{authorization:'Bearer '+token,...opts.headers},redirect:'error',signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('HTTP '+r.status);const raw=await r.text();if(raw.length>200000)throw Error('response bounds');return JSON.parse(raw)}
 const list=await call('/v1/agents'),receipt=[];
 const marker='<!-- AJAN-HQ-PROFILE-V1 -->',endMarker='<!-- END-AJAN-HQ-PROFILE-V1 -->';
