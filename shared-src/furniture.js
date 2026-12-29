@@ -68,7 +68,7 @@ export function finishBenchDesk(parent,mat,index){
 
  // Slim cable routing cover at the rear, no extra objects in front of keyboard.
  dark.push([box(.23,.012,.085),-.58,.809,-.33]);
- batch(g,trim,mat.frame);batch(g,dark,mat.charcoal);batch(g,metal,mat.chrome);return g;
+ batch(g,trim,mat.frame);batch(g,dark,mat.charcoal);batch(g,metal,mat.brass??mat.chrome);return g;
 }
 // The seat moves and height-fits with the avatar. Arm supports sit beyond the
 // body envelope and below the resting hands; their dimensions are shared by QA.
@@ -98,9 +98,10 @@ function detailMaterials(mat){
   panel:new THREE.MeshStandardMaterial({color:'#3e4347',roughness:.48,metalness:.45}),
   rubber:new THREE.MeshStandardMaterial({color:'#23282a',roughness:.94}),
   paper:new THREE.MeshStandardMaterial({color:'#e4dfd4',roughness:.92}),
-  notebook:new THREE.MeshStandardMaterial({color:'#556367',roughness:.84}),
+  notebooks:['#64786f','#686378','#927c5c','#63788c','#705b50'].map(color=>new THREE.MeshStandardMaterial({color,roughness:.84})),
+  ceramics:['#b1c1ad','#d7c5a8','#ad8170','#d9ded9','#596d70'].map(color=>new THREE.MeshStandardMaterial({color,roughness:.39,metalness:.02})),
   led:new THREE.MeshStandardMaterial({color:'#86c6b7',emissive:'#317d69',emissiveIntensity:.9}),
-  diffuser:new THREE.MeshStandardMaterial({color:'#f5f3e7',emissive:'#f1e6d0',emissiveIntensity:1.35})
+  diffuser:new THREE.MeshStandardMaterial({color:'#fff0d6',emissive:'#ead6b5',emissiveIntensity:1.1})
  });
  return detailMaterialCache.get(mat);
 }
@@ -123,7 +124,7 @@ export function addDetailedWorkstation(parent,mat,index){
  // calibrated position and are placed by the existing NVIDIA asset path.
  batch(root,[[box(.23,.004,.24),.56,.802,.32]],m.rubber);
  const sheetX=-.72;
- batch(root,[[detailSoft(.22,.022,.29,.004),sheetX,.811,.175]],m.notebook);
+ batch(root,[[detailSoft(.22,.022,.29,.004),sheetX,.811,.175]],m.notebooks[(index*3)%m.notebooks.length]);
  batch(root,[[box(.206,.012,.273),sheetX,.816,.175],[box(.186,.002,.251),sheetX,.823,.175]],m.paper);
  const lines=[];for(let i=0;i<9;i++)lines.push([box(.157,.0006,.0016),sheetX,.825,.071+i*.025]);batch(root,lines,mat.gray);
  const spiral=[];for(let i=0;i<9;i++)spiral.push([new THREE.TorusGeometry(.007,.0016,5,10),sheetX-.105,.825,.055+i*.028,0,Math.PI/2]);
@@ -139,7 +140,7 @@ export function addDetailedWorkstation(parent,mat,index){
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(.034,.061,.048,24,1,false),m.powder);cap.position.set(.074,.326,.087);cap.castShadow=true;lamp.add(cap);
   const disk=new THREE.Mesh(new THREE.CircleGeometry(.053,24),m.diffuser);disk.rotation.x=Math.PI/2;disk.position.set(.074,.301,.087);lamp.add(disk);
  }else{
-  const cupMaterial=index%3===0?mat.walnut:mat.white,cup=new THREE.Mesh(new THREE.CylinderGeometry(.038,.031,.075,20,1,true),cupMaterial);cup.position.set(-.79,.844,-.29);cup.castShadow=cup.receiveShadow=true;root.add(cup);
+  const cupMaterial=m.ceramics[(index*2)%m.ceramics.length],cup=new THREE.Mesh(new THREE.CylinderGeometry(.038,.031,.075,20,1,true),cupMaterial);cup.position.set(-.79,.844,-.29);cup.castShadow=cup.receiveShadow=true;root.add(cup);
   const handle=new THREE.Mesh(new THREE.TorusGeometry(.022,.005,8,16,Math.PI*1.5),cupMaterial);handle.position.set(-.747,.847,-.29);root.add(handle);
   const coffee=new THREE.Mesh(new THREE.CircleGeometry(.034,18),new THREE.MeshBasicMaterial({color:'#443024'}));coffee.rotation.x=-Math.PI/2;coffee.position.set(-.79,.871,-.29);root.add(coffee);
  }
@@ -161,3 +162,4 @@ export function placeCabinetWithin(parent,source,x,z){
  model.position.set(-center.x*model.scale.x,-bounds.min.y*model.scale.y,-center.z*model.scale.z);holder.position.set(x,0,z);
  holder.updateMatrixWorld(true);return holder;
 }
+

@@ -1,1 +1,1 @@
-export function avatarForAgent(agent,fallback,available){const chosen=agent?.profile?.avatar;return typeof chosen==='string'&&available.includes(chosen)?chosen:fallback;}
+export function avatarForAgent(agent,fallback,available){const profile=agent?.profile??{},candidate=profile.modelId;if(typeof candidate==='string'&&/^agent-model-(?:0[1-9]|1[0-9]|20)$/.test(candidate)&&available.includes(candidate))return candidate;const chosen=profile.avatar;return typeof chosen==='string'&&available.includes(chosen)?chosen:fallback;}

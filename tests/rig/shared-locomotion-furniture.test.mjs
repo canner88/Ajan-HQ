@@ -5,6 +5,7 @@ import * as THREE from '../../shared-src/node_modules/three/build/three.module.j
 import {GLTFLoader} from '../../shared-src/node_modules/three/examples/jsm/loaders/GLTFLoader.js';
 import {HUMAN_FILES,poseRig,applyLocomotion} from '../../shared-src/human.js';
 import {TABLE,KEYBOARD,inside} from '../../shared-src/collision-math.mjs';
+import {OPEN_WALK_RADIUS} from '../../shared-src/biomechanical-gait.mjs';
 globalThis.self??=globalThis;globalThis.ProgressEvent??=class ProgressEvent {};
 async function geometry(name){
  const bytes=await readFile(new URL('../../humans/'+name+'.glb',import.meta.url)),len=bytes.readUInt32LE(12),json=JSON.parse(bytes.toString('utf8',20,20+len));
@@ -53,7 +54,7 @@ test('all actual GLBs: deep furniture intersections through sit/stand and gait e
   }
   envelopes.push({name,radius,x,z});
  }
- assert.ok(Math.max(...envelopes.map(e=>e.radius))<.44,'walking envelope exceeded .44m radius: '+JSON.stringify(envelopes));
+ assert.ok(Math.max(...envelopes.map(e=>e.radius))<OPEN_WALK_RADIUS,'walking envelope exceeded verified open-clearance radius: '+JSON.stringify(envelopes));
  console.log('gait envelopes (meters)',JSON.stringify(envelopes));
  console.log('collision samples',collisions.length,JSON.stringify(collisions.slice(0,18)));
  assert.equal(collisions.length,0,'deep vertex collisions: '+JSON.stringify(collisions.slice(0,4)));

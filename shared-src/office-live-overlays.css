@@ -1,0 +1,12 @@
+.hqLiveOverlay{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
+.hqLiveBubble{position:absolute;top:0;left:0;display:flex;flex-direction:column;gap:2px;box-sizing:border-box;padding:5px 8px;background:rgba(13,25,37,.92);border:1px solid #729cae;border-radius:7px;color:#e8f5f7;font-size:11px;line-height:1.22;box-shadow:0 2px 8px #0005;pointer-events:none;overflow:hidden}
+.hqLiveBubble[hidden],.hqLiveBubble small[hidden]{display:none}
+.hqLiveBubble strong,.hqLiveBubble small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hqLiveBubble strong{font-size:10px;color:#a8cdce}
+.hqLiveBubble span{font-weight:650}
+.hqLiveBubble small{font-size:10px;color:#b7d1d6}
+.hqLiveBubble[data-phase=completed]{border-color:#7cbd90}
+.hqLiveBubble[data-phase=failed],.hqLiveBubble[data-phase=interrupted]{border-color:#dfaa78}
+.hqMeetingRecord{margin:8px 0;padding:7px 9px;border-left:2px solid #729cae;background:#ffffff08}
+.hqMeetingRecord small,.hqMeetingRecord span{display:block;overflow-wrap:anywhere}
+.hqMeetingRecord small{opacity:.75;margin-bottom:5px}

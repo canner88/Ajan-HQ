@@ -1,14 +1,15 @@
 {
   "version": 1,
   "sourceFiles": {
-    "human.js": "76e188578985544b56bbdbde10e1858dd03f9546491744d96987b51bcdf35dae",
-    "contacts.js": "cd5723eeea69b1cf9ba354e46577102d2887e9c26fd6e476fc46d26e4b8adb1b",
-    "collision-math.mjs": "277fec9e114830ef01cece3c916e4aca70d1bec74e4072cc862c26bc63059063",
-    "social-motion.mjs": "7a10147bbc32c3a025c5505cb3b53e3aa662ea62a87a0ec0371510c96312d07e",
-    "human-performance.mjs": "d351a85bbd759184b4b9084fcfc467c9c2303d7686fb4b39a1d1af98574d468a",
-    "office-motion-curves.json": "a3cd92b6c68c92e81b872899672798a6b96acba1c83575325a9b212af98eb65e",
-    "biomechanical-gait.mjs": "5bed5484987483fa775ce2cf375a354c8cc07f797b1bfbaa4114078cdb2e3dd1",
-    "gait-reference.json": "86393fc6b884a62c84a19e10c2b91203a58e496d3f51ad9d469a0d021ac776ff"
+    "human.js": "b20785d95a25e77a35ba3ad8bd0b201fc63daf8d122e6a47f2574241961ec7cd",
+    "stock-calibration.mjs": "388f0872eca464f8e96f9aa507e18dae17e7937739fc2d6c71f5a5e0f87526eb",
+    "contacts.js": "d4b94d3df128dffb2862d274c7640a01de3d7c17e62268aa439a142616783ea7",
+    "collision-math.mjs": "0cd5298d8ae1a9cc5070779de1a1372c0d8cd486ef2a9b1ae32ee9863691182b",
+    "social-motion.mjs": "568b3475e4642fb0019bc311cf374eaf05b00652c245b1fbbda7e0f75d2ea884",
+    "human-performance.mjs": "3134bda1f9176bc240bd6c03e3c38972dca782346ac8ba40f812da97c6e4dfb6",
+    "office-motion-curves.json": "47ea88a2152d4e30e7fd8c453c8e6217b5f6ddb35ac186ea08468598604b8a06",
+    "biomechanical-gait.mjs": "804e60b661fb8ff7cc5be861ab24959e13cc0d8a1ff2034b8cb3deb5d0f5e730",
+    "gait-reference.json": "0518bbe0b150b42cbf126b12f2ecf57a19fd1c283d57c50446d45fb271a5982f"
   },
   "entries": {
     "aisha_formal": {

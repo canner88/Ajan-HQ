@@ -1,14 +1,20 @@
+import {isStockCalibrated,stockSolePoints,stockRestZ} from './stock-calibration.mjs';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {clone} from 'three/examples/jsm/utils/SkeletonUtils.js';
 import {socialStep,socialOffsets} from './social-motion.mjs';
 import {motionCurve,postureMix,facePose,fingerTap} from './human-performance.mjs';
-import {gaitFoot,gaitTorso,CYCLE_METERS} from './biomechanical-gait.mjs';
+import {gaitFoot,gaitTorso,CYCLE_METERS,STANCE_FRACTION,gaitClearanceProfile} from './biomechanical-gait.mjs';
+import {loadOpenGameMotionLibrary,bindOpenGameMotion} from './opengame-motion.mjs';
+let gameMotionPromise;
+function gameMotionLibrary(){return gameMotionPromise??=loadOpenGameMotionLibrary().catch(()=>null);}
+function gameMotionSample(a,name,phase,weight=.2,upperBody=true,loop=true){return !!a.gameMotion?.sample(name,phase,{upperBody,weight,loop});}
 export const HUMAN_FILES=['aisha_formal','andre_casual','arjun_smart','daniel_formal','emma_casual','kenji_formal','leo_smart','mei_casual','olivia_smart','sophia_formal'];
 export const HUMAN_ROLES={elif:'sophia_formal',product:'olivia_smart',research:'aisha_formal',engineering:'daniel_formal',creative:'emma_casual',qa:'mei_casual',knowledge:'kenji_formal',operations:'andre_casual',growth:'leo_smart',finance:'arjun_smart'};
 export const humanFor=role=>HUMAN_ROLES[role]??'daniel_formal';
 const loader=new GLTFLoader(),cache=new Map(),v=(x=0,y=0,z=0)=>new THREE.Vector3(x,y,z);
-function load(name){if(!HUMAN_FILES.includes(name))return Promise.reject(new Error('Unknown avatar'));if(!cache.has(name))cache.set(name,loader.loadAsync('/humans/'+name+'.glb').catch(e=>{cache.delete(name);throw e}));return cache.get(name)}
+const localAvatar=name=>/^agent-model-(?:0[1-9]|1[0-9]|20)$/.test(name);
+function load(name){if(!HUMAN_FILES.includes(name)&&!localAvatar(name))return Promise.reject(new Error('Unknown avatar'));const url=(localAvatar(name)?'/local-agent-models/':'/humans/')+name+'.glb';if(!cache.has(name))cache.set(name,loader.loadAsync(url).catch(e=>{cache.delete(name);throw e}));return cache.get(name)}
 function boneMap(root){const map={};root.traverse(o=>{if(o.isBone)map[o.name.replace(/^mixamorig[:_]?/,'')]=o});return map}
 function worldPos(b){return b.getWorldPosition(v())}
 function worldRotation(root,bone,axis,angle){if(!bone)return;root.updateMatrixWorld(true);const world=bone.getWorldQuaternion(new THREE.Quaternion()),parent=bone.parent.getWorldQuaternion(new THREE.Quaternion());bone.quaternion.copy(parent.invert().multiply(new THREE.Quaternion().setFromAxisAngle(axis,angle).multiply(world)));root.updateMatrixWorld(true)}
@@ -23,6 +29,7 @@ function twoBoneArm(root,b,side,sign,target,forward,bendOut=.30){
  if(idx&&pink){const lateral=worldPos(idx).sub(worldPos(pink));lateral.addScaledVector(forward,-lateral.dot(forward)).normalize();const target=v(-sign,0,0);target.addScaledVector(forward,-target.dot(forward)).normalize();const angle=Math.atan2(forward.dot(lateral.clone().cross(target)),lateral.dot(target));worldRotation(root,wrist,forward,angle)}
 }
 const X=v(1,0,0),Y=v(0,1,0),Z=v(0,0,1);
+function solePoints(root){return isStockCalibrated(root)?stockSolePoints(root,THREE.Vector3):meshPoints(root,o=>/shoe/i.test(o.name))}
 // Sample the actual deformed visible mesh, not a skeleton proxy. At rig setup
 // the root is unparented, so these positions are in avatar space.
 function meshPoints(root,accept){
@@ -31,11 +38,11 @@ function meshPoints(root,accept){
  for(let i=0;i<o.geometry.attributes.position.count;i++){o.getVertexPosition(i,point);pts.push(point.clone().applyMatrix4(o.matrixWorld))}});
  return pts
 }
-function fitRest(root,b,side,preferred,pts){
+function fitRest(root,b,side,preferred,pts,key){
  // Position the wrist above the actual clothed thigh and align it to the knee;
  // the hand extends forward, so use its full projected contact strip.
  const hip=worldPos(b[side+'UpLeg']),knee=worldPos(b[side+'Leg']);
- const z=THREE.MathUtils.clamp(preferred[2],.17,.27),center=hip.clone().lerp(knee,(z-hip.z)/(knee.z-hip.z));
+ const z=stockRestZ(root,side,key,preferred[2],THREE.MathUtils.clamp),center=hip.clone().lerp(knee,(z-hip.z)/(knee.z-hip.z));
  const x=center.x+(side==='Left'?1:-1)*.02;
  const near=pts.filter(p=>Math.abs(p.x-x)<.055&&p.z>z-.018&&p.z<z+.115&&p.y>center.y-.035&&p.y<center.y+.15);
  const top=near.length?Math.max(...near.map(p=>p.y)):center.y+.07;
@@ -62,12 +69,12 @@ export function poseRig(root){
  const b=boneMap(root);for(const k of ['Hips','Spine','Spine1','Spine2','Head','LeftUpLeg','RightUpLeg','LeftLeg','RightLeg','LeftFoot','RightFoot','LeftArm','RightArm','LeftForeArm','RightForeArm','LeftHand','RightHand'])if(!b[k])throw Error('Missing rig joint '+k);
  const bindPose=Object.fromEntries(Object.entries(b).map(([n,j])=>[n,j.quaternion.clone()])),bindY=root.position.y,bindX=root.position.x;
  for(const [side,sign] of [['Left',1],['Right',-1]]){aim(root,b[side+'UpLeg'],b[side+'Leg'],v(sign*.13,-.09,.99));aim(root,b[side+'Leg'],b[side+'Foot'],v(sign*.015,-.99,-.10));aim(root,b[side+'Foot'],b[side+'ToeBase'],v(sign*.12,-.14,1))}
- root.updateMatrixWorld(true);const shoe=meshPoints(root,o=>/shoe/i.test(o.name)),feet=[b.LeftToeBase,b.RightToeBase,b.LeftFoot,b.RightFoot].filter(Boolean);
+ root.updateMatrixWorld(true);const shoe=solePoints(root),feet=[b.LeftToeBase,b.RightToeBase,b.LeftFoot,b.RightFoot].filter(Boolean);
  const sole=shoe.length?Math.min(...shoe.map(p=>p.y)):Math.min(...feet.map(f=>worldPos(f).y))-.035;
  root.position.y+=.004-sole;root.updateMatrixWorld(true);
  // Some imported bind matrices lag the first transformed skeleton update.
  // Re-evaluate the visible sole after moving the root.
- if(shoe.length){const corrected=meshPoints(root,o=>/shoe/i.test(o.name));root.position.y+=.004-Math.min(...corrected.map(p=>p.y));root.updateMatrixWorld(true)}
+ if(shoe.length){const corrected=solePoints(root);root.position.y+=.004-Math.min(...corrected.map(p=>p.y));root.updateMatrixWorld(true)}
  const thigh=meshPoints(root,o=>!/(shoe|hair)/i.test(o.name));
  const all=Object.entries(b),base=Object.fromEntries(all.map(([name,joint])=>[name,joint.quaternion.clone()])),poses={};
  for(const [key,p] of Object.entries(P)){
@@ -79,7 +86,7 @@ export function poseRig(root){
   worldRotation(root,b.Spine1,Z,p.side);worldRotation(root,b.Neck,Y,p.yaw*.28);worldRotation(root,b.Head,Y,p.yaw*.72);worldRotation(root,b.Head,X,p.look);
   // Slight asymmetric shoulders and anatomically bounded elbow bend.
   const rest=!key.startsWith('work')&&!key.startsWith('withdraw');
-  const armL=rest?fitRest(root,b,'Left',p.l,thigh):v(...p.l),armR=rest?fitRest(root,b,'Right',p.r,thigh):v(...p.r);
+  const armL=rest?fitRest(root,b,'Left',p.l,thigh,key):v(...p.l),armR=rest?fitRest(root,b,'Right',p.r,thigh,key):v(...p.r);
   twoBoneArm(root,b,'Left',1,armL,rest?v(.055,-.035,1):v(...p.forward),rest?.22:.30);
   twoBoneArm(root,b,'Right',-1,armR,rest?v(-.055,-.035,1):v(...p.forward),rest?.22:.30);
   poses[key]=Object.fromEntries(all.map(([name,joint])=>[name,joint.quaternion.clone()]));
@@ -87,7 +94,7 @@ export function poseRig(root){
  // The room's floor/shadow layer finishes at ~1.7 cm. Correct the final
  // visibly posed soles to that plane without changing any joint geometry.
  for(const [n,joint] of all)joint.quaternion.copy(poses.idleA[n]);
- const finalSoles=meshPoints(root,o=>/shoe/i.test(o.name));
+ const finalSoles=solePoints(root);
  if(finalSoles.length)root.position.y+=.018-Math.min(...finalSoles.map(p=>p.y));
  root.updateMatrixWorld(true);
  const morphs=[];root.traverse(o=>{if(o.isSkinnedMesh&&o.morphTargetDictionary&&o.morphTargetInfluences)morphs.push(o)});
@@ -105,7 +112,8 @@ export function poseRig(root){
 }
 export function applyBlend(actor,left,right,mix){restoreSeatedRoot(actor);for(const [n,joint] of actor.all)joint.quaternion.slerpQuaternions(actor.poses[left][n],actor.poses[right][n],mix);actor.root.updateMatrixWorld(true);actor.root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()})}
 export function applyPose(actor,key){const pose=actor.poses[key];if(!pose)return;restoreSeatedRoot(actor);for(const [n,joint] of actor.all)joint.quaternion.copy(pose[n]);actor.root.updateMatrixWorld(true);actor.root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()})}
-// Distinct, locally calibrated standing and walking frames. No imported clips.
+// Calibrated standing and distance-synchronized walking. Authored full-body
+// gait is baked once per rig with planted-foot IK corrections.
 // The avatar faces local +Z; phase is cycles; measured office-safe stride from biomechanics module.
 // This deliberately changes only the rig/root height, not its group trajectory.
 const WALK_FRAMES=60,TRANSITION_FRAMES=16,locomotionCache=new Map();
@@ -113,14 +121,14 @@ function restoreSeatedRoot(a){if(a.locomotionMode){a.root.position.y=a.seatedY;a
 function rigFrame(a){return {y:a.root.position.y,x:a.root.position.x,pose:Object.fromEntries(a.all.map(([n,j])=>[n,j.quaternion.clone()]))};}
 function assignFrame(a,frame){a.root.position.y=frame.y;a.root.position.x=frame.x??a.seatedX;for(const [n,j] of a.all)j.quaternion.copy(frame.pose[n]);a.root.updateMatrixWorld(true);}
 function floorRig(a){
- const pts=meshPoints(a.root,o=>/shoe/i.test(o.name)),sole=pts.length?Math.min(...pts.map(p=>p.y)):Math.min(worldPos(a.b.LeftToeBase??a.b.LeftFoot).y,worldPos(a.b.RightToeBase??a.b.RightFoot).y)-.02;
+ const pts=solePoints(a.root),sole=pts.length?Math.min(...pts.map(p=>p.y)):Math.min(worldPos(a.b.LeftToeBase??a.b.LeftFoot).y,worldPos(a.b.RightToeBase??a.b.RightFoot).y)-.02;
  if(Number.isFinite(sole))a.root.position.y+=.018-sole;a.root.updateMatrixWorld(true);
 }
-function aimLeg(a,side,sign,target,toeDir){
+function aimLeg(a,side,sign,target,toeDir,bendHint=null){
  const {root,b}=a,hip=b[side+'UpLeg'],knee=b[side+'Leg'],ankle=b[side+'Foot'];
  const H=worldPos(hip),l1=H.distanceTo(worldPos(knee)),l2=worldPos(knee).distanceTo(worldPos(ankle)),delta=target.clone().sub(H),d=delta.clone().normalize(),len=THREE.MathUtils.clamp(delta.length(),Math.abs(l1-l2)+.012,l1+l2-.009);
  const along=(l1*l1-l2*l2+len*len)/(2*len),bend=Math.sqrt(Math.max(0,l1*l1-along*along)),front=v(sign*.055,0,1);
- front.addScaledVector(d,-front.dot(d)).normalize();
+ front.addScaledVector(d,-front.dot(d)).normalize();if(bendHint){const h=bendHint.clone().addScaledVector(d,-bendHint.dot(d));if(h.lengthSq()>.001&&h.z>0)front.lerp(h.normalize(),.45).normalize()}
  const K=H.clone().addScaledVector(d,along).addScaledVector(front,bend),F=H.clone().addScaledVector(d,len);
  aim(root,hip,knee,K.sub(H));aim(root,knee,ankle,F.sub(worldPos(knee)));aim(root,ankle,b[side+'ToeBase'],toeDir);
 }
@@ -141,10 +149,11 @@ function poseStandingArms(a,phase=0,walking=false,authored=null){
 }
 function prepareLocomotion(a){
  if(a.locomotion)return a.locomotion;
- if(a.name&&locomotionCache.has(a.name)){a.locomotion=locomotionCache.get(a.name);return a.locomotion;}
+ const sourceReady=!!a.gameMotion?.names?.includes('standard_walk'),cacheKey=a.name?a.name+'|'+(sourceReady?'authored':'fallback'):null;
+ if(cacheKey&&locomotionCache.has(cacheKey)){a.locomotion=locomotionCache.get(cacheKey);return a.locomotion;}
  // Calibration is synchronous and performed once per model, detached so every
  // sample is in the same local frame regardless of actor heading or floor.
- const {root,b}=a,parent=root.parent,prior=rigFrame(a);
+ const {root,b}=a,parent=root.parent,prior=rigFrame(a);let authoredFrames=0;
  if(parent)parent.remove(root);
  try{
   assignFrame(a,{y:a.bindY,x:a.bindX,pose:a.bindPose});const toeDirs={};
@@ -159,32 +168,37 @@ function prepareLocomotion(a){
    worldRotation(root,b.Spine2,Y,bio.counterYaw+THREE.MathUtils.clamp(authored.twist,-.14,.14)*.16);
    worldRotation(root,b.Spine1,Z,bio.side);
    worldRotation(root,b.Spine1,X,.025+bio.lean+THREE.MathUtils.clamp(authored.lean,0,.18)*.10);
-   const legs=[['Left',1],['Right',-1]].map(([side,sign])=>({side,sign,o:gaitFoot(phase+(sign<0?.5:0))}));
+   poseStandingArms(a,phase,true,authored);
+   const usedSource=sourceReady&&gameMotionSample(a,'standard_walk',phase+.22,.60,false,true);if(usedSource)authoredFrames++;
+   const authoredLow=usedSource?Math.min(worldPos(b.LeftFoot).y,worldPos(b.RightFoot).y):0;
+   const legs=[['Left',1],['Right',-1]].map(([side,sign])=>{const o=gaitFoot(phase+(sign<0?.5:0)),hint={};if(usedSource){const H=worldPos(b[side+'UpLeg']),K=worldPos(b[side+'Leg']),F=worldPos(b[side+'Foot']),axis=F.clone().sub(H).normalize();hint.bend=K.clone().sub(H);hint.bend.addScaledVector(axis,-hint.bend.dot(axis));hint.knee=THREE.MathUtils.radToDeg(Math.PI-K.clone().sub(H).normalize().angleTo(F.clone().sub(K).normalize().negate()));hint.lift=Math.max(0,F.y-authoredLow);hint.toe=worldPos(b[side+'ToeBase']).sub(F).normalize();}return {side,sign,o,hint}});
    // Solve a shared support height from measured knee flexion. Keep a small
    // reach margin for shoes and the fixed office collision envelope.
-   const support=legs.filter(l=>l.o.stance).map(({side,o})=>{
+   const support=legs.filter(l=>l.o.stance).map(({side,o,hint})=>{
     const H=worldPos(b[side+'UpLeg']),K=worldPos(b[side+'Leg']),F=worldPos(b[side+'Foot']);
     const l1=H.distanceTo(K),l2=K.distanceTo(F),target=ankles[side].clone().add(v(0,0,o.z));
-    const bend=THREE.MathUtils.degToRad(THREE.MathUtils.clamp(o.kneeDegrees,8,35));
+    const bend=THREE.MathUtils.degToRad(THREE.MathUtils.clamp(Number.isFinite(hint.knee)?o.kneeDegrees*.7+hint.knee*.3:o.kneeDegrees,8,35));
     const reach=Math.min(l1+l2-.010,Math.sqrt(l1*l1+l2*l2+2*l1*l2*Math.cos(bend)));
     const horizontal=(H.x-target.x)**2+(H.z-target.z)**2;
     return H.y-target.y-Math.sqrt(Math.max(.001,reach*reach-horizontal));
    });
    const contactHeight=THREE.MathUtils.clamp(Math.max(...support),.012,.050);
-   for(const {side,sign,o} of legs){
-    const target=ankles[side].clone().add(v(0,contactHeight+o.y,o.z));
+   for(const {side,sign,o,hint} of legs){
+    const swingU=o.stance?0:(o.phase-STANCE_FRACTION)/(1-STANCE_FRACTION);const lift=o.stance?0:Number.isFinite(hint.lift)?o.y*.72+Math.min(.11,hint.lift)*.28*Math.sin(Math.PI*swingU):o.y;
+    const target=ankles[side].clone().add(v(0,contactHeight+lift,o.z));
     const toe=toeDirs[side].clone().applyAxisAngle(X,o.pitch).applyAxisAngle(Y,sign*o.turnout);
-    aimLeg(a,side,sign,target,toe);
+    if(!o.stance&&hint.toe)toe.lerp(hint.toe,.30).normalize();aimLeg(a,side,sign,target,toe,hint.bend);
    }
-   poseStandingArms(a,phase,true,authored);floorRig(a);walk.push(rigFrame(a));
+   floorRig(a);walk.push(rigFrame(a));
   }
+  const clearance=gaitClearanceProfile(a.name),walkProfiles=new Map([[1,walk]]);for(const scale of new Set([clearance.open,clearance.short]))if(scale<1){const frames=[];for(const frame of walk){interpolateFrame(a,frame,frame,0,stand,scale);floorRig(a);frames.push(rigFrame(a))}walkProfiles.set(scale,frames)}
   const seated={y:a.seatedY,x:a.seatedX,pose:a.poses.idleA};
   for(let i=0;i<=TRANSITION_FRAMES;i++){
    const p=i/TRANSITION_FRAMES,t=p*p*(3-2*p);root.position.y=THREE.MathUtils.lerp(seated.y,stand.y,t);root.position.x=THREE.MathUtils.lerp(seated.x,stand.x,t);
    for(const [n,j] of a.all)j.quaternion.slerpQuaternions(seated.pose[n],stand.pose[n],t);
    root.updateMatrixWorld(true);worldRotation(root,b.Spine1,X,Math.sin(Math.PI*p)*.24);floorRig(a);transition.push(rigFrame(a));
   }
-  a.locomotion={stand,walk,transition};if(a.name)locomotionCache.set(a.name,a.locomotion);return a.locomotion;
+  a.locomotion={stand,walk,walkProfiles,clearance,transition,authoredSource:authoredFrames===WALK_FRAMES?'standard_walk':null,authoredFrames};if(cacheKey)locomotionCache.set(cacheKey,a.locomotion);return a.locomotion;
  }finally{assignFrame(a,prior);if(parent)parent.add(root);root.updateMatrixWorld(true);}
 }
 function interpolateFrame(a,left,right,mix,stand=null,stride=1){
@@ -206,13 +220,14 @@ export function applyLocomotion(a,{mode='stand',phase=0,progress=0,speed=1,blend
   // The path controller derives phase from actual distance. Holding stride
   // constant avoids foot skating at low speeds; explicit blend is only for
   // brief stationary gait-entry/exit when desired.
-  interpolateFrame(a,L.walk[i],L.walk[(i+1)%WALK_FRAMES],u-i,L.stand,stride);return;
+  const calibrated=L.walkProfiles?.get(stride);if(calibrated)interpolateFrame(a,calibrated[i],calibrated[(i+1)%WALK_FRAMES],u-i);else interpolateFrame(a,L.walk[i],L.walk[(i+1)%WALK_FRAMES],u-i,L.stand,stride);return;
  }
  interpolateFrame(a,L.stand,L.stand,0);
  if(Number.isFinite(idleTime)){
   const authored=motionCurve('standing',(idleTime+(a.phase??0))/2.5),carrier=a.root.parent?.getWorldQuaternion(new THREE.Quaternion())??new THREE.Quaternion();
   worldRotation(a.root,a.b.Spine2,X.clone().applyQuaternion(carrier),THREE.MathUtils.clamp(authored.lean-.04,-.05,.05)*.22);
   worldRotation(a.root,a.b.Head,Y.clone().applyQuaternion(carrier),Math.sin(idleTime*.74+(a.phase??0))*.035);
+  if(a.gameMotion)gameMotionSample(a,'breathing_idle',(idleTime+(a.phase??0))/(a.gameMotion.duration('breathing_idle')??9.93),.18,true,true);
  }
 }
 // Apply after a standing locomotion pose. Phase is elapsed seconds; it is
@@ -247,9 +262,9 @@ export function applySocialGesture(a,{phase=0,intensity=1,lead=false}={}){
  }
  root.updateMatrixWorld(true);root.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()});return true;
 }
-export async function makeHuman(name){
- const gltf=await load(name),root=clone(gltf.scene);root.name='Human_'+name;let meshes=0,maps=0;root.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false;o.receiveShadow=true;o.castShadow=(Array.isArray(o.material)?o.material:[o.material]).every(m=>!m.transparent);meshes++;for(const mat of (Array.isArray(o.material)?o.material:[o.material]))if(mat?.map)maps++}});
- if(meshes<3||maps<3)throw Error('Human textures missing');const actor=poseRig(root);actor.texturedMaterials=maps;actor.phase=0;actor.last=0;actor.target=new THREE.Quaternion();actor.micro=new THREE.Quaternion();actor.group=new THREE.Group();actor.group.rotation.y=Math.PI;actor.group.add(root);actor.name=name;applyPose(actor,'idleA');return actor
+export async function makeHuman(name,options={}){
+ const gltf=await load(name),root=clone(gltf.scene);root.name='Human_'+name;if(localAvatar(name)&&!options.geometrySame&&Number.isFinite(options.height)&&options.height>.8&&options.height<4){root.scale.multiplyScalar(1.78/options.height);root.userData.stockCalibration=name;root.updateMatrixWorld(true);}let meshes=0,maps=0;root.traverse(o=>{if(o.isSkinnedMesh){o.frustumCulled=false;o.receiveShadow=true;o.castShadow=(Array.isArray(o.material)?o.material:[o.material]).every(m=>!m.transparent);meshes++;for(const mat of (Array.isArray(o.material)?o.material:[o.material]))if(mat?.map)maps++}});
+ if(localAvatar(name)?meshes<1||maps<1:meshes<3||maps<3)throw Error('Human textures missing');const actor=poseRig(root);actor.texturedMaterials=maps;actor.phase=0;actor.last=0;actor.target=new THREE.Quaternion();actor.micro=new THREE.Quaternion();actor.group=new THREE.Group();actor.group.rotation.y=Math.PI;actor.group.add(root);actor.name=name;applyPose(actor,'idleA');try{const lib=await gameMotionLibrary();if(lib)actor.gameMotion=bindOpenGameMotion(actor.root,lib,{bindPose:actor.bindPose});}catch{}return actor
 }
 export function animateHuman(a,seconds,status,focus=null){
  const pair=MOTION_STATES[status]??MOTION_STATES.queued,phase=a.phase??0,active=status==='running',blend=postureMix(seconds,phase,active);

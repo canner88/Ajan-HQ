@@ -1,32 +1,42 @@
-# Ajan HQ — V16 Web Light
-Tek bir ortak 3B ofiste ajanları, görevleri, kararları ve test kanıtlarını yöneten yerel çalışma alanı. Three.js, iskeletli insanlar, FPS ve üstten kamera, dokuz işlevsel alan, üç dörder kişilik çalışma adası ve ayrı yönetim masası, doğal dolaşım. OpenBot bağlantısı isteğe bağlıdır.
+# Ajan HQ — Web Light
 
-## Başlat
-1. Güncel Node.js 22 veya üzerini kur: https://nodejs.org/
-2. Bu deponun ZIP dosyasını indirip aç veya `git clone https://github.com/canner88/Ajan-HQ.git` kullan.
-3. Windows'ta `Baslat-Ajan-HQ.cmd` dosyasını çift tıkla; macOS/Linux veya terminalde proje dizininde `node tools/start.mjs`.
-4. Tarayıcıda **http://127.0.0.1:4796/shared-office/** aç.
+Tek bir ortak 3B ofiste ajanları, görevleri, kararları ve test kanıtlarını yönetmek için yerel çalışma alanı. Three.js, iskeletli karakterler, FPS/üstten kamera, 3×4 çalışma adası, toplantı ve yaşam alanları, ajan yönetimi, mesajlar ve bildirimler. OpenBot bağlantısı isteğe bağlıdır; görsel hareket, gerçek sağlayıcı işi anlamına gelmez.
 
-Başlangıç için npm kurulumu, ücretli API ya da gerçek OpenBot hesabı gerekmez. Uygulama önceden derlenmiş UI ve lisanslı 3B modelleri içerir. İlk açılışta yalnız boş yerel kayıtlar ve örnek HQ görev şablonları hazırlanır; gerçek ajan veya tamamlanmış iş uydurulmaz. Mevcut kayıtlar üzerine yazılmaz.
-- Karakter stüdyosu (10 rig / bağımsız hareket önizlemesi): http://127.0.0.1:4796/shared-office/character-lab.html
+## Başlatma
+
+1. Node.js 22 veya üzerini kurun: https://nodejs.org/
+2. Bu depoyu ZIP olarak indirin veya git clone https://github.com/canner88/Ajan-HQ.git ile alın.
+3. Windows'ta Baslat-Ajan-HQ.cmd dosyasını çalıştırın; diğer sistemlerde proje dizininden:
+
+~~~sh
+node tools/start.mjs
+~~~
+
+Tarayıcı: http://127.0.0.1:4796/shared-office/
+
+İlk kullanım için npm kurulumu, ücretli API veya OpenBot hesabı gerekmez. Önceden derlenmiş UI ve izinli modeller dahildir. İlk çalıştırmada boş yerel kayıtlar ve örnek görev şablonları oluşturulur; gerçek ajan veya tamamlanmış iş uydurulmaz.
+
+- Karakter laboratuvarı: http://127.0.0.1:4796/shared-office/character-lab.html
 - Kararlar: http://127.0.0.1:4796/decisions/
 - Hafif görünüm: http://127.0.0.1:4796/lite/
-- Farklı port: `node tools/start.mjs --port 4797`
+- Özel port: node tools/start.mjs --port 4798
 
-## Kendi OpenBot ajanlarını bağla
-OpenBot kendi makinenizde kurulu olmalıdır. Windows varsayılan konumunda `Baslat-Ajan-HQ-Canli.cmd` veya `node tools/start.mjs --live`. Farklı konumda `node tools/start.mjs --openbot-db "/path/to/openbot.db"`. Ajan ve bağlantı bilgileri yalnız kendi cihazından okunur. Gerçek sohbet için OpenBot'un yerel otomasyon API'si ve yetkisi gerekir. Başka kullanıcıların hesabı, tokenı veya gerçek geçmişi paketlenmez. TinyASR ve ses dosyaları isteğe bağlıdır; [model manifesti](integrations/tinyasr-local/manifest.json). Yazılı kullanım için gerekli değildir.
+## OpenBot bağlantısı
 
-**Güvenlik:** sunucu yalnız 127.0.0.1'e bağlanır. İnternete veya yerel ağa doğrudan açmayın. Bu depo herkese açık kaynak/kurulum içeriği oluşturmak için hazırlanmıştır, kendi yerel çalışma verileriniz açık değildir. Bulut için ayrı kimlik doğrulama, erişim denetimi ve sağlayıcı ayrımı yapılmadan canlı port yayımlanmaz.
+OpenBot kendi cihazınızda kurulu olmalıdır. Windows için Baslat-Ajan-HQ-Canli.cmd, terminal için node tools/start.mjs --live. Özel veritabanı konumu: node tools/start.mjs --openbot-db "/path/to/openbot.db". Gerçek sohbet ve iş yürütme için kendi yerel OpenBot izniniz gerekir. TinyASR ve ses dosyaları isteğe bağlıdır; [model manifesti](integrations/tinyasr-local/manifest.json).
+
+Sunucu yalnızca 127.0.0.1'e bağlanır. Doğrudan internet veya yerel ağa açmayın; uzaktan yayın ayrı kimlik doğrulama ve erişim kontrolü gerektirir. Kişisel görevler, ajan veritabanı, konuşma ve anahtarlar bu depoya koyulmaz.
 
 ## Geliştirme ve doğrulama
-```sh
+
+~~~sh
 npm ci --prefix shared-src
 npm run build --prefix shared-src
-node tools/start.mjs
-```
-[V14 gerçekçi mobilyalar ve malzemeler](docs/office-realism-v14.md). [V13 3×4 oturma düzeni ve mobilya](docs/office-layout-v13.md). V12 biyomekanik yürüyüş: 24/24 odaklı test geçti. [V12 kaynakları ve doğrulama](docs/character-biomechanics-v12.md). V11 karakter ve animasyon turu: 21/21 odaklı test geçti. [Hareket doğrulaması](docs/character-motion-v11.md). Geçmiş V10 Windows koşusunda 195/195 test geçti. Temiz kaynak kurulumu temel olarak bağımsız çalışır. Gerçek sağlayıcı, RTX 4060 ön plan performansı ve mikrofon kabulü ayrı aşamalardır. Tam entegrasyon testleri mevcut yerel veri ve isteğe bağlı model dosyaları gerektirebilir. [Kalite kapıları](docs/hq-release-readiness.md), [test çıktısı](evidence/hq-final-quality-tests.txt).
-## Lisans ve kaynaklar
-Üçüncü taraf varlıkların lisansları korunur: [Rocketbox](docs/ROCKETBOX-NOTICES.md), [Avatar Studio](docs/AVATAR-STUDIO-LICENSE.txt), [NVIDIA SimReady](shared-assets/ATTRIBUTION.txt) ve [bağımlılık bildirimleri](docs/third-party/). TinyASR ikili/model dosyaları dağıtılmaz. Depo görünürlüğü, üçüncü taraf lisanslarının dışında yeni bir yeniden dağıtım lisansı verildiği anlamına gelmez.
+node --test tests/public-portable-smoke.test.mjs
+~~~
 
-## V16 operations
-Read-only agent PC, explicit provider scope alerts, grouped attention queue and observed session lineage. [Local approval and event metadata guide](docs/agent-workspace.md). Humanoit remains separate: [helper setup](docs/humanoit-helper.md).
+[Doğrulama sonuçları ve bilinen temiz kurulum sınırları](docs/public-release-validation.md). [Hareket doğrulaması](docs/character-motion-v11.md), [yerleşim](docs/office-layout-v13.md), [mobilya/malzeme](docs/office-realism-v14.md), [yerel onay ve olay metadatası](docs/agent-workspace.md). Humanoit ayrı yardımcı uygulamadır: [kurulum](docs/humanoit-helper.md). Unreal PC sürümü ayrı bir geliştirme aşamasıdır.
+
+## Lisans
+
+[Rocketbox](docs/ROCKETBOX-NOTICES.md), [Avatar Studio](docs/AVATAR-STUDIO-LICENSE.txt), [NVIDIA SimReady](shared-assets/ATTRIBUTION.txt), [üçüncü taraf bildirimleri](docs/third-party/). TinyASR ikili/model dosyaları ve dağıtım izni olmayan hareketler dahil değildir.

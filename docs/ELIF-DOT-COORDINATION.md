@@ -1,0 +1,9 @@
+# Elif koordinasyon protokolü
+
+- Elif, gerçek kullanıcının ChatGPT Dot koordinatörüdür. OpenBot boss ile aynı kişi değildir.
+- Her yeni alt ajan çağrısında, görevi ve gerçekleşen durumunu koordinatör tarafından yerel HQ akışına kaydet. Önce gerçek çağrıyı doğrula; ardından gerçek fazı yayınla. Sonuç geldiğinde güncelle; yeniden açılırsa working. Boşta/bitmiş ajan çalışma karakteri göstermez.
+- Portföy görevleri, mevcut revizyon kontrollü src/cli.mjs akışıyla yönetilir. Gerçek görev/görev sonucu olmadan başarı veya çalışma uydurulmaz. Ebru'nun işi Ebru'ya aittir.
+- Yayın yalnızca Windows yerel dosyasına: node tools/dot-coordinator.mjs publish; stdin JSON: {"phase":"working","agents":[{"id":"<24 hex opaque id>","name":"Kullanıcıya görünür rol adı","role":"Rol","task":"Kısa görev adı","phase":"working","modelId":"agent-model-01"}]}. İç ajan adları, konuşma içerikleri, model anahtarları, günlükler, kişisel veriler gönderilmez. Durum bilgisi zaman damgalı; 180 saniye sonra yenilenmemiş kayıt bayat sayılır ve çalışma gösterilmez.
+- /api/dot-coordinator yalnız okunur, OpenBot varlık akışından ayrıdır. dispatch:false; site yeni ChatGPT ajanlarını tek başına başlatmaz; gerçek alt ajanları Elif çağırır. Doğrudan platform yaşam döngüsü webhook'u olmadığı için bu yayın koordinatörün gerçek çağrı ve sonuç adımlarına bağlıdır, arka planda sessizce sahte etkinlik üretmez.
+- İşler tamamlandığında Elif idle ve biten ajanlar completed (veya failure) olarak yayınlanır. Biten ajanlar geçmiş durumunda görünür; çalışan karakter olarak kalmaz.
+- Yerel durum verisi, kullanıcıya açık GitHub paketine dahil edilmez.

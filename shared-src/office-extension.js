@@ -5,6 +5,7 @@ const makeMat=(color,roughness=.7,metalness=0)=>new THREE.MeshStandardMaterial({
 const fmt=v=>v===null||v===undefined?'Doğrulanmadı':String(v);
 export function buildOfficeExtension(parent,mat,block,summaryCallback=()=>[]){
  const root=new THREE.Group(),ceiling=new THREE.Group(),interactive=[],boards=new Map();
+ const cutaway={west:new THREE.Group(),north:new THREE.Group(),south:new THREE.Group()};root.add(...Object.values(cutaway));
  root.name='Shared office · west wing';ceiling.name='West wing roof and lighting';parent.add(root,ceiling);
  const paint={
   plaster:makeMat('#939c9b',.87),frame:mat.frame,walnut:mat.walnut,wood:mat.veneer,
@@ -27,7 +28,7 @@ export function buildOfficeExtension(parent,mat,block,summaryCallback=()=>[]){
   const corridor=a.id.startsWith('corridor-wall');
   if(corridor){b(a.w,2.65,a.d,a.x,1.32,a.z,paint.glass,.004);b(.11,.09,a.d,a.x,.045,a.z,paint.frame);b(.11,.09,a.d,a.x,2.65,a.z,paint.frame);
    for(const ez of [a.z-a.d/2+.032,a.z+a.d/2-.032])b(.11,2.61,.064,a.x,1.31,ez,paint.frame);}
-  else{b(a.w,2.79,a.d,a.x,1.395,a.z,paint.plaster);b(a.w+.015,.10,a.d+.015,a.x,.07,a.z,paint.frame);}
+  else{const shell=cutaway[a.id.replace('-shell','')]??root;b(a.w,2.79,a.d,a.x,1.395,a.z,paint.plaster,.006,shell);b(a.w+.015,.10,a.d+.015,a.x,.07,a.z,paint.frame,.006,shell);}
  }
  // Glazed transoms and door frames articulate three open entrances without blocking them.
  for(const door of EXTENSION_DOORS){
@@ -194,6 +195,6 @@ export function buildOfficeExtension(parent,mat,block,summaryCallback=()=>[]){
   ctx.fillStyle='#98b4ac';ctx.font='17px sans-serif';ctx.fillText('Ajan HQ · ortak çalışma',20,262);v.tx.needsUpdate=true;
  }}
  draw(null,null);
- return {root,ceiling,interactive,draw};
+ return {root,ceiling,interactive,draw,cutaway};
 }
 

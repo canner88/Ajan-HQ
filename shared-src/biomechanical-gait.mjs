@@ -1,7 +1,7 @@
 import data from './gait-reference.json' with {type:'json'};
 // Comfortable overground reference, not a clinical simulator. Retarget
 // relative motion onto each shod avatar while preserving navigation constraints.
-export const CYCLE_METERS=.62, STANCE_FRACTION=.6;
+export const CYCLE_METERS=.88, STANCE_FRACTION=.6;
 const rad=Math.PI/180, clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 const phase01=p=>((Number.isFinite(p)?p:0)%1+1)%1;
 const smooth=t=>t*t*(3-2*t);
@@ -28,3 +28,19 @@ export function gaitTorso(phase){
          shift:clamp(r.pelvic_obliquity*.002,-.012,.012),
          lean:clamp((r.pelvic_tilt-10.4)*rad*.55,-.025,.025)};
 }
+
+// Travel phase follows metres actually moved, including shortened stride near
+// furniture. Re-time the support leg on a stride change to preserve its
+// longitudinal target as closely as possible instead of scaling a moving pose.
+export const OPEN_WALK_RADIUS=.55,SHORT_STRIDE=.68,OPEN_WALK_SPEED=.87,SHORT_WALK_SPEED=.62;
+export function advanceTravelPhase(phase,metres,stride=1,previousStride=stride){
+ let q=Number.isFinite(phase)?phase:.25;const scale=clamp(Number.isFinite(stride)?stride:1,.35,1),old=clamp(Number.isFinite(previousStride)?previousStride:scale,.35,1);
+ if(Math.abs(scale-old)>.0001){const a=phase01(q),b=phase01(q+.5),support=a<STANCE_FRACTION&&b<STANCE_FRACTION?Math.min(a,b):a<STANCE_FRACTION?a:b;const next=clamp(STANCE_FRACTION*.5-(old/scale)*(STANCE_FRACTION*.5-support),0,STANCE_FRACTION-1e-6);q+=next-support;}
+ return q+Math.max(0,Number.isFinite(metres)?metres:0)/(CYCLE_METERS*scale);
+}
+
+// Measured physical envelope caps for broad stock rigs, from actual skinned
+// vertex QA. Same frame timing/foot targets; slower short steps maintain cadence.
+const GAIT_PROFILES=Object.freeze({'agent-model-04':Object.freeze({open:.80,short:.36}),'agent-model-09':Object.freeze({open:.92,short:.48}),'agent-model-08':Object.freeze({open:1,short:.64}),'agent-model-10':Object.freeze({open:1,short:.64}),'agent-model-14':Object.freeze({open:1,short:.64})});
+const DEFAULT_PROFILE=Object.freeze({open:1,short:SHORT_STRIDE});
+export const gaitClearanceProfile=name=>GAIT_PROFILES[name]??DEFAULT_PROFILE;

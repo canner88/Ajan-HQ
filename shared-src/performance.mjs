@@ -2,7 +2,7 @@ export const QUALITY=Object.freeze({light:{fps:18,dpr:.72,shadow:512,shadowMs:16
 export function frameDue(now,last,fps){return !Number.isFinite(last)||now-last>=1000/fps-.75}
 export function advanceFrame(now,last,fps){const step=1000/fps;if(!Number.isFinite(last)||now-last>step*4)return now;return last+Math.max(1,Math.floor((now-last+.75)/step))*step}
 export function motionDue(now,last,near,working,speaking,q){const hz=speaking||near?q.fps:working?q.nearHz:q.farHz;return frameDue(now,last,hz)}
-export function statusFingerprint(data,presence){return JSON.stringify([data?.revision??null,data?.providerEvents?.status??null,data?.telemetry?.status??null,(data?.proofRegistry?.proofs??[]).map(p=>[p.taskId,p.url,p.title,p.version]),presence?.status??null,(presence?.agents??[]).map(a=>[a.id,a.name,a.phase,a.profile?.providerAssignment,a.profile?.role,a.profile?.task,a.profile?.localSkills?.map(s=>[s.name,s.installed]),a.profile?.voice,a.profile?.avatar,a.profile?.relatedTask,a.profile?.order,a.profile?.rate,a.profile?.pitch,a.profile?.skills?.map(s=>s.name)])])}
+export function statusFingerprint(data,presence){return JSON.stringify([data?.revision??null,data?.providerEvents?.status??null,data?.telemetry?.status??null,(data?.proofRegistry?.proofs??[]).map(p=>[p.taskId,p.url,p.title,p.version]),presence?.status??null,(presence?.agents??[]).map(a=>[a.id,a.name,a.profile?.displayName,a.profile?.identity?.introNameCurrent,a.profile?.identity?.introAsset,a.phase,a.terminalEvent?.id,a.terminalEvent?.kind,a.terminalEvent?.at,a.profile?.providerAssignment,a.profile?.role,a.profile?.task,a.profile?.localSkills?.map(s=>[s.name,s.installed]),a.profile?.voice,a.profile?.avatar,a.profile?.relatedTask,a.profile?.order,a.profile?.rate,a.profile?.pitch,a.profile?.skills?.map(s=>s.name)])])}
 
 // Retain visual identity on a transient outage, but never present cached phases as current.
 export function presenceSnapshot(previous,incoming){
@@ -11,3 +11,4 @@ export function presenceSnapshot(previous,incoming){
  return {status:'unavailable',agents,stale:agents.length>0,observedAt:previous?.observedAt??null};
 }
 export function validPortfolio(data){return !!data&&Array.isArray(data.tasks)&&Number.isInteger(data.revision)&&data.revision>=0}
+

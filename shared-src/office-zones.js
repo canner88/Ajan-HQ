@@ -24,13 +24,13 @@ export function createOfficeZones(parent,mat,block){
  b(.22,.065,.15,4.4,.835,4.4,mat.black);
  for(const x of [3.55,5.15]){b(.19,.014,.25,x,.808,4.22,mat.white);b(.013,.014,.13,x+.12,.814,4.19,mat.frame)}
  // Soft seating plus space to walk around, accent cushions and side table.
- b(2.1,.16,.72,.05,.24,4.86,mat.black,.05);
- b(1.94,.2,.58,.05,.43,4.76,foam,.08);b(2.03,.48,.16,.05,.64,5.12,foam,.05);
- for(const x of [-.91,1.01]){b(.18,.30,.66,x,.49,4.86,foam,.06);for(const z of [4.57,5.13])b(.062,.12,.062,x,.085,z,mat.frame)}
- for(const x of [-.6,.08,.72])b(.49,.36,.13,x,.67,5.015,fabric,.065);
- cyl(.24,.065,1.5,.57,4.82,mat.veneer);cyl(.025,.50,1.5,.28,4.82,mat.chrome);cyl(.17,.035,1.5,.037,4.82,mat.black);
- b(.20,.022,.14,1.5,.62,4.82,warm);
- cyl(.16,.045,-1.55,.033,4.95,mat.black);cyl(.015,1.42,-1.55,.75,4.95,mat.chrome);cyl(.145,.20,-1.55,1.52,4.95,warm);
+ b(2.1,.16,.72,-1.95,.24,4.86,mat.black,.05);
+ b(1.94,.2,.58,-1.95,.43,4.76,foam,.08);b(2.03,.48,.16,-1.95,.64,5.12,foam,.05);
+ for(const x of [-2.91,-.99]){b(.18,.30,.66,x,.49,4.86,foam,.06);for(const z of [4.57,5.13])b(.062,.12,.062,x,.085,z,mat.frame)}
+ for(const x of [-2.6,-1.92,-1.28])b(.49,.36,.13,x,.67,5.015,fabric,.065);
+ cyl(.24,.065,1.7,.57,4.82,mat.veneer);cyl(.025,.50,1.7,.28,4.82,mat.chrome);cyl(.17,.035,1.7,.037,4.82,mat.black);
+ b(.20,.022,.14,1.7,.62,4.82,warm);
+ cyl(.16,.045,-2.75,.033,3.85,mat.black);cyl(.015,1.42,-2.75,.75,3.85,mat.chrome);cyl(.145,.20,-2.75,1.52,3.85,warm);
  // Shared kitchen nook with compact coffee machine, mugs and cups.
  b(1.8,.86,.68,3.15,.43,-4.93,mat.walnut);
  b(1.83,.055,.71,3.15,.887,-4.93,mat.gray);
@@ -40,7 +40,7 @@ export function createOfficeZones(parent,mat,block){
  b(.22,.35,.22,3.76,1.09,-5.03,mat.white,.035);
  // Labels mounted on the wall are real interaction targets, not fake status.
  board('coffee',3.15,1.65,-5.40,0,1.25,.42);
- board('lounge',.05,1.62,5.37,Math.PI,1.45,.42);
+ board('lounge',-1.95,1.62,5.37,Math.PI,1.45,.42);
  function draw(state,presence){for(const [id,v] of boards){const ctx=v.c.getContext('2d'),z=ZONES.find(x=>x.id===id);ctx.fillStyle='#18252c';ctx.fillRect(0,0,512,288);ctx.fillStyle='#e9c28d';ctx.font='bold 34px sans-serif';ctx.fillText(z.title,22,50,470);ctx.fillStyle='#d0dee4';ctx.font='23px sans-serif';const rows=zoneSummary(id,state,presence);if(rows.length)rows.forEach(([k,val],i)=>ctx.fillText(k+': '+metricText(val),22,105+i*52,470));else ctx.fillText(z.description,22,132,470);ctx.fillStyle='#99acb5';ctx.font='18px sans-serif';ctx.fillText('Ajan HQ · yerel',22,264);v.tx.needsUpdate=true;}}
  return {root,interactive,draw};
 }

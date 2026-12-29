@@ -1,16 +1,18 @@
+import {mountSafetyReplay} from './office-safety-panel.mjs';
 import {buildOperations,alertLabels} from './operations-model.mjs';
 import {reportList} from './report-viewer.mjs';
 const fmt=v=>v===null||v===undefined?'Bilinmiyor':Number(v).toLocaleString('tr-TR');
 const stamp=v=>v?new Date(v).toLocaleString('tr-TR'):'Kayıt yok';
 export function mountOperations(doc,{onTask,openProof}){
  const $=id=>doc.getElementById(id), make=(tag,text='',cls='')=>{const n=doc.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
- let data=null,presence=null,model=null,lastKey='',mode='alerts',epoch=0,controller=null,activeAgent=null;
+ let data=null,presence=null,model=null,lastKey='',mode='alerts',epoch=0,controller=null,activeAgent=null,stopReplay=()=>{};
  const dialog=$('agentPcDialog'),body=$('agentPcPreview');
- function draw(){
+ function draw(){stopReplay();stopReplay=()=>{};
   const root=$('opsList');root.replaceChildren();
   $('opsNavCount').textContent=String(model?.count??0);$('opsNavCount').dataset.warning=String(!!model?.count);
   $('opsSummary').textContent=!model?.available?'HQ kuyruk kaydı doğrulanmadı.':(model.count+' müdahale / inceleme uyarısı • '+model.runs.length+' kayıtlı oturum');
   if(!model?.available){root.append(make('p','Bağlantı veya görev kaydı yok; canlı çalışma varsayılmadı.'));return;}
+  if(mode==='safety'||mode==='replay'){stopReplay=mountSafetyReplay(doc,root,data,mode,onTask);return;}
   if(mode==='alerts'){
    if(!model.alerts.length)root.append(make('p','Mevcut doğrulanmış kayıtlarda açık uyarı yok.'),make('small','Sağlayıcı bağlantısı yoksa bu, her şey yolunda demek değildir.'));
    for(const a of model.alerts){
@@ -39,7 +41,7 @@ export function mountOperations(doc,{onTask,openProof}){
  $('opsMode').onchange=e=>{mode=e.target.value;draw()};
  function update(next,agents){
   data=next;presence=agents;model=buildOperations(data,presence);
-  const k=JSON.stringify(model);if(k!==lastKey){lastKey=k;draw()}
+  const k=JSON.stringify([model,mode==="safety"||mode==="replay"?next?.providerEvents?.recentEvents:null,mode==="safety"||mode==="replay"?next?.diagnostics?.timeline:null]);if(k!==lastKey){lastKey=k;draw()}
  }
  function cancel(){controller?.abort();controller=null;++epoch}
  function close(){cancel();activeAgent=null;if(dialog.open)dialog.close()}

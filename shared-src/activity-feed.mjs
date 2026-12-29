@@ -1,9 +1,10 @@
+import {displayAgentName} from './agent-display-name.mjs';
 // Only changes observed in two valid local snapshots, never model requests.
 const phases={working:'Çalışıyor',waiting:'Bekliyor',idle:'Boşta'};
 const statuses={running:'Aktif görev',queued:'Sırada',blocked:'Engelli',review:'QA bekliyor',done:'Tamam',awaiting_owner:'Onay bekliyor'};
 export const phaseText=s=>phases[s]??'Durum bilinmiyor';
 export const taskText=s=>statuses[s]??'Durum bilinmiyor';
-function snapshot(items,field){return new Map(items.filter(x=>typeof x.id==='string'&&x.id&&typeof x[field]==='string').map(x=>[x.id,{id:x.id,name:x.name??x.title??x.id,value:x[field]}]));}
+function snapshot(items,field){return new Map(items.filter(x=>typeof x.id==='string'&&x.id&&typeof x[field]==='string').map(x=>[x.id,{id:x.id,name:field==='phase'?displayAgentName(x):(x.name??x.title??x.id),value:x[field]}]));}
 export function createFeed(limit=40){
  let events=[],previous={agent:null,task:null},health={agent:null,task:null},sequence=0;
  const cap=Math.max(1,Math.min(100,Math.floor(limit)||40));
@@ -27,3 +28,5 @@ export function eventText(e){
  if(e.kind==='connection')return e.to==='connected'?'Bağlantı yeniden doğrulandı':'Bağlantı doğrulanamadı';
  const label=e.kind==='agent'?phaseText:taskText;return label(e.from)+' → '+label(e.to);
 }
+
+

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {ISLANDS,OFFICE_STATIONS,WORKSTATIONS,WORKSTATION_CAPACITY,BOSS_STATION,stationFootprint,officePage,ISLAND_SPINE_WIDTH} from '../shared-src/office-layout.mjs';
+import {ISLANDS,OFFICE_STATIONS,WORKSTATIONS,WORKSTATION_CAPACITY,BOSS_STATION,stationFootprint,officePage,officeAgentPage,ISLAND_SPINE_WIDTH} from '../shared-src/office-layout.mjs';
 import {boxRect,walkable} from '../shared-src/walk.mjs';
 import {BODY_RADIUS,rectOverlap,findRoute} from '../shared-src/crowd-motion.mjs';
 const rect=f=>boxRect(f.x,f.z,f.w,f.d);
@@ -21,4 +21,27 @@ test('real agent paging fills twelve seats, pins boss, never duplicates or fabri
  assert.equal(ordinary.length,25);assert.equal(new Set(ordinary).size,25);
  const empty=officePage([],0);assert.ok([...empty.assignments.values()].every(a=>a===null));
  const noBoss=officePage(agents.filter(a=>a.name!=='boss'),0);assert.equal(noBoss.assignments.get('boss'),null);assert.equal([...noBoss.assignments.values()].filter(Boolean).length,12);
+});
+test('Elif is manager seat, OpenBot boss remains reachable and reservation is explicit',()=>{
+ const dot={id:'dot-elif',source:'dot-explicit-lifecycle',name:'Elif',phase:'working',coordinator:true};
+ const murat={id:'ob-murat',name:'boss',profile:{name:'boss'}};
+ const worker={id:'dot-ui-worker',source:'dot-explicit-lifecycle',name:'Worker',phase:'working'};
+ const roster=[dot,worker,murat,...Array.from({length:19},(_,i)=>({id:'ob-'+i,name:'Other '+i}))];
+ const slots=[];for(let p=0;p<officePage(roster).total;p++){
+  const result=officePage(roster,p);assert.equal(result.boss,dot);
+  for(const [key,actor] of result.assignments)if(key!=='boss'&&actor)slots.push(actor.id);
+ }
+ assert.equal(new Set(slots).size,21);assert.ok(slots.includes(murat.id));assert.ok(slots.includes(worker.id));assert.ok(!slots.includes(dot.id));
+ const reserved={...dot,phase:'unknown',seatReserved:true};assert.equal(officePage([murat,reserved]).boss,reserved);
+ for(const invalid of [{...dot,name:'Someone'},{...dot,coordinator:false},{...dot,phase:'unknown'}])assert.equal(officePage([murat,invalid]).boss,murat);
+});
+test('actual canonical department profiles group as four-seat islands; directory follows seating',()=>{
+ const actual=['Oyun Geliştirici','3D Printer','Ses Mühendisi','Blender Motion Artist','Blender Artist','Slack Orchestrator','dr eggbot v2','boss','rea','Copy Editor','ultron','Görev Masası','Telegram Orchestrator','Skill Smith','Dr. Eggbot','Bug Fixer','WhatsApp Orchestrator','claude','jarvis','Workflow builder'].map((name,i)=>({id:i.toString(16).padStart(24,'0'),name,profile:{name}}));
+ const dot={id:'dot-elif',source:'dot-explicit-lifecycle',name:'Elif',phase:'unknown',coordinator:true,seatReserved:true};
+ const roster=[dot,...actual],first=officePage(roster,0),second=officePage(roster,1);
+ assert.deepEqual(first.islandDepartments.map(x=>x.departments),[['operations'],['engineering'],['creative']]);
+ assert.equal(first.total,2);assert.equal(second.total,2);
+ for(const p of [first,second])for(const [slot,a] of p.assignments)if(slot!=='boss'&&a)assert.equal(officeAgentPage(roster,a.id),p.index);
+ assert.equal(officeAgentPage(roster,dot.id),0);
+ assert.equal(new Set([...first.assignments,...second.assignments].filter(([slot,a])=>slot!=='boss'&&a).map(([,a])=>a.id)).size,20);
 });

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {gaitFoot,gaitReference,gaitTorso,CYCLE_METERS,STANCE_FRACTION} from '../shared-src/biomechanical-gait.mjs';
+import {gaitFoot,gaitReference,gaitTorso,CYCLE_METERS,STANCE_FRACTION,advanceTravelPhase,SHORT_STRIDE,gaitClearanceProfile} from '../shared-src/biomechanical-gait.mjs';
 import data from '../shared-src/gait-reference.json' with {type:'json'};
 test('real reference provenance and sampled periodic curves',()=>{
  assert.equal(data.participants,24);assert.equal(data.license,'CC-BY-4.0');
@@ -20,3 +20,5 @@ test('stance contacts have no longitudinal sliding, alternating swing and no fli
 test('foot path stays continuous through phase boundaries',()=>{
  for(const p of [0,.6,1]){const a=gaitFoot(p-.000001),b=gaitFoot(p+.000001);assert.ok(Math.abs(a.z-b.z)<.00001);assert.ok(Math.abs(a.y-b.y)<.00001)}
 });
+
+test('travel phase follows actual meters at both stride sizes and cadence is not a rapid shuffle',()=>{assert.ok(.87/CYCLE_METERS*120<125);for(const stride of [1,SHORT_STRIDE,gaitClearanceProfile('agent-model-04').short]){const p=.25,d=.09,n=advanceTravelPhase(p,d,stride,stride);assert.ok(Math.abs((n-p)*CYCLE_METERS*stride-d)<1e-9)}const p=.35,n=advanceTravelPhase(p,0,1,.70);assert.ok(Math.abs(gaitFoot(p).z*.70-gaitFoot(n).z)<1e-8)});

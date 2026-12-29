@@ -1,0 +1,22 @@
+/* Compact command center, scoped to its own panel and existing HQ palette. */
+.hqCommandCenter{display:grid;gap:8px;min-width:0;overflow-wrap:anywhere}
+.hqCommandTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.hqCommandTabs button{font-size:11px;line-height:1.2;min-height:31px;padding:5px 3px}
+.hqCommandTabs button[aria-pressed=true]{background:var(--accent-bg,#25443f);border-color:#527c71;color:#e0f9ee}
+.hqCommandSummary{display:block;color:var(--muted,#aabac6);font-size:10px;padding:0 1px}
+.hqCommandBody,.hqCommandAgentList{display:grid;gap:7px;min-width:0}
+.hqCommandBody input,.hqCommandBody select,.hqCommandBody textarea{width:100%;min-width:0;font-size:12px;margin:0}
+.hqCommandBody textarea{padding:8px;resize:vertical;min-height:63px;background:var(--bg,#101820)}
+.hqCommandBody button{font-size:11px;min-height:30px;padding:5px 7px;white-space:normal}
+.hqCommandNote{font-size:11px!important;margin:0 0 3px!important}
+.hqCommandCard{display:grid;gap:4px;min-width:0;border:1px solid var(--border,#34434f);background:var(--surface2,#1d2834);border-radius:8px;padding:8px}
+.hqCommandCard strong{font-size:12px;line-height:1.3}.hqCommandCard small{display:block;font-size:10px}
+.hqCommandCard[data-unread=true],.hqCommandCard[data-status=awaiting_owner]{border-left:3px solid var(--warn,#e8bd82)}
+.hqCommandCard[data-severity=warning],.hqCommandCard[data-status=blocked]{border-left:3px solid #cb887a}
+.hqCommandCard[data-status=running],.hqCommandCard[data-phase=working]{border-left:3px solid var(--accent,#9dd4c2)}
+.hqCommandLine{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+.hqCommandLine span{font-size:11px;min-width:0;flex:1 1 80px}.hqCommandLine small{white-space:normal}
+.hqCommandLine button{flex-shrink:0}.hqCommandLine:has(+.hqCommandLine){padding-bottom:4px;border-bottom:1px solid var(--border,#34434f)}
+.hqMemoryValue{font-size:17px;color:var(--accent,#9dd4c2);font-variant-numeric:tabular-nums}
+.hqCommandCard progress{width:100%;height:7px;accent-color:var(--accent,#9dd4c2)}
+@media(max-width:430px){.hqCommandTabs{grid-template-columns:repeat(2,minmax(0,1fr))}}

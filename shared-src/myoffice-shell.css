@@ -1,0 +1,77 @@
+/* My Office inspired visual shell: real HQ data and existing controls retained. */
+:root{--bg:#111820;--surface:#151e28;--surface2:#1c2632;--surface3:#253142;--border:#27333f;--text:#edf1f6;--muted:#92a0ad;--accent:#f39961;--accent-bg:#423229;--warn:#efbd62;--top:55px;--green:#52d1a4;--red:#ec6975}
+body.hq-app{font-family:system-ui,"Segoe UI",sans-serif}
+.appTopbar{background:#121922;border-color:#25313d;gap:9px;padding:0 13px}
+.appBrand{gap:8px}.appBrand .logo{color:#161d24;background:#f29a60;border-radius:7px;width:29px;height:29px;font-size:13px}
+.appBrand strong{font-size:16px}.appBrand small{display:none}
+.hqClock{background:#1c2733;border:1px solid #2b3846;border-radius:6px;padding:3px 7px;font:11px ui-monospace,monospace}
+.hqViewSwitch{display:flex;background:#121922;border:1px solid #263341;padding:3px;gap:2px;border-radius:7px}
+.hqViewSwitch button,.hqViewSwitch a{font-size:11px;font-weight:750;border:0;border-radius:4px;padding:4px 8px;min-height:24px;color:#90a0b0}
+.hqViewSwitch button[aria-pressed=true]{background:#293646;color:#edf2f7}
+.topActions{gap:6px}.topActions .hqTopIcon,.topActions #commandBell,.topActions #settingsOpen{background:#1b2530;border:1px solid #2a3745;border-radius:10px;min-width:37px;height:37px;padding:6px 9px;font-size:16px;color:#c9d4e0;display:flex;align-items:center;justify-content:center}
+.topActions #settingsOpen .actionLabel{display:none}
+.topActions #hostRam{background:#1c2632;border:1px solid #2d3947;border-radius:9px;font-size:12px;font-weight:700;height:37px;color:#e9be77;padding-inline:12px;order:-1}
+.topActions #commandBell{position:relative}.topActions #commandTopUnread{background:#e05d68;color:white;border-radius:9px;font-size:10px;padding:1px 5px;position:absolute;right:0;top:-5px;border:1px solid #18222c}
+.connection{font-size:10px;padding:4px 8px;color:#aebac6;background:#1c2632;border:1px solid #283646}
+.connection[data-connected=true]{color:#87debb;background:#1b302c;border-color:#29483d}
+.dotConnection{font-size:10px;max-width:115px;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:1041px){
+ .appLayout{grid-template-columns:285px minmax(0,1fr) 320px}
+ body[data-inspector-open=false] .appLayout{grid-template-columns:285px minmax(0,1fr)}
+ body[data-rail-compact=true] .appLayout{grid-template-columns:58px minmax(0,1fr) 320px}
+ body[data-rail-compact=true][data-inspector-open=false] .appLayout{grid-template-columns:58px minmax(0,1fr)}
+ body[data-rail-compact=true] .hqSessions{display:none}
+}
+@media(min-width:1041px) and (max-width:1320px){.appLayout{grid-template-columns:245px minmax(0,1fr) 290px}body[data-inspector-open=false] .appLayout{grid-template-columns:245px minmax(0,1fr)}body[data-rail-compact=true] .appLayout{grid-template-columns:58px minmax(0,1fr) 290px}body[data-rail-compact=true][data-inspector-open=false] .appLayout{grid-template-columns:58px minmax(0,1fr)}.topActions #dotStatus{display:none}}
+.navRail{background:#151e28;padding:12px 11px 8px;gap:8px;border-color:#273441;overflow:hidden}
+.hqSessions{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.hqSectionBar{display:flex;align-items:center;justify-content:space-between}.hqSectionBar h2{font-size:17px;letter-spacing:-.04em}.hqLive{font-size:10px;color:var(--muted)}.hqLive i,.hqSessionFilters i{display:inline-block;width:7px;height:7px;background:#55d1a3;border-radius:50%;margin-right:4px}
+.hqSessionFilters{display:grid;grid-template-columns:1fr 1fr;gap:5px}.hqSessionFilters button{display:flex;flex-direction:column;text-align:left;align-items:flex-start;padding:6px 9px;min-height:42px;background:#19232e;border:1px solid #293644;border-radius:9px;line-height:1.15}.hqSessionFilters button:nth-child(3){grid-column:1/-1}.hqSessionFilters button[data-session-phase=waiting] i{background:#edba60}.hqSessionFilters button[data-session-phase=idle] i{background:#7d8d9f}.hqSessionFilters b{font-size:15px}.hqSessionFilters small{font-size:10px;color:#91a2b4}.hqSessionFilters button[aria-pressed=true]{border-color:#f19a64;background:#392e27}
+#hqSessionSearch{font-size:12px;padding:8px 10px;background:#121b25;border-color:#2b3949;border-radius:8px}
+.hqSessionRows{overflow:auto;scrollbar-width:thin;flex:1;min-height:100px;padding-right:2px}
+.hqSessionGroup{margin:2px 0 11px}.hqSessionGroup>summary{cursor:pointer;text-transform:uppercase;font-size:10px;color:#7d8c9b;font-weight:800;letter-spacing:.07em;padding:4px 2px 5px}
+.hqSessionCard{width:100%;display:grid;grid-template-columns:37px minmax(0,1fr) auto;gap:7px;align-items:center;text-align:left;padding:9px 5px;border:1px solid transparent;background:transparent;border-radius:10px;min-height:53px}
+.hqSessionCard:hover{background:#222e3b;border-color:#354657;color:var(--text)}.hqSessionCard[data-phase=waiting]{border-color:#715c35;background:#312a22}
+.hqInitialAvatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#334c55;border:2px solid #6a9691;color:#e6f5f3;font-size:10px;font-weight:800;position:relative}
+.hqInitialAvatar[data-color="1"]{background:#533d42;border-color:#e18c8c}.hqInitialAvatar[data-color="2"]{background:#3b406c;border-color:#9da6e8}.hqInitialAvatar[data-color="3"]{background:#544839;border-color:#caa06c}.hqInitialAvatar[data-color="4"]{background:#365644;border-color:#9acf9f}
+.hqSessionDot{height:10px;width:10px;border-radius:50%;border:2px solid #15202b;position:absolute;bottom:-1px;right:-1px;background:#788597}
+.hqSessionCard[data-phase=working] .hqSessionDot{background:#64d8aa}.hqSessionCard[data-phase=waiting] .hqSessionDot{background:#f1be60}
+.hqSessionText{min-width:0;display:grid;gap:2px}.hqSessionText strong{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hqSessionText small{font-size:10px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hqSessionPhase{color:#8593a5;font-size:10px;font-weight:700}.hqSessionCard[data-phase=working] .hqSessionPhase{color:#80d9b1}.hqSessionCard[data-phase=waiting] .hqSessionPhase{color:#eec16a}.hqTaskMini{color:#f0b487!important}
+.navRail .navGroup{display:grid;grid-template-columns:1fr 1fr;gap:3px;border-top:1px solid #26323e;padding-top:5px;flex-shrink:0}
+.navRail .navGroup .navLabel{display:none}.navRail .navGroup button,.navRail .navGroup a{min-height:28px;font-size:10px;padding:5px 5px;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navRail .navIcon{color:#dd9a78;font-size:12px;flex-basis:14px;width:14px}.navRail .navGroup button[aria-pressed=true]{background:#2b303b;border-color:#66503e;color:#efc4a8}
+.navRail .navFooter{padding:3px 4px 0;font-size:10px;margin-top:0}.navFooter small{display:none}
+body[data-rail-compact=true] .navRail .navGroup{grid-template-columns:1fr}.hqEmpty{padding:10px 5px;font-size:12px}
+.workspace{position:relative;background:#151b24}
+#scene{margin:0;border:0;border-radius:0;flex:1}
+.workspaceToolbar{position:absolute;left:50%;transform:translateX(-50%);bottom:36px;z-index:5;height:auto;flex:none;max-width:calc(100% - 18px);background:#19222de8;border:1px solid #3b4756;border-radius:13px;padding:6px;gap:5px;box-shadow:0 5px 22px #0007;backdrop-filter:blur(6px)}
+.workspaceToolbar .workspaceHeading{display:none}
+.workspaceToolbar #controls{gap:3px;border:none;padding:0;background:transparent;flex-wrap:wrap;justify-content:center}
+.workspaceToolbar #controls button{min-height:31px;padding:5px 9px;border-radius:7px;color:#9dabb9;background:transparent;font-size:11px}
+.workspaceToolbar #controls button[aria-pressed=true]{background:#2e3d4d;color:#fff;border-color:#354658}
+.workspaceToolbar #controls #walk{background:#ee9960!important;color:#1e2228!important;font-weight:750;order:10}
+.hqZoomValue{font-size:11px;font-variant-numeric:tabular-nums;color:#e9ecf1;padding:0 3px}.workspaceToolbar #panelToggle{background:#25303e;border:1px solid #354554;border-radius:8px}
+.workspaceStatus{background:#151e28;border-top:1px solid #293441;height:27px;flex:0 0 27px;padding:0 10px;font-size:10px}
+.inspector{background:#151e28;border-color:#293542}.inspectorHead{height:50px;background:#141c26;border-color:#27333f}.inspectorHead strong{font-size:16px}.inspectorBody{padding:10px 12px}
+.hqActivityStats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:9px 0}
+.hqActivityStat{display:grid;gap:3px;text-align:left;padding:6px 5px!important;min-height:42px;border:1px solid #2d3947;background:#1e2936;border-radius:8px}.hqActivityStat b{font-size:15px}.hqActivityStat small{font-size:9px}.hqActivityStat[data-status=awaiting_owner] b{color:#efbd61}.hqActivityStat[data-status=blocked] b{color:#ef7f81}.hqActivityStat[data-status=running] b{color:#75d6ae}
+.hqTimelineCard{width:100%;display:grid;grid-template-columns:auto 1fr;gap:4px 8px;text-align:left;border-radius:9px;background:#1d2834;border:1px solid #293644;padding:9px;margin:5px 0 10px}.hqTimelineCard span{color:#ef9b6e;font-size:16px;grid-row:1/3}.hqTimelineCard strong{font-size:12px}.hqTimelineCard small{font-size:10px}
+.hqActivityTitle{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#9cabb9;margin-top:10px}.hqActivityTitle b{font-size:9px;color:#72d1ab}.activityEvent{border-radius:10px!important;background:#1b2733!important;border:1px solid #2d3d4e!important;border-left:3px solid #58c9a0!important;margin:7px 0;padding:9px!important}
+dialog.hqQuickPopup{position:fixed;inset:64px 12px auto auto;margin:0;width:min(485px,calc(100vw - 24px));max-height:calc(100dvh - 80px);max-width:calc(100vw - 24px);background:#16202b;color:var(--text);border:1px solid #344252;border-radius:14px;padding:0;box-shadow:0 15px 70px #000b;overflow:auto}
+dialog.hqQuickPopup::backdrop{background:#050a1140}dialog.hqQuickPopup header{display:flex;align-items:center;justify-content:space-between;background:#19232f;border-bottom:1px solid #2b3a49;padding:12px 15px;position:sticky;top:0;z-index:2}dialog.hqQuickPopup header h2{font-size:17px;margin:0}dialog.hqQuickPopup header small{font-size:10px;letter-spacing:.06em}.hqQuickSlot{padding:14px}.hqQuickPopup .hqCommandTabs{grid-template-columns:repeat(5,minmax(0,1fr))}.hqQuickPopup .hqCommandTabs button{min-height:35px;border-radius:8px;background:#222d3b}.hqQuickPopup .hqCommandTabs [aria-pressed=true]{background:#433226;border-color:#9a6549;color:#ffcfab}.hqQuickPopup .hqCommandCard{background:#202b38;border:1px solid #344253;padding:11px;border-radius:10px}.hqQuickPopup .hqMemoryValue{font-size:24px}.hqQuickPopup .hqCommandBody .primary{background:#f19a64;border-color:#f19a64;color:#25221e}
+.hqNotice{position:fixed;top:65px;right:14px;z-index:45;width:min(330px,calc(100vw - 28px));background:#edf3f8;color:#182637;border:0;border-radius:12px;box-shadow:0 8px 30px #0007;display:flex;gap:10px;text-align:left;padding:11px}.hqNoticeIcon{background:#2d4660;color:white;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font-weight:750}.hqNotice strong,.hqNotice small{display:block;color:#24364b}.hqNotice small{font-size:11px}
+#meeting,#settingsDialog{border-color:#364658;background:#17212d;border-radius:14px;box-shadow:0 15px 70px #0008}
+@media(max-width:1040px){.navRail{padding:10px;overflow:hidden}.hqSessions{min-height:220px}.workspaceToolbar{bottom:36px}.workspaceToolbar #controls button{font-size:10px;padding:5px 6px}.workspaceToolbar #panelToggle .actionLabel{display:none}.hqViewSwitch{display:none}.dotConnection{display:none}}
+@media(max-width:690px){.topActions #hqQuickTasks,.topActions #hqQuickAgents,.topActions #hqQuickTimeline,.topActions #hostRam,.hqClock{display:none}.appTopbar{gap:4px;padding:0 7px}.topActions .connection{font-size:9px;max-width:90px}.topActions .hqTopIcon,.topActions #commandBell,.topActions #settingsOpen{min-width:30px;width:30px;height:32px;padding:3px}.workspaceToolbar{width:calc(100% - 14px);bottom:31px;padding:3px}.hqZoomValue{font-size:10px}.hqQuickPopup .hqCommandTabs{grid-template-columns:repeat(3,minmax(0,1fr))}.hqQuickPopup .hqQuickSlot{padding:9px}.workspaceToolbar #controls #interior{display:none}}
+.hqSettingsTabs{display:flex;gap:5px;padding:5px;background:#111a24;border:1px solid #293746;border-radius:9px;margin:0 0 10px}.hqSettingsTabs button{flex:1;min-width:0;font-size:12px;padding:6px 8px;background:transparent;border-color:transparent;border-radius:6px;white-space:normal}.hqSettingsTabs button[aria-selected=true]{color:#ffd1af;background:#3b302b;border-color:#635042}.hqMeetingTabs{margin:10px 12px 0}.hqMeetingTabs+section{padding-top:10px!important}.hqMeetingProfileLine{border:1px solid #374455;border-radius:9px;padding:9px;margin:7px 0;background:#202c39}.hqMeetingProfileLine strong,.hqMeetingProfileLine small{display:block}.hqMeetingEvent{border-left:3px solid #73b9a8;background:#202c39;padding:9px;margin:7px 0;border-radius:7px}.hqMeetingEvent time{float:right;font-size:10px;color:#92a0ad}
+#hostRam{display:flex!important;gap:8px;align-items:center}#hqRamBar{width:55px;height:6px;accent-color:#eab66a;border-radius:3px}#hqRamBar::-webkit-progress-bar{background:#303b48;border-radius:3px}#hqRamBar::-webkit-progress-value{background:#e9b66c;border-radius:3px}
+.hqMobileTabs{display:none}
+@media(max-width:690px){#hostRam{display:none!important}.hqMobileTabs{display:grid;grid-template-columns:repeat(5,1fr);height:48px;position:fixed;bottom:0;left:0;right:0;z-index:33;background:#151e28;border-top:1px solid #32404f}.hqMobileTabs button{font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1;padding:4px;color:#b9c7d4;background:transparent;border:none;border-radius:0}.hqMobileTabs small{font-size:9px;color:#a9b8c9}.appLayout{height:calc(100dvh - var(--top) - 48px)}.hqSettingsTabs button{font-size:11px;padding-inline:4px}.hqMeetingTabs{margin-inline:7px}.hqQuickPopup{inset:63px 8px auto auto!important}}
+.hqChatStream{display:grid;gap:6px;max-height:230px;overflow:auto;padding:4px}.hqChatBubble{align-self:start;background:#293c4a;border-radius:10px 10px 10px 3px;padding:8px;max-width:94%;border:1px solid #364b5d}.hqChatBubble strong,.hqChatBubble small{display:block}.hqChatBubble small{font-size:11px!important}.hqTopIcon[aria-pressed=true]{background:#403329!important;color:#f4b083!important;border-color:#674633!important}
+@media(max-width:690px){.topActions #hqNight{display:none}.workspaceToolbar #controls #hqPhoto{display:none}}
+.hqCompletionNotice{position:absolute;z-index:7;left:14px;top:12px;max-width:min(360px,85%);background:#e9f2f6;color:#172c3c;box-shadow:0 7px 25px #0006;border-radius:10px;padding:10px 14px;border-left:4px solid #73c7a5;pointer-events:none}
+.hqCompletionNotice strong,.hqCompletionNotice small{display:block;color:#1c3447}
+#hqMeetingRecordText{width:100%;padding:9px;margin:6px 0;background:#192533;border:1px solid #344253;resize:vertical}
+#hqSystemMetrics{margin-top:10px}
+#hqSessionGroupBy{height:29px;font-size:11px;padding:4px 8px;background:#182330;border-color:#2b3949}
+#hqCompanyRouting{margin:8px 0 12px;padding:9px;border:1px solid #304052;background:#1c2835;border-radius:9px;display:grid;gap:6px}

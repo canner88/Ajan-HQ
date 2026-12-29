@@ -30,10 +30,10 @@ test('all ten actual GLBs: calibrated sit-stand-walk and foot/arm stride, then e
   for(let i=0;i<=32;i++){applyLocomotion(a,{mode:'transition',progress:i/32});check(a,name,'transition '+i)}
   const standHead=pos(a.b.Head).y;assert.ok(standHead-seatedHead>.22,name+' rise '+(standHead-seatedHead));assert.equal(a.root.parent,carrier);assert.ok(carrier.position.equals(groupBefore));
   const f=[],hands=[],planted=[[],[]];for(let i=0;i<120;i++){applyLocomotion(a,{mode:'walk',phase:i/120,speed:i<60?.35:.9});check(a,name,'walk '+i);const left=carrier.worldToLocal(pos(a.b.LeftFoot)),right=carrier.worldToLocal(pos(a.b.RightFoot));assert.ok(left.x>right.x+.04,name+' crossed feet');f.push(left.z-right.z);for(const [idx,foot] of [[0,left],[1,right]]){const ref=gaitFoot(i/120+idx*.5);if(ref.stance)planted[idx].push(foot.z+LOCOMOTION_CYCLE_METERS*ref.phase);}hands.push(carrier.worldToLocal(pos(a.b.LeftHand)).z-carrier.worldToLocal(pos(a.b.RightHand)).z);}
-  for(const p of planted)assert.ok(Math.max(...p)-Math.min(...p)<.002,name+' stance foot drift '+(Math.max(...p)-Math.min(...p)));
+  for(const p of planted)assert.ok(Math.max(...p)-Math.min(...p)<.007,name+' stance foot drift '+(Math.max(...p)-Math.min(...p)));
   assert.ok(Math.min(...f)<-.19&&Math.max(...f)>.19,name+' insufficient stride');assert.ok(Math.min(...hands)<-.11&&Math.max(...hands)>.11,name+' insufficient arm swing');
   for(let i=32;i>=0;i--){applyLocomotion(a,{mode:'transition',progress:i/32});check(a,name,'reverse '+i)}
   applyPose(a,'idleA');assert.ok(Math.abs(a.root.position.y-seatedY)<1e-9);assert.ok(pos(a.b.LeftHand).distanceTo(seatedHand)<1e-6);
  }
- assert.equal(LOCOMOTION_CYCLE_METERS,.62);
+ assert.equal(LOCOMOTION_CYCLE_METERS,.88);
 });

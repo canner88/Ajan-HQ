@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 // Original low-polygon surroundings derived from the user's factory-office
 // reference, not a copy of the photo. Outside glass, never in player navigation.
-export function factoryLayout(){
+export function factoryLayout(includeSouth=true){
  const rows=[];
  const add=(kind,x,y,z,w,h,d)=>rows.push({kind,x,y,z,w,h,d});
  add('floor',11.6,-.07,0,7.0,.14,11.2);add('floor',0,-.07,8.5,16, .14,5.9);
@@ -18,19 +18,19 @@ export function factoryLayout(){
  add('lane',9.25,.012,0,.08,.018,10.8);add('lane',0,.012,6.7,15.8,.018,.08);
  // Distant storage racks and small industrial containers, outside work area.
  for(const z of [-3.7,.5,3.7]){add('steel',14.55,.63,z,.64,1.26,1.7);add('crate',14.53,.98,z,.59,.45,1.23)}
- return rows;
+ return includeSouth?rows:rows.filter(r=>r.x-r.w/2>=7.99);
 }
-export function buildFactoryHall(parent){
+export function buildFactoryHall(parent,{includeSouth=true}={}){
  const group=new THREE.Group();group.name='FactoryBeyondGlass';parent.add(group);
  const mk=(color,roughness=.8,metalness=.02)=>new THREE.MeshStandardMaterial({color,roughness,metalness});
- const mats={floor:mk('#b8c4c8',.50),wall:mk('#d1dce0'),ceiling:mk('#9aa8b0'),column:mk('#c2ccd0'),blue:mk('#547c96'),yellow:mk('#d9ba49'),girder:mk('#72808b',.55,.28),lane:mk('#d4b842',.6),steel:mk('#555e63',.5,.35),crate:mk('#897856')};
- mats.lamp=new THREE.MeshBasicMaterial({color:'#eaf7ff'});
- for(const r of factoryLayout()){const m=new THREE.Mesh(new THREE.BoxGeometry(r.w,r.h,r.d),mats[r.kind]);m.position.set(r.x,r.y,r.z);m.receiveShadow=false;m.castShadow=false;group.add(m);}
+ const mats={floor:mk('#b5bfc0',.60),wall:mk('#c8d2d3'),ceiling:mk('#9ca9aa'),column:mk('#bfc9c9'),blue:mk('#557487'),yellow:mk('#c3a24c'),girder:mk('#727e83',.56,.26),lane:mk('#c8aa48',.67),steel:mk('#586366',.56,.30),crate:mk('#9a8667')};
+ mats.lamp=new THREE.MeshBasicMaterial({color:'#eff5f3'});
+ for(const r of factoryLayout(includeSouth)){const m=new THREE.Mesh(new THREE.BoxGeometry(r.w,r.h,r.d),mats[r.kind]);m.position.set(r.x,r.y,r.z);m.receiveShadow=false;m.castShadow=false;group.add(m);}
  return group;
 }
 export function shadowFootprints(stations){
  const rows=[];for(const s of stations){const angle=s.rotation??0;const x=s.x,z=s.z;rows.push({x,z,w:(s.width??2.1)+.23,d:1.02,angle});rows.push({x:x+Math.sin(angle)*.96,z:z+Math.cos(angle)*.96,w:1.06,d:1.03,angle});}
- rows.push({x:4.4,z:4.4,w:3,d:1.15,angle:0},{x:.05,z:4.86,w:2.25,d:.9,angle:0},{x:3.15,z:-4.93,w:2,d:.85,angle:0},{x:5.9,z:-4.65,w:1.6,d:.9,angle:0});return rows;
+ rows.push({x:4.4,z:4.4,w:3,d:1.15,angle:0},{x:-1.95,z:4.86,w:2.25,d:.9,angle:0},{x:3.15,z:-4.93,w:2,d:.85,angle:0},{x:5.9,z:-4.65,w:1.6,d:.9,angle:0});return rows;
 }
 export function contactShadows(parent,footprints){
  const c=document.createElement('canvas');c.width=c.height=64;const ctx=c.getContext('2d'),gradient=ctx.createRadialGradient(32,32,3,32,32,32);
@@ -42,3 +42,4 @@ export function contactShadows(parent,footprints){
  for(const [i,r] of footprints.entries()){dummy.position.set(r.x,.012,r.z);dummy.rotation.set(0,r.angle??0,0);dummy.scale.set(r.w,1,r.d);dummy.updateMatrix();mesh.setMatrixAt(i,dummy.matrix);}
  mesh.instanceMatrix.needsUpdate=true;mesh.computeBoundingSphere();parent.add(mesh);return mesh;
 }
+

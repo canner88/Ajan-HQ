@@ -21,3 +21,4 @@ test('same task revision still refreshes archive, telemetry, assigned skill and 
  assert.notEqual(statusFingerprint(d,p),statusFingerprint({...d,proofRegistry:{proofs:[]}},p));
  assert.notEqual(statusFingerprint(d,p),statusFingerprint(d,{...p,agents:[{...p.agents[0],profile:{relatedTask:'two'}}]}));
 });
+test('a new real terminal event refreshes roster animation even if phase remains idle',()=>{const p={status:'connected',agents:[{id:'a',name:'A',phase:'idle'}]},data={revision:1};const x=statusFingerprint(data,p);p.agents[0].terminalEvent={id:'1',kind:'completed',at:123};assert.notEqual(statusFingerprint(data,p),x);const y=statusFingerprint(data,p);p.observedAt='new read';assert.equal(statusFingerprint(data,p),y);});
