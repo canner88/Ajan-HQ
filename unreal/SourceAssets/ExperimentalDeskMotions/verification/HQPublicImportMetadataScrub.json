@@ -1,0 +1,473 @@
+{
+  "schema": "hq-release-import-metadata-v1",
+  "mode": "scrub",
+  "passed": true,
+  "assets": [
+    {
+      "package": "Content/Characters/Diversity/AishaFormal/Motions/A_AishaFormal_OriginalSeatedIdle.uasset",
+      "sha256_before": "1e529c6b47ee9ed6442c2d1123532213c7facb7bdec3085af63326fbec0422cd",
+      "sha256_after": "87393bcaec1ad68afbad88f3c961c8671e7cd16016f4da50ee28d8e7135f10f1",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/Diversity/AishaFormal/SK_AishaFormal_Skeleton.SK_AishaFormal_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_AishaFormal_OriginalSeatedIdle_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/Diversity/AishaFormal/Motions/A_AishaFormal_OriginalSeatedTyping.uasset",
+      "sha256_before": "a0427e773a0482b65927e7a086a9d93c4b644e8e5357946971224044edea86c3",
+      "sha256_after": "a558619186cad46e4ee70a1fd7befa0a86d011e5ffe155121253ffda76d43d39",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/Diversity/AishaFormal/SK_AishaFormal_Skeleton.SK_AishaFormal_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_AishaFormal_OriginalSeatedTyping_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/Diversity/DanielFormal/Motions/A_DanielFormal_OriginalSeatedIdle.uasset",
+      "sha256_before": "1fc58f42fd8139963acd29d2a0c2201713d1689d62e50178a2273afe1b4b6701",
+      "sha256_after": "d9a2017c2363768da13548ac68323cee99436862e4ac13685c5a0b5c8eb36e86",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/Diversity/DanielFormal/SK_DanielFormal_Skeleton.SK_DanielFormal_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_DanielFormal_OriginalSeatedIdle_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/Diversity/DanielFormal/Motions/A_DanielFormal_OriginalSeatedTyping.uasset",
+      "sha256_before": "c8b3c5c56fe85f3cf629687952785b20edf7abb8ba2d1f7d581a7b5e7a706a47",
+      "sha256_after": "04e94824009f2f9ff5fb8e790c41caf023c8026175115d7d19fad803c49ef16a",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/Diversity/DanielFormal/SK_DanielFormal_Skeleton.SK_DanielFormal_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_DanielFormal_OriginalSeatedTyping_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/Diversity/KenjiFormal/Motions/A_KenjiFormal_OriginalSeatedIdle.uasset",
+      "sha256_before": "ed61db5042e3e012be2746068e3756859b67e60426657de242f606134f33c7c6",
+      "sha256_after": "f727ed722f999a1396a6eb41c670f2a9c7aa9381ab5442fce1db2cbe1d3e23b0",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/Diversity/KenjiFormal/SK_KenjiFormal_Skeleton.SK_KenjiFormal_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_KenjiFormal_OriginalSeatedIdle_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/Diversity/KenjiFormal/Motions/A_KenjiFormal_OriginalSeatedTyping.uasset",
+      "sha256_before": "2d58e655ed95abb75d1435d88f6e7e1a3037dae59f8784eefc48104aad697b71",
+      "sha256_after": "4946a236d50715512007b3c759e2bbff8b45638b200b93c7b169787277e97c90",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/Diversity/KenjiFormal/SK_KenjiFormal_Skeleton.SK_KenjiFormal_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_KenjiFormal_OriginalSeatedTyping_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/DiversityWave2/AndreCasual/Motions/A_AndreCasual_OriginalSeatedIdle.uasset",
+      "sha256_before": "be7614ec83c22f310c3f149502efff1489e3e29d56d07f78cda4636d2dc0fc3a",
+      "sha256_after": "02316e56e5c5aec7fbf0997cd90dcc25b7ad091f63565dae5fe3a8b42a747d9c",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/DiversityWave2/AndreCasual/SK_AndreCasual_Skeleton.SK_AndreCasual_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_AndreCasual_OriginalSeatedIdle_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/DiversityWave2/AndreCasual/Motions/A_AndreCasual_OriginalSeatedTyping.uasset",
+      "sha256_before": "2a94ba4c625fe8b02ff28b65f1f1a76fca1e3eee663ecbe3804130af2e6dba8c",
+      "sha256_after": "73b0698e80fa3cc146e99c2fb84c0898ec2f552873552d7bc39ca65d2280e0d8",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/DiversityWave2/AndreCasual/SK_AndreCasual_Skeleton.SK_AndreCasual_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_AndreCasual_OriginalSeatedTyping_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/DiversityWave2/ArjunSmart/Motions/A_ArjunSmart_OriginalSeatedIdle.uasset",
+      "sha256_before": "f958209b9a7ffda3830e97eeda0c4656c1c205571aee86d5fbe72dd3899ca998",
+      "sha256_after": "15e5124354f4a06f258caeab814e6838ceb66948f67709bba940fe0cdd62e88b",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/DiversityWave2/ArjunSmart/SK_ArjunSmart_Skeleton.SK_ArjunSmart_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_ArjunSmart_OriginalSeatedIdle_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/DiversityWave2/ArjunSmart/Motions/A_ArjunSmart_OriginalSeatedTyping.uasset",
+      "sha256_before": "aec976db6493eee59ca3183c1aa0b32d19f41988ec885860534f883b1407db9b",
+      "sha256_after": "6523ce31ab49ad9336a5602c1126b44b0c39f105f7e3e4b3935176c471474858",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/DiversityWave2/ArjunSmart/SK_ArjunSmart_Skeleton.SK_ArjunSmart_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_ArjunSmart_OriginalSeatedTyping_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/DiversityWave2/EmmaCasual/Motions/A_EmmaCasual_OriginalSeatedIdle.uasset",
+      "sha256_before": "5ce2df70cd713f669166f38aecff1d72c7c33a7b9d3c46d3ba4e66dd0ac7a2ba",
+      "sha256_after": "42356ff7f01af69195e41dc82b027bd199541b546d1395d79ce29d0f976504a4",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/DiversityWave2/EmmaCasual/SK_EmmaCasual_Skeleton.SK_EmmaCasual_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_EmmaCasual_OriginalSeatedIdle_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/DiversityWave2/EmmaCasual/Motions/A_EmmaCasual_OriginalSeatedTyping.uasset",
+      "sha256_before": "9de40f1d34c8f288dd03ee7416f46adeee3dfb0c0da0761ed8c14f47ed4fecc7",
+      "sha256_after": "2b6405ec9585a7cf227d0ffe7f5ad84f76932b5c56cc29aad49f243a2a1705a1",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/DiversityWave2/EmmaCasual/SK_EmmaCasual_Skeleton.SK_EmmaCasual_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_EmmaCasual_OriginalSeatedTyping_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/DiversityWave2/LeoSmart/Motions/A_LeoSmart_OriginalSeatedIdle.uasset",
+      "sha256_before": "57eb1a41c87dec89f7debce93fb5eb5583253a4f9c0092a05fe53f72ea6f6359",
+      "sha256_after": "f9379aca3021706da7ff333f2194bd23db2abf4aa6bffae3d57f751c31c41906",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/DiversityWave2/LeoSmart/SK_LeoSmart_Skeleton.SK_LeoSmart_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_LeoSmart_OriginalSeatedIdle_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/DiversityWave2/LeoSmart/Motions/A_LeoSmart_OriginalSeatedTyping.uasset",
+      "sha256_before": "f0b55359a82663e14a661150bfc7b3bda37a849a047c7ef918676accc06c7144",
+      "sha256_after": "48ec7bbe73b2682346845d2348dcec2da9bfd4ab0a10af8ce3b9a08577bfd28a",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/DiversityWave2/LeoSmart/SK_LeoSmart_Skeleton.SK_LeoSmart_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_LeoSmart_OriginalSeatedTyping_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/DiversityWave2/MeiCasual/Motions/A_MeiCasual_OriginalSeatedIdle.uasset",
+      "sha256_before": "ebb7fd2c9226d82f7b4d2eaa1824db8316534dc79d4abde4bf865d94e94a33c2",
+      "sha256_after": "6741cf5b86c856d5ff590d68def331ae52d4802f55a4a4ff756e9d6b4923b2e2",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/DiversityWave2/MeiCasual/SK_MeiCasual_Skeleton.SK_MeiCasual_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_MeiCasual_OriginalSeatedIdle_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/DiversityWave2/MeiCasual/Motions/A_MeiCasual_OriginalSeatedTyping.uasset",
+      "sha256_before": "d78ce1136f819da0751c27ab28095a8a8dd539f9b9bd113e976559adbf9d5ddf",
+      "sha256_after": "8e4e965d91897adaa81480cb36594687d1ddf5a1c3b1ec9d43a583f9260b6d55",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/DiversityWave2/MeiCasual/SK_MeiCasual_Skeleton.SK_MeiCasual_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_MeiCasual_OriginalSeatedTyping_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/DiversityWave2/OliviaSmart/Motions/A_OliviaSmart_OriginalSeatedIdle.uasset",
+      "sha256_before": "140372ff7d1bae0fd5ed7f3fd553da4cd2fd21e907653bbd796ff946364837cd",
+      "sha256_after": "3423543066acbd89e5f85ca5ceb7898ef3b63ac65935466e6d92643aec327db5",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/DiversityWave2/OliviaSmart/SK_OliviaSmart_Skeleton.SK_OliviaSmart_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_OliviaSmart_OriginalSeatedIdle_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/DiversityWave2/OliviaSmart/Motions/A_OliviaSmart_OriginalSeatedTyping.uasset",
+      "sha256_before": "da47bf43e43f09ed80632454987d3d83bc843dbea78ec33bf0a40156691412ad",
+      "sha256_after": "854f56cf431ba5cf60b47542690c79137662200340d3d759aa884e029cfc7ab0",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/DiversityWave2/OliviaSmart/SK_OliviaSmart_Skeleton.SK_OliviaSmart_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_OliviaSmart_OriginalSeatedTyping_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ElifPilot/Motions/A_Elif_OriginalSeatedIdle.uasset",
+      "sha256_before": "1a6a1ba500a823d6da35c674133c0167518558ddfad754b83f80463289638257",
+      "sha256_after": "82afd6928c7653b8ad6b94ca795e1597f6ef79829200289026eaadcdb040bef0",
+      "fingerprint": {
+        "kind": "animation",
+        "class": "AnimSequence",
+        "skeleton": "/Game/Characters/ElifPilot/SK_ElifPilot_Skeleton.SK_ElifPilot_Skeleton",
+        "seconds": 4.0
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "A_Elif_OriginalSeatedIdle_RegenerateSource.fbx",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_aisha_formal__midnight_navy.uasset",
+      "sha256_before": "1b4501804963b2ca228bb2725cc8168cb31c65f9fa5c57c937333e0b521c291a",
+      "sha256_after": "e47bc89b184e1fb4ba50e0f339af2d6dcdb9d680bdd70e32d7a58439a71af297",
+      "fingerprint": {
+        "kind": "texture",
+        "class": "Texture2D",
+        "width": 1024,
+        "height": 1024
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "T_Wardrobe_aisha_formal__midnight_navy_RegenerateSource.png",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_andre_casual__muted_olive_denim.uasset",
+      "sha256_before": "9a025934559e3b34b56d6f1a974c2112855e8ff596740bd4a5ccf20d18784068",
+      "sha256_after": "1d6021d40e670397d8d3fa4b249c1986e646d98aff8f63cc0a659c276ed67149",
+      "fingerprint": {
+        "kind": "texture",
+        "class": "Texture2D",
+        "width": 1024,
+        "height": 1024
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "T_Wardrobe_andre_casual__muted_olive_denim_RegenerateSource.png",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_arjun_smart__soft_blue_shirt.uasset",
+      "sha256_before": "3b8e2e7ae10d9a454724211e52a086d553f392adebbc0b5e1d372465dd8de393",
+      "sha256_after": "a74133d8f4e3ed7edd6b70c440e38400d36bcf3edb4185f76294ab4d27847157",
+      "fingerprint": {
+        "kind": "texture",
+        "class": "Texture2D",
+        "width": 1024,
+        "height": 1024
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "T_Wardrobe_arjun_smart__soft_blue_shirt_RegenerateSource.png",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_daniel_formal__blue_black_suit.uasset",
+      "sha256_before": "544bb5905be75e9d394bb14609a796f78206cfed3222a28a30508db9188f2bdd",
+      "sha256_after": "b6fbe9e59f3655ad64eb3123359d5d32d74f5a4cc147dc9209487987d82829bc",
+      "fingerprint": {
+        "kind": "texture",
+        "class": "Texture2D",
+        "width": 1024,
+        "height": 1024
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "T_Wardrobe_daniel_formal__blue_black_suit_RegenerateSource.png",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_emma_casual__sage_shirt.uasset",
+      "sha256_before": "68b804eba66b0fb2bf3cc14cc02b66d32d97ef2481f06cddd84c26b51cdb1f33",
+      "sha256_after": "fff93ebeccf551229fc44fed7be88cd6de6b24f4f23c82ce19b88ae3cfd1f4d1",
+      "fingerprint": {
+        "kind": "texture",
+        "class": "Texture2D",
+        "width": 1024,
+        "height": 1024
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "T_Wardrobe_emma_casual__sage_shirt_RegenerateSource.png",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_kenji_formal__warm_graphite_suit.uasset",
+      "sha256_before": "559a330b0510c3279f5217266eb5fcff8cb726fde8d69d979a9a25c7d5d2b855",
+      "sha256_after": "e2c78e595278c7088e423f654b5a12ee34d467c6904f6dcf691598c8b0f23547",
+      "fingerprint": {
+        "kind": "texture",
+        "class": "Texture2D",
+        "width": 1024,
+        "height": 1024
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "T_Wardrobe_kenji_formal__warm_graphite_suit_RegenerateSource.png",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_leo_smart__olive_grey_jacket.uasset",
+      "sha256_before": "b42018821b1751f6cb1fe010c90b7dc6934eb704f70b5461d6cced503062395c",
+      "sha256_after": "119844ea7607424de4e24247fea6322b2d78aa4fc230a23ce28c2466e85a865b",
+      "fingerprint": {
+        "kind": "texture",
+        "class": "Texture2D",
+        "width": 1024,
+        "height": 1024
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "T_Wardrobe_leo_smart__olive_grey_jacket_RegenerateSource.png",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_mei_casual__dusty_teal_top.uasset",
+      "sha256_before": "00aa0e789ad781af16f22324206ab6dcfdc011e730459c65e2e355355187b872",
+      "sha256_after": "42cf222e0fee440a7987aba7b4b59866cc40730e29f0e7654eaf0d0b453ec068",
+      "fingerprint": {
+        "kind": "texture",
+        "class": "Texture2D",
+        "width": 1024,
+        "height": 1024
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "T_Wardrobe_mei_casual__dusty_teal_top_RegenerateSource.png",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_olivia_smart__muted_plum_blouse.uasset",
+      "sha256_before": "d52c5c647de55c8d55e3c15ea2c33e2746df4aba18e849e51d45b9130583a2ee",
+      "sha256_after": "0b38b435608b45dff9394f450ed682805e872fce0b5b5ade9b04753f4d987ad1",
+      "fingerprint": {
+        "kind": "texture",
+        "class": "Texture2D",
+        "width": 1024,
+        "height": 1024
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "T_Wardrobe_olivia_smart__muted_plum_blouse_RegenerateSource.png",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_sophia_formal__deep_olive_suit.uasset",
+      "sha256_before": "afa1bebab11b92992c6432447b117b95efb4ec66bceb95b7fb08cdf93333c0c2",
+      "sha256_after": "c2edc1725eeed3cdb2ee295de3a09312f1dcdf938988661f8fad56c85c860ee0",
+      "fingerprint": {
+        "kind": "texture",
+        "class": "Texture2D",
+        "width": 1024,
+        "height": 1024
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "T_Wardrobe_sophia_formal__deep_olive_suit_RegenerateSource.png",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_sophia_formal__slate_navy_suit.uasset",
+      "sha256_before": "254f6ccbb5ce715ed21372575eb74fd47bd52cd667d55690a21b67a917b176ec",
+      "sha256_after": "117d73d475147f9f3288912dc48b823a1a70300ebcfd630d6aa8ef404bdc0119",
+      "fingerprint": {
+        "kind": "texture",
+        "class": "Texture2D",
+        "width": 1024,
+        "height": 1024
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "T_Wardrobe_sophia_formal__slate_navy_suit_RegenerateSource.png",
+      "source_files": 1
+    },
+    {
+      "package": "Content/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_sophia_formal__warm_charcoal_suit.uasset",
+      "sha256_before": "6e69a744a8695d0be076a6a1bd50de251a746e742a739d67b63e6b03264a436a",
+      "sha256_after": "1e07f5c27d385980fac27ccbd94de283f2e41e1b2e00daf400e5f0cdad309c68",
+      "fingerprint": {
+        "kind": "texture",
+        "class": "Texture2D",
+        "width": 1024,
+        "height": 1024
+      },
+      "method": "scripted_add_filename",
+      "private_path_or_secret_matches": 0,
+      "source_hint": "T_Wardrobe_sophia_formal__warm_charcoal_suit_RegenerateSource.png",
+      "source_files": 1
+    }
+  ],
+  "note": "Source import metadata only; source file hash/provenance is independently recorded in the published generation reports. Fresh runtime, animation contact and wardrobe QA are separate."
+}

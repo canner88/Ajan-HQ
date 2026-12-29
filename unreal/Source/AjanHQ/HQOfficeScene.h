@@ -59,6 +59,10 @@ private:
     UPROPERTY(Transient)
     TMap<FName, TObjectPtr<UMaterialInstanceDynamic>> Palette;
     UPROPERTY(Transient)
+    TMap<FName, TObjectPtr<UMaterialInterface>> SurfaceMasters;
+    TMap<FName, FVector2D> SurfaceRepeatCm;
+    TMap<FName, FVector2D> SurfaceOffset;
+    UPROPERTY(Transient)
     TMap<FName, TObjectPtr<UInstancedStaticMeshComponent>> Batches;
 
     UPROPERTY(Transient)

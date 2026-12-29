@@ -41,6 +41,6 @@ node --test tests/public-portable-smoke.test.mjs
 
 [Rocketbox](docs/ROCKETBOX-NOTICES.md), [Avatar Studio](docs/AVATAR-STUDIO-LICENSE.txt), [NVIDIA SimReady](shared-assets/ATTRIBUTION.txt), [üçüncü taraf bildirimleri](docs/third-party/). TinyASR ikili/model dosyaları ve dağıtım izni olmayan hareketler dahil değildir.
 
-## Unreal PC — native sürüm
+## Unreal PC - native sürüm
 
-[Unreal 5.9 kaynakları ve Windows kurulum adımları](unreal/README.md). Web Light yerinde kalır; native istemci aynı yerel veriyi salt okunur kullanır. On farklı görsel karakter, özgün yürüme/bekleme hareketleri, dokuz ayrı canlı profil eşleştirmesi, çevrimdışı çalışma ve dört yeni oda gerçek native ortamında doğrulandı. [Ölçülen test sonuçları ve bilinen sınırlar](unreal/Docs/PUBLIC-VALIDATION.md). Tam 20 ayrı native avatar, canlı ses/mimik ve VR ayrı geliştirme aşamalarıdır.
+[Unreal 5.9 kaynakları ve Windows kurulum adımları](unreal/README.md). Web Light yerinde kalır; native istemci aynı yerel veriyi salt okunur kullanır. 10 farklı insan geometrisiyle 20 ajan rolü (9 gezen, 11 oturan) ve görsel Elif; özgün oturma/yürüme hareketleri ve yeni yüzey malzemeleri gerçek Windows paketinde doğrulandı. RTX 4060: 1080p, 430 örnek, 60 FPS sınırlı medyan. [Doğrulama ve sınırlar](unreal/Docs/PUBLIC-VALIDATION.md). 20 benzersiz yüz, canlı ses/mimik ve VR ayrı aşamalardır.

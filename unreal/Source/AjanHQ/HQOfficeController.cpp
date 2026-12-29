@@ -4,6 +4,8 @@
 #include "EngineUtils.h"
 #include "Components/InputComponent.h"
 #include "HQAgentMarkers.h"
+#include "HQDeskPopulation.h"
+#include "HQPilotIdentityPresenter.h"
 #include "HQOfficeScene.h"
 #include "HAL/PlatformProcess.h"
 #include "HQStatusHUD.h"
@@ -41,7 +43,14 @@ void AHQOfficeController::InspectAgent(){
  if(bOverview)return;
  FVector Eye;FRotator Angle;GetPlayerViewPoint(Eye,Angle);
  AHQStatusHUD* Hud=Cast<AHQStatusHUD>(GetHUD());if(!Hud)return;
- for(TActorIterator<AHQAgentMarkers> It(GetWorld());It;++It){Hud->SelectAgent(It->PickVisibleProfile(Eye,Angle.Vector()));break;}
+ FString BestId;float BestDistance=MAX_flt,BestFacing=-1.f;
+ const auto Consider=[&](const FString& Id,float Distance,float Facing){
+  if(!Id.IsEmpty()&&(Facing>BestFacing+.005f||(FMath::IsNearlyEqual(Facing,BestFacing,.005f)&&Distance<BestDistance))){BestId=Id;BestDistance=Distance;BestFacing=Facing;}
+ };
+ for(TActorIterator<AHQDeskPopulation> It(GetWorld());It;++It){FString Id;float D=0,F=0;if(It->PickVisibleProfile(Eye,Angle.Vector(),Id,D,F))Consider(Id,D,F);}
+ for(TActorIterator<AHQPilotIdentityPresenter> It(GetWorld());It;++It){FString Id;float D=0,F=0;if(It->PickVisibleProfile(Eye,Angle.Vector(),Id,D,F))Consider(Id,D,F);}
+ if(BestId.IsEmpty())for(TActorIterator<AHQAgentMarkers> It(GetWorld());It;++It){BestId=It->PickVisibleProfile(Eye,Angle.Vector());break;}
+ Hud->SelectAgent(BestId);
 }
 
 
@@ -51,3 +60,4 @@ void AHQOfficeController::OpenWebManagement(){
  FString Error;FPlatformProcess::LaunchURL(TEXT("http://127.0.0.1:4798/shared-office/"),nullptr,&Error);
  if(!Error.IsEmpty()&&GEngine)GEngine->AddOnScreenDebugMessage(-1,4.f,FColor::Orange,TEXT("Web Light acilamadi. Yerel sunucuyu baslatin."));
 }
+

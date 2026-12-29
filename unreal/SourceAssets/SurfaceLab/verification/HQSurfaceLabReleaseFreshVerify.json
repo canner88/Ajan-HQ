@@ -1,0 +1,385 @@
+{
+  "schema": "hq-release-surface-lab-v1",
+  "mode": "fresh-read-only",
+  "passed": true,
+  "texture_count": 15,
+  "material_count": 5,
+  "surfaces": [
+    {
+      "surface": "Porcelain",
+      "material": "/Game/Office/SurfaceLab/Materials/M_HQ_Surface_Porcelain.M_HQ_Surface_Porcelain",
+      "used_with_instanced_static_meshes": true,
+      "physical_repeat_m": [
+        0.9,
+        0.9
+      ],
+      "maps": [
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_Porcelain_BaseColor.T_HQ_Surface_Porcelain_BaseColor",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 1024,
+            "height": 1024,
+            "srgb": true,
+            "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+          },
+          "source_hint": "T_HQ_Surface_Porcelain_BaseColor_RegenerateSource.png",
+          "source_sha256": "fe3bf1960e6819e60cd201e284f9e2b9369fd0ae15363c1f45fadf9dd55087a0",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_Porcelain_BaseColor.uasset",
+              "sha256": "ba5a265f33056bcbab139c3481091635c8c987b7eb3c983e6c6c7a4a155602bf",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        },
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_Porcelain_NormalDX.T_HQ_Surface_Porcelain_NormalDX",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 512,
+            "height": 512,
+            "srgb": false,
+            "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+          },
+          "source_hint": "T_HQ_Surface_Porcelain_NormalDX_RegenerateSource.png",
+          "source_sha256": "d77969c09aee0a8c5102550507811cfbed61282cb19804e31f1be6d3d6ef6bb3",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_Porcelain_NormalDX.uasset",
+              "sha256": "07bfc174d74445567eaa5c4555b14273397ac07da9eaddef975958fd7b72da4d",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        },
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_Porcelain_Roughness.T_HQ_Surface_Porcelain_Roughness",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 512,
+            "height": 512,
+            "srgb": false,
+            "compression": "<TextureCompressionSettings.TC_MASKS: 2>"
+          },
+          "source_hint": "T_HQ_Surface_Porcelain_Roughness_RegenerateSource.png",
+          "source_sha256": "c6f1c19df6f0d1d975287666a6d8d5574126df37b50923f38a4faeb7d8804291",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_Porcelain_Roughness.uasset",
+              "sha256": "5ae96c052a7873ca8295c81b4ea5357ce3b226da3468cf8514a11b279660a26c",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        }
+      ],
+      "material_scan": [
+        {
+          "package_file": "Content/Office/SurfaceLab/Materials/M_HQ_Surface_Porcelain.uasset",
+          "sha256": "fa38b59adbdf9b8aa2976678572bed2effd9807834fd775f6d828e036d199c83",
+          "private_path_or_secret_matches": 0
+        }
+      ]
+    },
+    {
+      "surface": "Concrete",
+      "material": "/Game/Office/SurfaceLab/Materials/M_HQ_Surface_Concrete.M_HQ_Surface_Concrete",
+      "used_with_instanced_static_meshes": true,
+      "physical_repeat_m": [
+        1.2,
+        1.2
+      ],
+      "maps": [
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_Concrete_BaseColor.T_HQ_Surface_Concrete_BaseColor",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 1024,
+            "height": 1024,
+            "srgb": true,
+            "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+          },
+          "source_hint": "T_HQ_Surface_Concrete_BaseColor_RegenerateSource.png",
+          "source_sha256": "14cd40856b4936746d2446bfcce8e786998b3d1bed0acf209482551f9a63831d",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_Concrete_BaseColor.uasset",
+              "sha256": "2b7572fc3302627e3c9e904ea4bc30c899953cee21d7a9f9c3d0572a4b9524f3",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        },
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_Concrete_NormalDX.T_HQ_Surface_Concrete_NormalDX",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 512,
+            "height": 512,
+            "srgb": false,
+            "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+          },
+          "source_hint": "T_HQ_Surface_Concrete_NormalDX_RegenerateSource.png",
+          "source_sha256": "402bd7df002e1fd96482ce952550bd0f7eb97b16b90c99ae4b1ac19f7bb46a1e",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_Concrete_NormalDX.uasset",
+              "sha256": "ef5221e4cacf96e1e48d8dd122ae0225d824b12c7cb0b9c64009e89a595a34e0",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        },
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_Concrete_Roughness.T_HQ_Surface_Concrete_Roughness",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 512,
+            "height": 512,
+            "srgb": false,
+            "compression": "<TextureCompressionSettings.TC_MASKS: 2>"
+          },
+          "source_hint": "T_HQ_Surface_Concrete_Roughness_RegenerateSource.png",
+          "source_sha256": "e30e60abd07d4b30f89f2af9017b74f6a78ec35bec428cba02e7747b601d365e",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_Concrete_Roughness.uasset",
+              "sha256": "37ff8dfcf7377f54be36db06e81e2ab6808a9b18be5df4f1f72904c8fe33be28",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        }
+      ],
+      "material_scan": [
+        {
+          "package_file": "Content/Office/SurfaceLab/Materials/M_HQ_Surface_Concrete.uasset",
+          "sha256": "c704195b4a13c0fabed12dc13d14cf9711a065495930b1ad6fe39c5d67e30498",
+          "private_path_or_secret_matches": 0
+        }
+      ]
+    },
+    {
+      "surface": "Walnut",
+      "material": "/Game/Office/SurfaceLab/Materials/M_HQ_Surface_Walnut.M_HQ_Surface_Walnut",
+      "used_with_instanced_static_meshes": true,
+      "physical_repeat_m": [
+        0.75,
+        1.5
+      ],
+      "maps": [
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_Walnut_BaseColor.T_HQ_Surface_Walnut_BaseColor",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 1024,
+            "height": 1024,
+            "srgb": true,
+            "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+          },
+          "source_hint": "T_HQ_Surface_Walnut_BaseColor_RegenerateSource.png",
+          "source_sha256": "8fadbb5dfa48eb94574731f0b69cb75025b6c691a7b9b773935b8372cae6b5d5",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_Walnut_BaseColor.uasset",
+              "sha256": "1f81a85a1db02f56a17665bca3241f5035a8120a02e8c9f9ae98cb31dda87422",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        },
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_Walnut_NormalDX.T_HQ_Surface_Walnut_NormalDX",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 512,
+            "height": 512,
+            "srgb": false,
+            "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+          },
+          "source_hint": "T_HQ_Surface_Walnut_NormalDX_RegenerateSource.png",
+          "source_sha256": "f36702278e29d33d6273d685723b3cb0b7daa369e75214840a6442c46e0d4141",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_Walnut_NormalDX.uasset",
+              "sha256": "c8f4327969cfc466769523bd926e0a0baad1484c0861ef6223c91c17ded4860c",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        },
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_Walnut_Roughness.T_HQ_Surface_Walnut_Roughness",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 512,
+            "height": 512,
+            "srgb": false,
+            "compression": "<TextureCompressionSettings.TC_MASKS: 2>"
+          },
+          "source_hint": "T_HQ_Surface_Walnut_Roughness_RegenerateSource.png",
+          "source_sha256": "8f3c86e6933430a98f8738055d876991b2aba0632ce4dbc362eae12bd8558b8a",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_Walnut_Roughness.uasset",
+              "sha256": "3caa7baef32c804cbdffb981fdb0ee0054c272040808e330777ecd16492349cf",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        }
+      ],
+      "material_scan": [
+        {
+          "package_file": "Content/Office/SurfaceLab/Materials/M_HQ_Surface_Walnut.uasset",
+          "sha256": "e3852443bf5ceb7c277ddd3881cbaf08418d095f12269948536405d8f90c4f2f",
+          "private_path_or_secret_matches": 0
+        }
+      ]
+    },
+    {
+      "surface": "Oak",
+      "material": "/Game/Office/SurfaceLab/Materials/M_HQ_Surface_Oak.M_HQ_Surface_Oak",
+      "used_with_instanced_static_meshes": true,
+      "physical_repeat_m": [
+        0.75,
+        1.5
+      ],
+      "maps": [
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_Oak_BaseColor.T_HQ_Surface_Oak_BaseColor",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 1024,
+            "height": 1024,
+            "srgb": true,
+            "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+          },
+          "source_hint": "T_HQ_Surface_Oak_BaseColor_RegenerateSource.png",
+          "source_sha256": "7a76f22c7a30b5177401bc50a49a1436d76716a404e22bf1a4ac626067ae454d",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_Oak_BaseColor.uasset",
+              "sha256": "45dfc2ab0aa4f4d6439b52d64a3208f1e347f13ceced9663ec532af12c9062cf",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        },
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_Oak_NormalDX.T_HQ_Surface_Oak_NormalDX",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 512,
+            "height": 512,
+            "srgb": false,
+            "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+          },
+          "source_hint": "T_HQ_Surface_Oak_NormalDX_RegenerateSource.png",
+          "source_sha256": "33f93be9aeb5dc5cf117018a448cdc1020c493addec47dea6238e8090eac83a2",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_Oak_NormalDX.uasset",
+              "sha256": "e6898f7090839c0883567a1ad194f87bf52b71424247a63a65e1f42e3137dfc8",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        },
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_Oak_Roughness.T_HQ_Surface_Oak_Roughness",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 512,
+            "height": 512,
+            "srgb": false,
+            "compression": "<TextureCompressionSettings.TC_MASKS: 2>"
+          },
+          "source_hint": "T_HQ_Surface_Oak_Roughness_RegenerateSource.png",
+          "source_sha256": "d933728cb81c7ddc9f4db9263f3cbc1146bcacb32338031e5d154d0fc1ba7480",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_Oak_Roughness.uasset",
+              "sha256": "b945f71ce1e14fc2f8b92b50a7962b2825e8b7dfb47b33ce7636c2822d396514",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        }
+      ],
+      "material_scan": [
+        {
+          "package_file": "Content/Office/SurfaceLab/Materials/M_HQ_Surface_Oak.uasset",
+          "sha256": "03dd4076fc32b452ea8a85fdbe01cd9b74fc5ceef500b5df8773310722029a49",
+          "private_path_or_secret_matches": 0
+        }
+      ]
+    },
+    {
+      "surface": "PowderCoat",
+      "material": "/Game/Office/SurfaceLab/Materials/M_HQ_Surface_PowderCoat.M_HQ_Surface_PowderCoat",
+      "used_with_instanced_static_meshes": true,
+      "physical_repeat_m": [
+        0.3,
+        0.3
+      ],
+      "maps": [
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_PowderCoat_BaseColor.T_HQ_Surface_PowderCoat_BaseColor",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 1024,
+            "height": 1024,
+            "srgb": true,
+            "compression": "<TextureCompressionSettings.TC_DEFAULT: 0>"
+          },
+          "source_hint": "T_HQ_Surface_PowderCoat_BaseColor_RegenerateSource.png",
+          "source_sha256": "5cdbb074ccd7d1bf82e4b9f58475734297c93b8068f221576ddcf29f7ce578a4",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_PowderCoat_BaseColor.uasset",
+              "sha256": "3cc41f139dc04bf556ae6541f109a721bddde09d1dfe4c38230b04f651c744bf",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        },
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_PowderCoat_NormalDX.T_HQ_Surface_PowderCoat_NormalDX",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 512,
+            "height": 512,
+            "srgb": false,
+            "compression": "<TextureCompressionSettings.TC_NORMALMAP: 1>"
+          },
+          "source_hint": "T_HQ_Surface_PowderCoat_NormalDX_RegenerateSource.png",
+          "source_sha256": "acd62bbfb37dc791ed713aa9fc2bcf0e55033882e0182dfa6c261900cc482e7e",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_PowderCoat_NormalDX.uasset",
+              "sha256": "56a2eb3c12bcaf06be1898939b849c9b3d28e2058180c884f1834dba2457a334",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        },
+        {
+          "asset": "/Game/Office/SurfaceLab/Textures/T_HQ_Surface_PowderCoat_Roughness.T_HQ_Surface_PowderCoat_Roughness",
+          "fingerprint": {
+            "class": "Texture2D",
+            "width": 512,
+            "height": 512,
+            "srgb": false,
+            "compression": "<TextureCompressionSettings.TC_MASKS: 2>"
+          },
+          "source_hint": "T_HQ_Surface_PowderCoat_Roughness_RegenerateSource.png",
+          "source_sha256": "284a9987d76f0fbc0a2c12aa02b361e401d4f7dd418557295cf70067c8ac9d20",
+          "package_scan": [
+            {
+              "package_file": "Content/Office/SurfaceLab/Textures/T_HQ_Surface_PowderCoat_Roughness.uasset",
+              "sha256": "e917f7b1cd35d35666e81d59f6e42599aa9cde7067c1d3d9ccaf28966d262c8e",
+              "private_path_or_secret_matches": 0
+            }
+          ]
+        }
+      ],
+      "material_scan": [
+        {
+          "package_file": "Content/Office/SurfaceLab/Materials/M_HQ_Surface_PowderCoat.uasset",
+          "sha256": "157d396eaa68234bb93db6497e839c2bd869cfe2b7fddcf70e593fd92958cf3f",
+          "private_path_or_secret_matches": 0
+        }
+      ]
+    }
+  ],
+  "note": "Source paths replaced through official AssetImportData API, exact saved package scans pass; no real-time RTX visual proof in this import receipt."
+}

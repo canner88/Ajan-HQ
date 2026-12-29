@@ -1,0 +1,121 @@
+{
+  "count": 15,
+  "passed": true,
+  "maps": [
+    {
+      "name": "T_HQ_Surface_Porcelain_BaseColor.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_Porcelain_NormalDX.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "unit_normal_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_Porcelain_Roughness.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "roughness_range_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_Concrete_BaseColor.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_Concrete_NormalDX.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "unit_normal_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_Concrete_Roughness.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "roughness_range_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_Walnut_BaseColor.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_Walnut_NormalDX.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "unit_normal_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_Walnut_Roughness.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "roughness_range_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_Oak_BaseColor.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_Oak_NormalDX.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "unit_normal_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_Oak_Roughness.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "roughness_range_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_PowderCoat_BaseColor.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_PowderCoat_NormalDX.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "unit_normal_ok": true,
+      "passed": true
+    },
+    {
+      "name": "T_HQ_Surface_PowderCoat_Roughness.png",
+      "hash_ok": true,
+      "size_ok": true,
+      "seam_ok": true,
+      "roughness_range_ok": true,
+      "passed": true
+    }
+  ]
+}

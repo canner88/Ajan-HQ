@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "asset": "/Game/Characters/ElifPilot/Motions/A_Elif_OriginalSeatedTyping.A_Elif_OriginalSeatedTyping",
+  "duration_sec": 4.0,
+  "same_skeleton": true,
+  "source": "original-seated-keyboard-ik-v1",
+  "external_clip_frames": 0,
+  "status": "Animation import only; no seated runtime placement, sit/stand transition or visual acceptance"
+}

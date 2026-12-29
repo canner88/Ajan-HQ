@@ -1,0 +1,194 @@
+[
+  {
+    "source_sha256": "5942ed1f008dfcbaedb84a904329ff7235701005f1d36f1ce45cddbac88a7eb0",
+    "atlas_name": "f014_body_color",
+    "material": "f014_body",
+    "image_index": 5,
+    "size": [
+      1024,
+      1024
+    ],
+    "garment_px": 624518,
+    "protected_px": 52412,
+    "overlap_px": 354,
+    "safe_px": 582574,
+    "protected_nodes": [
+      "Skin_original"
+    ],
+    "skin_protection_px": 6,
+    "id": "aisha_formal"
+  },
+  {
+    "source_sha256": "5077db0548af41cafb0562f07fd66d696d0eb6945769a6e70d0a675f88b96219",
+    "atlas_name": "m007_body_color",
+    "material": "m007_body",
+    "image_index": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "garment_px": 622398,
+    "protected_px": 40004,
+    "overlap_px": 417,
+    "safe_px": 591248,
+    "protected_nodes": [
+      "Skin_original"
+    ],
+    "skin_protection_px": 6,
+    "id": "andre_casual"
+  },
+  {
+    "source_sha256": "48008ecc2b5f6a63d15b0afee7aceb538695674d7488a7f577a44c45db20cd81",
+    "atlas_name": "m025_body_color",
+    "material": "m025_body",
+    "image_index": 4,
+    "size": [
+      1024,
+      1024
+    ],
+    "garment_px": 591243,
+    "protected_px": 84260,
+    "overlap_px": 46764,
+    "safe_px": 518070,
+    "protected_nodes": [
+      "Shoes",
+      "Skin_original"
+    ],
+    "skin_protection_px": 6,
+    "id": "arjun_smart"
+  },
+  {
+    "source_sha256": "8a09fec7ff1f2c355edea00bb06b55fa302c1aa360cb96ed9f2c0d104351a20d",
+    "atlas_name": "m020_body_color",
+    "material": "m020_body",
+    "image_index": 5,
+    "size": [
+      1024,
+      1024
+    ],
+    "garment_px": 676576,
+    "protected_px": 41934,
+    "overlap_px": 1061,
+    "safe_px": 633530,
+    "protected_nodes": [
+      "Skin_original"
+    ],
+    "skin_protection_px": 6,
+    "id": "daniel_formal"
+  },
+  {
+    "source_sha256": "6057848309d174d6e21c40ebd947d013bb5e607eba5b584582a8587919857cb8",
+    "atlas_name": "f001_body_color",
+    "material": "f001_body",
+    "image_index": 5,
+    "size": [
+      1024,
+      1024
+    ],
+    "garment_px": 568121,
+    "protected_px": 70626,
+    "overlap_px": 26589,
+    "safe_px": 514969,
+    "protected_nodes": [
+      "Shoes",
+      "Skin_original"
+    ],
+    "skin_protection_px": 6,
+    "id": "emma_casual"
+  },
+  {
+    "source_sha256": "b35c5db3fec139b67a5927e3893943e8bb8d52dd7dc33cf67443351e8960ecb7",
+    "atlas_name": "m008_body_color",
+    "material": "m008_body",
+    "image_index": 5,
+    "size": [
+      1024,
+      1024
+    ],
+    "garment_px": 655735,
+    "protected_px": 41836,
+    "overlap_px": 1071,
+    "safe_px": 614157,
+    "protected_nodes": [
+      "Skin_original"
+    ],
+    "skin_protection_px": 6,
+    "id": "kenji_formal"
+  },
+  {
+    "source_sha256": "697114448db4782f35f4939240e2472451a262e72aa760f865e976dd8a847880",
+    "atlas_name": "m013_body_color",
+    "material": "m013_body",
+    "image_index": 5,
+    "size": [
+      1024,
+      1024
+    ],
+    "garment_px": 682966,
+    "protected_px": 43189,
+    "overlap_px": 386,
+    "safe_px": 645232,
+    "protected_nodes": [
+      "Skin_original"
+    ],
+    "skin_protection_px": 6,
+    "id": "leo_smart"
+  },
+  {
+    "source_sha256": "e299b5d25b16cca6b27dc529839370c15e434a6e2d3e7c16d186be572dc01cda",
+    "atlas_name": "f003_body_color",
+    "material": "f003_body",
+    "image_index": 5,
+    "size": [
+      1024,
+      1024
+    ],
+    "garment_px": 550458,
+    "protected_px": 43431,
+    "overlap_px": 220,
+    "safe_px": 514102,
+    "protected_nodes": [
+      "Skin_original"
+    ],
+    "skin_protection_px": 6,
+    "id": "mei_casual"
+  },
+  {
+    "source_sha256": "24acb61efa6a02773f8726f6c9dee26678dfd4539562f7e2e57ffd212100498c",
+    "atlas_name": "f018_body_color",
+    "material": "f018_body",
+    "image_index": 5,
+    "size": [
+      1024,
+      1024
+    ],
+    "garment_px": 549995,
+    "protected_px": 57807,
+    "overlap_px": 336,
+    "safe_px": 519542,
+    "protected_nodes": [
+      "Skin_original"
+    ],
+    "skin_protection_px": 6,
+    "id": "olivia_smart"
+  },
+  {
+    "source_sha256": "cf303cbd95f884587d36bf03331ca826fbb9c64160a0845dc5c5939807e04bb6",
+    "atlas_name": "f020_body_color",
+    "material": "f020_body",
+    "image_index": 5,
+    "size": [
+      1024,
+      1024
+    ],
+    "garment_px": 593844,
+    "protected_px": 55020,
+    "overlap_px": 294,
+    "safe_px": 562273,
+    "protected_nodes": [
+      "Skin_original"
+    ],
+    "skin_protection_px": 6,
+    "id": "sophia_formal"
+  }
+]

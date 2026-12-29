@@ -1,0 +1,133 @@
+{
+  "format": 1,
+  "source": "original-seated-idle-analytic-ik-v1",
+  "target": "leo_smart",
+  "coordinate": "Chair-relative floor origin, no standing sole offset",
+  "fps": 30,
+  "seconds": 4,
+  "frames": 121,
+  "sourceGround": [
+    0.002008708486666788,
+    0.002008708486666788
+  ],
+  "sourceSeat": [
+    0.48481299608974693,
+    0.48481299608974693
+  ],
+  "sourceClippedSeatTriangleMin": 0.48079986165284205,
+  "sourceKeyboardHover": [
+    0.8039423441065479,
+    0.8039423443047478
+  ],
+  "sourceDrift": {
+    "LeftFoot": 0,
+    "RightFoot": 0,
+    "LeftToeBase": 0,
+    "RightToeBase": 0,
+    "LeftHand": 6.206376308509947e-9,
+    "RightHand": 1.2738369320629268e-9,
+    "Head": 0.004811030552291912,
+    "Hips": 0
+  },
+  "sourceFingerDrift": {
+    "LeftHandIndex1": 6.519917367404971e-9,
+    "LeftHandIndex2": 6.555763687635498e-9,
+    "LeftHandIndex3": 6.595970852996058e-9,
+    "LeftHandMiddle1": 6.334945428231833e-9,
+    "LeftHandMiddle2": 6.376302580336324e-9,
+    "LeftHandMiddle3": 6.405552141181574e-9,
+    "LeftHandPinky1": 6.0007118488349924e-9,
+    "LeftHandPinky2": 6.021877557899834e-9,
+    "LeftHandPinky3": 6.031945132264519e-9,
+    "LeftHandRing1": 6.154903571966921e-9,
+    "LeftHandRing2": 6.192507841723358e-9,
+    "LeftHandRing3": 6.218705302943836e-9,
+    "LeftHandThumb1": 6.481457696092158e-9,
+    "LeftHandThumb2": 6.7220316264043495e-9,
+    "LeftHandThumb3": 6.9428405407463025e-9,
+    "RightHandIndex1": 1.4699833704187087e-9,
+    "RightHandIndex2": 1.5631095672925875e-9,
+    "RightHandIndex3": 1.6383539650744275e-9,
+    "RightHandMiddle1": 1.4343689838381425e-9,
+    "RightHandMiddle2": 1.541155407946712e-9,
+    "RightHandMiddle3": 1.6292455295862152e-9,
+    "RightHandPinky1": 1.3573315727512508e-9,
+    "RightHandPinky2": 1.4316001708932771e-9,
+    "RightHandPinky3": 1.4738076856492096e-9,
+    "RightHandRing1": 1.392432266686673e-9,
+    "RightHandRing2": 1.4835154720427357e-9,
+    "RightHandRing3": 1.5563129153351999e-9,
+    "RightHandThumb1": 1.3628308489795902e-9,
+    "RightHandThumb2": 1.429391068193994e-9,
+    "RightHandThumb3": 1.5102618224846983e-9
+  },
+  "sourceNeutralFingerGap": {
+    "RightHandMiddle": [
+      0.005942475118225765,
+      0.005942475885379217
+    ],
+    "RightHandPinky": [
+      0.01149750847104003,
+      0.01149750903412916
+    ],
+    "RightHandIndex": [
+      0.012761864894557773,
+      0.01276186565481452
+    ],
+    "RightHandRing": [
+      0.011026738407760694,
+      0.011026739077806491
+    ],
+    "RightHandThumb": [
+      0.006661407971704447,
+      0.006661408639758948
+    ],
+    "LeftHandMiddle": [
+      0.005942344106547814,
+      0.005942344304747715
+    ],
+    "LeftHandPinky": [
+      0.011088308761872279,
+      0.011088308838870242
+    ],
+    "LeftHandIndex": [
+      0.012761811562884029,
+      0.012761811785657162
+    ],
+    "LeftHandRing": [
+      0.011026205253256594,
+      0.011026205378589449
+    ],
+    "LeftHandThumb": [
+      0.006662093385260137,
+      0.006662093440153782
+    ]
+  },
+  "sourceKeyPeaks": [],
+  "sourceCollisionFrames": 0,
+  "sourcePenetratingVertices": 0,
+  "closureMaxMatrixDelta": 0,
+  "authoredFrames": 0,
+  "config": {
+    "hipY": 0.6357365873038507,
+    "hipZ": 0.12,
+    "lean": 0.18,
+    "wristY": 0.8669240397601592,
+    "wristZ": 0.58,
+    "wristX": 0.1,
+    "ankleY": 0.10548152657641996,
+    "ankleZ": 0.43,
+    "ankleX": 0.11696793778798628,
+    "curl": 0.11,
+    "spine": 0.22,
+    "thumb": -0.15,
+    "ankleBySide": [
+      0.10548137020111054,
+      0.1054814638913445
+    ]
+  },
+  "stableMaxDrift": 6.9428405407463025e-9,
+  "passed": true,
+  "failures": [],
+  "typingActivity": false
+}

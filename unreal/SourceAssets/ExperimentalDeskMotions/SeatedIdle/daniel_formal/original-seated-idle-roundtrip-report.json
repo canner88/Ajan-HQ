@@ -1,0 +1,80 @@
+{
+  "source": "original-seated-idle-analytic-ik-v1",
+  "target": "daniel_formal",
+  "bones": 80,
+  "frames": 121,
+  "fps": 30,
+  "duration_s": 4.0,
+  "action": "Rig|Scene",
+  "rest_error_m": 1.0666567187412548e-06,
+  "roundtrip_rest_error_m": 2.5154290015708436e-06,
+  "conversion_pose_error_m": 1.129174757347489e-06,
+  "roundtrip_pose_error_m": 6.520651132032154e-06,
+  "external_clip_frames": 0,
+  "roundtrip_joint_drift_m": {
+    "mixamorig:LeftFoot": 0,
+    "mixamorig:RightFoot": 0,
+    "mixamorig:LeftHand": 1.3210868990004957e-06,
+    "mixamorig:RightHand": 5.527507362065139e-07,
+    "mixamorig:Head": 0.004810862479954635,
+    "mixamorig:Hips": 0,
+    "mixamorig:LeftHandIndex1": 1.2580896053369389e-06,
+    "mixamorig:LeftHandIndex2": 1.3194891993560123e-06,
+    "mixamorig:LeftHandIndex3": 1.1404013552455594e-06,
+    "mixamorig:LeftHandMiddle1": 1.3767455316038976e-06,
+    "mixamorig:LeftHandMiddle2": 1.4367068759434164e-06,
+    "mixamorig:LeftHandMiddle3": 1.387649384358265e-06,
+    "mixamorig:LeftHandPinky1": 1.260536073598659e-06,
+    "mixamorig:LeftHandPinky2": 1.2033091326488506e-06,
+    "mixamorig:LeftHandPinky3": 1.1438036598202877e-06,
+    "mixamorig:LeftHandRing1": 1.318921129610837e-06,
+    "mixamorig:LeftHandRing2": 1.261944494231947e-06,
+    "mixamorig:LeftHandRing3": 1.3789815069746106e-06,
+    "mixamorig:LeftHandThumb1": 1.2548865837709486e-06,
+    "mixamorig:LeftHandThumb2": 1.2565719491575902e-06,
+    "mixamorig:LeftHandThumb3": 1.2533871938201716e-06,
+    "mixamorig:RightHandIndex1": 6.845214587893117e-07,
+    "mixamorig:RightHandIndex2": 6.604173795593153e-07,
+    "mixamorig:RightHandIndex3": 7.257339752844525e-07,
+    "mixamorig:RightHandMiddle1": 6.519577325085892e-07,
+    "mixamorig:RightHandMiddle2": 8.173935503901528e-07,
+    "mixamorig:RightHandMiddle3": 8.606952498887953e-07,
+    "mixamorig:RightHandPinky1": 6.181737337318522e-07,
+    "mixamorig:RightHandPinky2": 6.862627827924165e-07,
+    "mixamorig:RightHandPinky3": 7.615645133960627e-07,
+    "mixamorig:RightHandRing1": 6.734022530465318e-07,
+    "mixamorig:RightHandRing2": 8.400674172963624e-07,
+    "mixamorig:RightHandRing3": 8.712083394831504e-07,
+    "mixamorig:RightHandThumb1": 6.005463758524249e-07,
+    "mixamorig:RightHandThumb2": 8.169265192720759e-07,
+    "mixamorig:RightHandThumb3": 8.493661880493164e-07
+  },
+  "roundtrip_floor_m": [
+    0.0020117969252169132,
+    0.0020117969252169132
+  ],
+  "roundtrip_seat_m": [
+    0.48391661047935486,
+    0.48391661047935486
+  ],
+  "roundtrip_keyboard_hover_m": [
+    0.8039367198944092,
+    0.8039382696151733
+  ],
+  "roundtrip_key_peaks": [],
+  "typing_activity": false,
+  "roundtrip_proxy_collision_frames": 0,
+  "roundtrip_proxy_penetrating_vertices": 0,
+  "roundtrip_proxy_max_depth_m": {},
+  "roundtrip_visible_furniture_bvh_intersection_max_pairs": {
+    "chair": 0,
+    "desk": 0
+  },
+  "roundtrip_visible_furniture_bvh_intersection_frames": {
+    "chair": 0,
+    "desk": 0
+  },
+  "roundtrip_loop_matrix_delta": 0.0,
+  "note": "Exact chair-relative floor origin; native actor must not apply standing sole offset. Skin vertex proxy checks use >1mm threshold; BVH actual furniture sampled every fourth frame. No finger-tap schedule; neutral hand/finger stability is measured. No Unreal runtime acceptance yet.",
+  "passed": true
+}

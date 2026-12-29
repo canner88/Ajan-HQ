@@ -1,0 +1,1234 @@
+{
+  "schema": 1,
+  "source": "original-generalized-seated-ik-v1",
+  "native_runtime_imported": false,
+  "original_clips_external_frames": 0,
+  "accepted": 9,
+  "total": 9,
+  "geometry_hashes": {
+    "HQOfficeScene.cpp": "b2c96a27acb115a08d955855f4d2866e823adf4b7161f3b676ef3262c0d68b00",
+    "SM_HQ_ErgoChair.fbx": "b456ee607d549bc1b74f9fb16a994129e4e986d5b342c967f90473013aec73b3",
+    "SM_HQ_Desk.fbx": "bc1a5f628b54b7f25c8f08b2e190a7c7bc9d3b6240d095283025b1f9fff2851e"
+  },
+  "models": {
+    "aisha_formal": {
+      "source_pass": true,
+      "fbx_pass": true,
+      "accepted_for_native_import_candidate": true,
+      "source_report": "aisha_formal/source-calibration-report.json",
+      "fbx_report": "aisha_formal/original-seated-roundtrip-report.json",
+      "file": "aisha_formal/aisha_formal_OriginalSeatedTyping.fbx",
+      "sha256": "065a9c0a60d7a0b178a61bf35bcdcbf62348ee888c566e02cb42a84f42faf4f1",
+      "bytes": 3615804,
+      "calibration": {
+        "hipY": 0.6443480646365062,
+        "hipZ": 0.11,
+        "lean": 0.34,
+        "wristY": 0.8598859089373078,
+        "wristZ": 0.54,
+        "wristX": 0.1,
+        "ankleY": 0.10601324770846914,
+        "ankleZ": 0.45,
+        "ankleX": 0.1184352153661409,
+        "curl": 0.11,
+        "spine": 0.22,
+        "thumb": -0.15
+      },
+      "tap_amplitudes": {
+        "LeftIndex": 0.125,
+        "LeftMiddle": 0.055,
+        "LeftRing": 0.1,
+        "LeftPinky": 0.11,
+        "RightIndex": 0.11499999999999999,
+        "RightMiddle": 0.049999999999999996,
+        "RightRing": 0.1,
+        "RightPinky": 0.125
+      },
+      "qa": {
+        "source": "original-seated-keyboard-ik-v1",
+        "target": "aisha_formal",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 2.0841526030247147e-06,
+        "roundtrip_rest_error_m": 2.2092070811500266e-06,
+        "conversion_pose_error_m": 1.6811917725502715e-06,
+        "roundtrip_pose_error_m": 6.403619139367396e-06,
+        "external_clip_frames": 0,
+        "roundtrip_joint_drift_m": {
+          "mixamorig:LeftFoot": 0,
+          "mixamorig:RightFoot": 0,
+          "mixamorig:LeftHand": 9.834766387939453e-07,
+          "mixamorig:RightHand": 9.59708821064509e-07,
+          "mixamorig:Head": 0.004260757821770589,
+          "mixamorig:Hips": 0
+        },
+        "roundtrip_floor_m": [
+          0.0019917087629437447,
+          0.0019917087629437447
+        ],
+        "roundtrip_seat_m": [
+          0.4834742844104767,
+          0.4834742844104767
+        ],
+        "roundtrip_keyboard_hover_m": [
+          0.797110378742218,
+          0.8026756048202515
+        ],
+        "roundtrip_key_peaks": [
+          {
+            "frame": 11,
+            "digit": "LeftIndex",
+            "gap_m": 0.0008311648368835023
+          },
+          {
+            "frame": 22,
+            "digit": "RightMiddle",
+            "gap_m": 0.001370050430297809
+          },
+          {
+            "frame": 33,
+            "digit": "LeftRing",
+            "gap_m": 0.0010432977676391175
+          },
+          {
+            "frame": 44,
+            "digit": "RightIndex",
+            "gap_m": 0.00105968904495235
+          },
+          {
+            "frame": 55,
+            "digit": "LeftMiddle",
+            "gap_m": 0.000952281475067096
+          },
+          {
+            "frame": 66,
+            "digit": "RightRing",
+            "gap_m": 0.001008429050445514
+          },
+          {
+            "frame": 77,
+            "digit": "LeftPinky",
+            "gap_m": 0.0010450859069823792
+          },
+          {
+            "frame": 88,
+            "digit": "RightPinky",
+            "gap_m": 0.0009623546600341371
+          },
+          {
+            "frame": 99,
+            "digit": "LeftIndex",
+            "gap_m": 0.0008308072090148499
+          },
+          {
+            "frame": 110,
+            "digit": "RightMiddle",
+            "gap_m": 0.0013695735931396058
+          }
+        ],
+        "roundtrip_proxy_collision_frames": 0,
+        "roundtrip_proxy_penetrating_vertices": 0,
+        "roundtrip_proxy_max_depth_m": {},
+        "roundtrip_visible_furniture_bvh_intersection_max_pairs": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_visible_furniture_bvh_intersection_frames": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_loop_matrix_delta": 0.0,
+        "note": "Exact chair-relative floor origin; native actor must not apply standing sole offset. Skin vertex proxy checks use >1mm threshold; BVH actual furniture sampled every fourth frame. Key peak proximity not real button activation. No Unreal runtime acceptance yet.",
+        "passed": true
+      }
+    },
+    "andre_casual": {
+      "source_pass": true,
+      "fbx_pass": true,
+      "accepted_for_native_import_candidate": true,
+      "source_report": "andre_casual/source-calibration-report.json",
+      "fbx_report": "andre_casual/original-seated-roundtrip-report.json",
+      "file": "andre_casual/andre_casual_OriginalSeatedTyping.fbx",
+      "sha256": "27970584426e889af2a43085bb07873f7d58ea13549910857a03b97aec70dae2",
+      "bytes": 2803116,
+      "calibration": {
+        "hipY": 0.6167346956363329,
+        "hipZ": 0.14,
+        "lean": 0.18,
+        "wristY": 0.8669243498512916,
+        "wristZ": 0.58,
+        "wristX": 0.1,
+        "ankleY": 0.10517859032051337,
+        "ankleZ": 0.45,
+        "ankleX": 0.11696793638533147,
+        "curl": 0.11,
+        "spine": 0.22,
+        "thumb": -0.15
+      },
+      "tap_amplitudes": {
+        "LeftIndex": 0.16,
+        "LeftMiddle": 0.06,
+        "LeftRing": 0.20500000000000002,
+        "LeftPinky": 0.22999999999999998,
+        "RightIndex": 0.16,
+        "RightMiddle": 0.06,
+        "RightRing": 0.20500000000000002,
+        "RightPinky": 0.3
+      },
+      "qa": {
+        "source": "original-seated-keyboard-ik-v1",
+        "target": "andre_casual",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 1.4919776018337e-06,
+        "roundtrip_rest_error_m": 2.1713937119116254e-06,
+        "conversion_pose_error_m": 9.839562940620726e-07,
+        "roundtrip_pose_error_m": 8.86217827163736e-06,
+        "external_clip_frames": 0,
+        "roundtrip_joint_drift_m": {
+          "mixamorig:LeftFoot": 0,
+          "mixamorig:RightFoot": 0,
+          "mixamorig:LeftHand": 7.562981570034933e-07,
+          "mixamorig:RightHand": 6.42350672998744e-07,
+          "mixamorig:Head": 0.004810983045229296,
+          "mixamorig:Hips": 0
+        },
+        "roundtrip_floor_m": [
+          0.0019974014721810818,
+          0.0019974014721810818
+        ],
+        "roundtrip_seat_m": [
+          0.48399287462234497,
+          0.48399287462234497
+        ],
+        "roundtrip_keyboard_hover_m": [
+          0.7955906391143799,
+          0.8039383888244629
+        ],
+        "roundtrip_key_peaks": [
+          {
+            "frame": 11,
+            "digit": "LeftIndex",
+            "gap_m": 0.0010627288818358949
+          },
+          {
+            "frame": 22,
+            "digit": "RightMiddle",
+            "gap_m": 0.0009532947540282777
+          },
+          {
+            "frame": 33,
+            "digit": "LeftRing",
+            "gap_m": 0.0009176511764525941
+          },
+          {
+            "frame": 44,
+            "digit": "RightIndex",
+            "gap_m": 0.0010614771842956117
+          },
+          {
+            "frame": 55,
+            "digit": "LeftMiddle",
+            "gap_m": 0.0009523410797118714
+          },
+          {
+            "frame": 66,
+            "digit": "RightRing",
+            "gap_m": 0.0009176511764525941
+          },
+          {
+            "frame": 77,
+            "digit": "LeftPinky",
+            "gap_m": 0.0010093827247619203
+          },
+          {
+            "frame": 88,
+            "digit": "RightPinky",
+            "gap_m": 0.001064278602600055
+          },
+          {
+            "frame": 99,
+            "digit": "LeftIndex",
+            "gap_m": 0.0010622520446776917
+          },
+          {
+            "frame": 110,
+            "digit": "RightMiddle",
+            "gap_m": 0.0009532947540282777
+          }
+        ],
+        "roundtrip_proxy_collision_frames": 0,
+        "roundtrip_proxy_penetrating_vertices": 0,
+        "roundtrip_proxy_max_depth_m": {},
+        "roundtrip_visible_furniture_bvh_intersection_max_pairs": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_visible_furniture_bvh_intersection_frames": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_loop_matrix_delta": 0.0,
+        "note": "Exact chair-relative floor origin; native actor must not apply standing sole offset. Skin vertex proxy checks use >1mm threshold; BVH actual furniture sampled every fourth frame. Key peak proximity not real button activation. No Unreal runtime acceptance yet.",
+        "passed": true
+      }
+    },
+    "arjun_smart": {
+      "source_pass": true,
+      "fbx_pass": true,
+      "accepted_for_native_import_candidate": true,
+      "source_report": "arjun_smart/source-calibration-report.json",
+      "fbx_report": "arjun_smart/original-seated-roundtrip-report.json",
+      "file": "arjun_smart/arjun_smart_OriginalSeatedTyping.fbx",
+      "sha256": "e7ab198c803d1973085b59da921f17ffea53115685a593c7ec369ee22e322721",
+      "bytes": 2816764,
+      "calibration": {
+        "hipY": 0.6466853177865554,
+        "hipZ": 0.14,
+        "lean": 0.18,
+        "wristY": 0.8669240129621177,
+        "wristZ": 0.58,
+        "wristX": 0.1,
+        "ankleY": 0.10501701085290975,
+        "ankleZ": 0.45,
+        "ankleX": 0.11696795403669047,
+        "curl": 0.11,
+        "spine": 0.22,
+        "thumb": -0.15
+      },
+      "tap_amplitudes": {
+        "LeftIndex": 0.16,
+        "LeftMiddle": 0.06,
+        "LeftRing": 0.20500000000000002,
+        "LeftPinky": 0.22999999999999998,
+        "RightIndex": 0.16,
+        "RightMiddle": 0.06,
+        "RightRing": 0.20500000000000002,
+        "RightPinky": 0.3
+      },
+      "qa": {
+        "source": "original-seated-keyboard-ik-v1",
+        "target": "arjun_smart",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 4.088923161058432e-06,
+        "roundtrip_rest_error_m": 1.9615271892433564e-06,
+        "conversion_pose_error_m": 9.527716704881392e-07,
+        "roundtrip_pose_error_m": 8.080042266686482e-06,
+        "external_clip_frames": 0,
+        "roundtrip_joint_drift_m": {
+          "mixamorig:LeftFoot": 0,
+          "mixamorig:RightFoot": 0,
+          "mixamorig:LeftHand": 8.940696716308594e-07,
+          "mixamorig:RightHand": 9.785253433549722e-07,
+          "mixamorig:Head": 0.004811046091493219,
+          "mixamorig:Hips": 0
+        },
+        "roundtrip_floor_m": [
+          0.0020009863656014204,
+          0.0020009863656014204
+        ],
+        "roundtrip_seat_m": [
+          0.4838593304157257,
+          0.4838593304157257
+        ],
+        "roundtrip_keyboard_hover_m": [
+          0.7955905795097351,
+          0.8039394617080688
+        ],
+        "roundtrip_key_peaks": [
+          {
+            "frame": 11,
+            "digit": "LeftIndex",
+            "gap_m": 0.0010620732307433656
+          },
+          {
+            "frame": 22,
+            "digit": "RightMiddle",
+            "gap_m": 0.0009537119865417054
+          },
+          {
+            "frame": 33,
+            "digit": "LeftRing",
+            "gap_m": 0.0009174723625182679
+          },
+          {
+            "frame": 44,
+            "digit": "RightIndex",
+            "gap_m": 0.001062132835388141
+          },
+          {
+            "frame": 55,
+            "digit": "LeftMiddle",
+            "gap_m": 0.0009534139633178285
+          },
+          {
+            "frame": 66,
+            "digit": "RightRing",
+            "gap_m": 0.0009180088043212464
+          },
+          {
+            "frame": 77,
+            "digit": "LeftPinky",
+            "gap_m": 0.001009203910827594
+          },
+          {
+            "frame": 88,
+            "digit": "RightPinky",
+            "gap_m": 0.001064576625823932
+          },
+          {
+            "frame": 99,
+            "digit": "LeftIndex",
+            "gap_m": 0.0010621924400329164
+          },
+          {
+            "frame": 110,
+            "digit": "RightMiddle",
+            "gap_m": 0.0009535331726073792
+          }
+        ],
+        "roundtrip_proxy_collision_frames": 0,
+        "roundtrip_proxy_penetrating_vertices": 0,
+        "roundtrip_proxy_max_depth_m": {},
+        "roundtrip_visible_furniture_bvh_intersection_max_pairs": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_visible_furniture_bvh_intersection_frames": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_loop_matrix_delta": 0.0,
+        "note": "Exact chair-relative floor origin; native actor must not apply standing sole offset. Skin vertex proxy checks use >1mm threshold; BVH actual furniture sampled every fourth frame. Key peak proximity not real button activation. No Unreal runtime acceptance yet.",
+        "passed": true
+      }
+    },
+    "daniel_formal": {
+      "source_pass": true,
+      "fbx_pass": true,
+      "accepted_for_native_import_candidate": true,
+      "source_report": "daniel_formal/source-calibration-report.json",
+      "fbx_report": "daniel_formal/original-seated-roundtrip-report.json",
+      "file": "daniel_formal/daniel_formal_OriginalSeatedTyping.fbx",
+      "sha256": "89e3208114cf644e0b351c1b8a8279c99b4bfd528202f0eaffc8291668f8497b",
+      "bytes": 3188204,
+      "calibration": {
+        "hipY": 0.6306823858876969,
+        "hipZ": 0.11,
+        "lean": 0.18,
+        "wristY": 0.8669239992140533,
+        "wristZ": 0.58,
+        "wristX": 0.1,
+        "ankleY": 0.10480686088108565,
+        "ankleZ": 0.45,
+        "ankleX": 0.11696793778798628,
+        "curl": 0.11,
+        "spine": 0.22,
+        "thumb": -0.15
+      },
+      "tap_amplitudes": {
+        "LeftIndex": 0.16,
+        "LeftMiddle": 0.06,
+        "LeftRing": 0.20500000000000002,
+        "LeftPinky": 0.22999999999999998,
+        "RightIndex": 0.16,
+        "RightMiddle": 0.06,
+        "RightRing": 0.20500000000000002,
+        "RightPinky": 0.3
+      },
+      "qa": {
+        "source": "original-seated-keyboard-ik-v1",
+        "target": "daniel_formal",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 1.0666567187412548e-06,
+        "roundtrip_rest_error_m": 2.5154290015708436e-06,
+        "conversion_pose_error_m": 1.129174757347489e-06,
+        "roundtrip_pose_error_m": 6.520651132032154e-06,
+        "external_clip_frames": 0,
+        "roundtrip_joint_drift_m": {
+          "mixamorig:LeftFoot": 0,
+          "mixamorig:RightFoot": 0,
+          "mixamorig:LeftHand": 1.3210868990004957e-06,
+          "mixamorig:RightHand": 5.527507362065139e-07,
+          "mixamorig:Head": 0.004810862479954635,
+          "mixamorig:Hips": 0
+        },
+        "roundtrip_floor_m": [
+          0.0020117969252169132,
+          0.0020117969252169132
+        ],
+        "roundtrip_seat_m": [
+          0.48391661047935486,
+          0.48391661047935486
+        ],
+        "roundtrip_keyboard_hover_m": [
+          0.7955881953239441,
+          0.8039382696151733
+        ],
+        "roundtrip_key_peaks": [
+          {
+            "frame": 11,
+            "digit": "LeftIndex",
+            "gap_m": 0.0010604043006896546
+          },
+          {
+            "frame": 22,
+            "digit": "RightMiddle",
+            "gap_m": 0.0009534735679626039
+          },
+          {
+            "frame": 33,
+            "digit": "LeftRing",
+            "gap_m": 0.0009149689674377015
+          },
+          {
+            "frame": 44,
+            "digit": "RightIndex",
+            "gap_m": 0.0010618944168090394
+          },
+          {
+            "frame": 55,
+            "digit": "LeftMiddle",
+            "gap_m": 0.0009518046379088929
+          },
+          {
+            "frame": 66,
+            "digit": "RightRing",
+            "gap_m": 0.0009178895950316956
+          },
+          {
+            "frame": 77,
+            "digit": "LeftPinky",
+            "gap_m": 0.0010075945854186585
+          },
+          {
+            "frame": 88,
+            "digit": "RightPinky",
+            "gap_m": 0.001065351486206012
+          },
+          {
+            "frame": 99,
+            "digit": "LeftIndex",
+            "gap_m": 0.0010602850914001039
+          },
+          {
+            "frame": 110,
+            "digit": "RightMiddle",
+            "gap_m": 0.0009533543586730531
+          }
+        ],
+        "roundtrip_proxy_collision_frames": 0,
+        "roundtrip_proxy_penetrating_vertices": 0,
+        "roundtrip_proxy_max_depth_m": {},
+        "roundtrip_visible_furniture_bvh_intersection_max_pairs": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_visible_furniture_bvh_intersection_frames": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_loop_matrix_delta": 0.0,
+        "note": "Exact chair-relative floor origin; native actor must not apply standing sole offset. Skin vertex proxy checks use >1mm threshold; BVH actual furniture sampled every fourth frame. Key peak proximity not real button activation. No Unreal runtime acceptance yet.",
+        "passed": true
+      }
+    },
+    "emma_casual": {
+      "source_pass": true,
+      "fbx_pass": true,
+      "accepted_for_native_import_candidate": true,
+      "source_report": "emma_casual/source-calibration-report.json",
+      "fbx_report": "emma_casual/original-seated-roundtrip-report.json",
+      "file": "emma_casual/emma_casual_OriginalSeatedTyping.fbx",
+      "sha256": "b111f06f5ba75124c039ea926a893dac224824b2805a151b249cd748a0b14557",
+      "bytes": 3471276,
+      "calibration": {
+        "hipY": 0.6184538887917006,
+        "hipZ": 0.08,
+        "lean": 0.34,
+        "wristY": 0.8598853519354082,
+        "wristZ": 0.54,
+        "wristX": 0.14,
+        "ankleY": 0.10620286766892673,
+        "ankleZ": 0.45,
+        "ankleX": 0.11843519731722871,
+        "curl": 0.11,
+        "spine": 0.22,
+        "thumb": -0.15
+      },
+      "tap_amplitudes": {
+        "LeftIndex": 0.11499999999999999,
+        "LeftMiddle": 0.049999999999999996,
+        "LeftRing": 0.1,
+        "LeftPinky": 0.11,
+        "RightIndex": 0.11499999999999999,
+        "RightMiddle": 0.055,
+        "RightRing": 0.1,
+        "RightPinky": 0.11
+      },
+      "qa": {
+        "source": "original-seated-keyboard-ik-v1",
+        "target": "emma_casual",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 2.0009360939323933e-06,
+        "roundtrip_rest_error_m": 1.342945193353897e-06,
+        "conversion_pose_error_m": 9.117757404314491e-07,
+        "roundtrip_pose_error_m": 8.299289649853721e-06,
+        "external_clip_frames": 0,
+        "roundtrip_joint_drift_m": {
+          "mixamorig:LeftFoot": 0,
+          "mixamorig:RightFoot": 0,
+          "mixamorig:LeftHand": 9.215859231988327e-07,
+          "mixamorig:RightHand": 7.348554137908192e-07,
+          "mixamorig:Head": 0.004260882106128948,
+          "mixamorig:Hips": 0
+        },
+        "roundtrip_floor_m": [
+          0.0019964477978646755,
+          0.0019964477978646755
+        ],
+        "roundtrip_seat_m": [
+          0.48385629057884216,
+          0.48385629057884216
+        ],
+        "roundtrip_keyboard_hover_m": [
+          0.7970671653747559,
+          0.8026738166809082
+        ],
+        "roundtrip_key_peaks": [
+          {
+            "frame": 11,
+            "digit": "LeftIndex",
+            "gap_m": 0.0010583777427672914
+          },
+          {
+            "frame": 22,
+            "digit": "RightMiddle",
+            "gap_m": 0.0005522747039794496
+          },
+          {
+            "frame": 33,
+            "digit": "LeftRing",
+            "gap_m": 0.0010567088127135804
+          },
+          {
+            "frame": 44,
+            "digit": "RightIndex",
+            "gap_m": 0.0010573644638061097
+          },
+          {
+            "frame": 55,
+            "digit": "LeftMiddle",
+            "gap_m": 0.0013684411048888734
+          },
+          {
+            "frame": 66,
+            "digit": "RightRing",
+            "gap_m": 0.0010062832832336
+          },
+          {
+            "frame": 77,
+            "digit": "LeftPinky",
+            "gap_m": 0.0010075349807738831
+          },
+          {
+            "frame": 88,
+            "digit": "RightPinky",
+            "gap_m": 0.0010089058876037171
+          },
+          {
+            "frame": 99,
+            "digit": "LeftIndex",
+            "gap_m": 0.001058020114898639
+          },
+          {
+            "frame": 110,
+            "digit": "RightMiddle",
+            "gap_m": 0.0005523939132690003
+          }
+        ],
+        "roundtrip_proxy_collision_frames": 0,
+        "roundtrip_proxy_penetrating_vertices": 0,
+        "roundtrip_proxy_max_depth_m": {},
+        "roundtrip_visible_furniture_bvh_intersection_max_pairs": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_visible_furniture_bvh_intersection_frames": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_loop_matrix_delta": 0.0,
+        "note": "Exact chair-relative floor origin; native actor must not apply standing sole offset. Skin vertex proxy checks use >1mm threshold; BVH actual furniture sampled every fourth frame. Key peak proximity not real button activation. No Unreal runtime acceptance yet.",
+        "passed": true
+      }
+    },
+    "kenji_formal": {
+      "source_pass": true,
+      "fbx_pass": true,
+      "accepted_for_native_import_candidate": true,
+      "source_report": "kenji_formal/source-calibration-report.json",
+      "fbx_report": "kenji_formal/original-seated-roundtrip-report.json",
+      "file": "kenji_formal/kenji_formal_OriginalSeatedTyping.fbx",
+      "sha256": "61ebcfb490c7166da9c5965286347b11f0f50bf680631194851912febc5291b3",
+      "bytes": 3162428,
+      "calibration": {
+        "hipY": 0.6314643724053374,
+        "hipZ": 0.12,
+        "lean": 0.18,
+        "wristY": 0.8668490506606117,
+        "wristZ": 0.58,
+        "wristX": 0.1,
+        "ankleY": 0.10552810860619072,
+        "ankleZ": 0.362,
+        "ankleX": 0.10196795029599699,
+        "curl": 0.11,
+        "spine": 0.3,
+        "thumb": -0.15,
+        "ankleBySide": [
+          0.10552801772763182,
+          0.10552804502576524
+        ],
+        "kneePoleX": 0.005
+      },
+      "tap_amplitudes": {
+        "LeftIndex": 0.16,
+        "LeftMiddle": 0.06,
+        "LeftRing": 0.2,
+        "LeftPinky": 0.235,
+        "RightIndex": 0.16,
+        "RightMiddle": 0.06,
+        "RightRing": 0.2,
+        "RightPinky": 0.235
+      },
+      "qa": {
+        "source": "original-seated-keyboard-ik-v1",
+        "target": "kenji_formal",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 1.2651954619364357e-06,
+        "roundtrip_rest_error_m": 2.6664440291989506e-06,
+        "conversion_pose_error_m": 1.6635996981803016e-06,
+        "roundtrip_pose_error_m": 6.522067483242402e-06,
+        "external_clip_frames": 0,
+        "roundtrip_joint_drift_m": {
+          "mixamorig:LeftFoot": 0,
+          "mixamorig:RightFoot": 0,
+          "mixamorig:LeftHand": 1.0160144527990094e-06,
+          "mixamorig:RightHand": 6.887254803411139e-07,
+          "mixamorig:Head": 0.004810822353877186,
+          "mixamorig:Hips": 0
+        },
+        "roundtrip_floor_m": [
+          0.0020023344550281763,
+          0.0020023344550281763
+        ],
+        "roundtrip_seat_m": [
+          0.48677539825439453,
+          0.48677539825439453
+        ],
+        "roundtrip_keyboard_hover_m": [
+          0.7958396673202515,
+          0.8039396405220032
+        ],
+        "roundtrip_key_peaks": [
+          {
+            "frame": 11,
+            "digit": "LeftIndex",
+            "gap_m": 0.001038946628570514
+          },
+          {
+            "frame": 22,
+            "digit": "RightMiddle",
+            "gap_m": 0.000947691917419391
+          },
+          {
+            "frame": 33,
+            "digit": "LeftRing",
+            "gap_m": 0.0010317344665526917
+          },
+          {
+            "frame": 44,
+            "digit": "RightIndex",
+            "gap_m": 0.0010393042564391664
+          },
+          {
+            "frame": 55,
+            "digit": "LeftMiddle",
+            "gap_m": 0.0009472150802611878
+          },
+          {
+            "frame": 66,
+            "digit": "RightRing",
+            "gap_m": 0.0010324497222899964
+          },
+          {
+            "frame": 77,
+            "digit": "LeftPinky",
+            "gap_m": 0.0009417910575866273
+          },
+          {
+            "frame": 88,
+            "digit": "RightPinky",
+            "gap_m": 0.0010527153015136292
+          },
+          {
+            "frame": 99,
+            "digit": "LeftIndex",
+            "gap_m": 0.0010390658378600648
+          },
+          {
+            "frame": 110,
+            "digit": "RightMiddle",
+            "gap_m": 0.0009469766616820863
+          }
+        ],
+        "roundtrip_proxy_collision_frames": 0,
+        "roundtrip_proxy_penetrating_vertices": 0,
+        "roundtrip_proxy_max_depth_m": {},
+        "roundtrip_visible_furniture_bvh_intersection_max_pairs": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_visible_furniture_bvh_intersection_frames": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_loop_matrix_delta": 0.0,
+        "note": "Exact chair-relative floor origin; native actor must not apply standing sole offset. Skin vertex proxy checks use >1mm threshold; BVH actual furniture sampled every fourth frame. Key peak proximity not real button activation. No Unreal runtime acceptance yet.",
+        "passed": true
+      }
+    },
+    "leo_smart": {
+      "source_pass": true,
+      "fbx_pass": true,
+      "accepted_for_native_import_candidate": true,
+      "source_report": "leo_smart/source-calibration-report.json",
+      "fbx_report": "leo_smart/original-seated-roundtrip-report.json",
+      "file": "leo_smart/leo_smart_OriginalSeatedTyping.fbx",
+      "sha256": "e99a561ac8f9ccfcad3341be97360d1e6a25bc0061f357a97968898cc57dc95a",
+      "bytes": 3129756,
+      "calibration": {
+        "hipY": 0.6357365873038507,
+        "hipZ": 0.12,
+        "lean": 0.18,
+        "wristY": 0.8669240397601592,
+        "wristZ": 0.58,
+        "wristX": 0.1,
+        "ankleY": 0.10548152657641996,
+        "ankleZ": 0.43,
+        "ankleX": 0.11696793778798628,
+        "curl": 0.11,
+        "spine": 0.22,
+        "thumb": -0.15,
+        "ankleBySide": [
+          0.10548137020111054,
+          0.1054814638913445
+        ]
+      },
+      "tap_amplitudes": {
+        "LeftIndex": 0.16,
+        "LeftMiddle": 0.06,
+        "LeftRing": 0.20500000000000002,
+        "LeftPinky": 0.22999999999999998,
+        "RightIndex": 0.16,
+        "RightMiddle": 0.06,
+        "RightRing": 0.20500000000000002,
+        "RightPinky": 0.3
+      },
+      "qa": {
+        "source": "original-seated-keyboard-ik-v1",
+        "target": "leo_smart",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 3.532423901284649e-06,
+        "roundtrip_rest_error_m": 1.982932519064551e-06,
+        "conversion_pose_error_m": 1.876614756752762e-06,
+        "roundtrip_pose_error_m": 8.349488728880453e-06,
+        "external_clip_frames": 0,
+        "roundtrip_joint_drift_m": {
+          "mixamorig:LeftFoot": 0,
+          "mixamorig:RightFoot": 0,
+          "mixamorig:LeftHand": 8.49790895672243e-07,
+          "mixamorig:RightHand": 7.016216139193507e-07,
+          "mixamorig:Head": 0.004811191746936017,
+          "mixamorig:Hips": 0
+        },
+        "roundtrip_floor_m": [
+          0.002005921211093664,
+          0.002005921211093664
+        ],
+        "roundtrip_seat_m": [
+          0.48481127619743347,
+          0.48481127619743347
+        ],
+        "roundtrip_keyboard_hover_m": [
+          0.7955893874168396,
+          0.8039382696151733
+        ],
+        "roundtrip_key_peaks": [
+          {
+            "frame": 11,
+            "digit": "LeftIndex",
+            "gap_m": 0.00106046390533443
+          },
+          {
+            "frame": 22,
+            "digit": "RightMiddle",
+            "gap_m": 0.0009526391029357484
+          },
+          {
+            "frame": 33,
+            "digit": "LeftRing",
+            "gap_m": 0.0009162802696227601
+          },
+          {
+            "frame": 44,
+            "digit": "RightIndex",
+            "gap_m": 0.0010610003471374085
+          },
+          {
+            "frame": 55,
+            "digit": "LeftMiddle",
+            "gap_m": 0.0009519834518432191
+          },
+          {
+            "frame": 66,
+            "digit": "RightRing",
+            "gap_m": 0.0009169359207152894
+          },
+          {
+            "frame": 77,
+            "digit": "LeftPinky",
+            "gap_m": 0.0010086078643798402
+          },
+          {
+            "frame": 88,
+            "digit": "RightPinky",
+            "gap_m": 0.0010646958351134828
+          },
+          {
+            "frame": 99,
+            "digit": "LeftIndex",
+            "gap_m": 0.0010605235099792054
+          },
+          {
+            "frame": 110,
+            "digit": "RightMiddle",
+            "gap_m": 0.0009524602890014222
+          }
+        ],
+        "roundtrip_proxy_collision_frames": 0,
+        "roundtrip_proxy_penetrating_vertices": 0,
+        "roundtrip_proxy_max_depth_m": {},
+        "roundtrip_visible_furniture_bvh_intersection_max_pairs": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_visible_furniture_bvh_intersection_frames": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_loop_matrix_delta": 0.0,
+        "note": "Exact chair-relative floor origin; native actor must not apply standing sole offset. Skin vertex proxy checks use >1mm threshold; BVH actual furniture sampled every fourth frame. Key peak proximity not real button activation. No Unreal runtime acceptance yet.",
+        "passed": true
+      }
+    },
+    "mei_casual": {
+      "source_pass": true,
+      "fbx_pass": true,
+      "accepted_for_native_import_candidate": true,
+      "source_report": "mei_casual/source-calibration-report.json",
+      "fbx_report": "mei_casual/original-seated-roundtrip-report.json",
+      "file": "mei_casual/mei_casual_OriginalSeatedTyping.fbx",
+      "sha256": "1184386e2c1a93afaa24c4892e15e9f6456eae1ab0340103d3b2f4e4e3449366",
+      "bytes": 3731132,
+      "calibration": {
+        "hipY": 0.6066723155880058,
+        "hipZ": 0.14,
+        "lean": 0.28,
+        "wristY": 0.8585350243254781,
+        "wristZ": 0.58,
+        "wristX": 0.1,
+        "ankleY": 0.10648638346118942,
+        "ankleZ": 0.45,
+        "ankleX": 0.11843530689214879,
+        "curl": 0.11,
+        "spine": 0.22,
+        "thumb": -0.15
+      },
+      "tap_amplitudes": {
+        "LeftIndex": 0.10500000000000001,
+        "LeftMiddle": 0.04,
+        "LeftRing": 0.085,
+        "LeftPinky": 0.085,
+        "RightIndex": 0.1,
+        "RightMiddle": 0.04,
+        "RightRing": 0.085,
+        "RightPinky": 0.1
+      },
+      "qa": {
+        "source": "original-seated-keyboard-ik-v1",
+        "target": "mei_casual",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 1.9111283856433717e-06,
+        "roundtrip_rest_error_m": 1.145292520374303e-06,
+        "conversion_pose_error_m": 9.277094850703109e-07,
+        "roundtrip_pose_error_m": 8.25122536458903e-06,
+        "external_clip_frames": 0,
+        "roundtrip_joint_drift_m": {
+          "mixamorig:LeftFoot": 0,
+          "mixamorig:RightFoot": 0,
+          "mixamorig:LeftHand": 4.887944301026084e-07,
+          "mixamorig:RightHand": 1.0080060079865314e-06,
+          "mixamorig:Head": 0.004261096887001009,
+          "mixamorig:Hips": 0
+        },
+        "roundtrip_floor_m": [
+          0.001996166305616498,
+          0.001996166305616498
+        ],
+        "roundtrip_seat_m": [
+          0.4839996099472046,
+          0.4839996099472046
+        ],
+        "roundtrip_keyboard_hover_m": [
+          0.7972119450569153,
+          0.8013232946395874
+        ],
+        "roundtrip_key_peaks": [
+          {
+            "frame": 11,
+            "digit": "LeftIndex",
+            "gap_m": 0.0011948723793029359
+          },
+          {
+            "frame": 22,
+            "digit": "RightMiddle",
+            "gap_m": 0.0010308403968810609
+          },
+          {
+            "frame": 33,
+            "digit": "LeftRing",
+            "gap_m": 0.0008677024841308167
+          },
+          {
+            "frame": 44,
+            "digit": "RightIndex",
+            "gap_m": 0.001053430557250934
+          },
+          {
+            "frame": 55,
+            "digit": "LeftMiddle",
+            "gap_m": 0.001029648303985553
+          },
+          {
+            "frame": 66,
+            "digit": "RightRing",
+            "gap_m": 0.0008687753677367738
+          },
+          {
+            "frame": 77,
+            "digit": "LeftPinky",
+            "gap_m": 0.0010354895591735414
+          },
+          {
+            "frame": 88,
+            "digit": "RightPinky",
+            "gap_m": 0.0009056110382079652
+          },
+          {
+            "frame": 99,
+            "digit": "LeftIndex",
+            "gap_m": 0.0011954684257506898
+          },
+          {
+            "frame": 110,
+            "digit": "RightMiddle",
+            "gap_m": 0.0010309000015258363
+          }
+        ],
+        "roundtrip_proxy_collision_frames": 0,
+        "roundtrip_proxy_penetrating_vertices": 0,
+        "roundtrip_proxy_max_depth_m": {},
+        "roundtrip_visible_furniture_bvh_intersection_max_pairs": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_visible_furniture_bvh_intersection_frames": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_loop_matrix_delta": 0.0,
+        "note": "Exact chair-relative floor origin; native actor must not apply standing sole offset. Skin vertex proxy checks use >1mm threshold; BVH actual furniture sampled every fourth frame. Key peak proximity not real button activation. No Unreal runtime acceptance yet.",
+        "passed": true
+      }
+    },
+    "olivia_smart": {
+      "source_pass": true,
+      "fbx_pass": true,
+      "accepted_for_native_import_candidate": true,
+      "source_report": "olivia_smart/source-calibration-report.json",
+      "fbx_report": "olivia_smart/original-seated-roundtrip-report.json",
+      "file": "olivia_smart/olivia_smart_OriginalSeatedTyping.fbx",
+      "sha256": "b63b7829110738575d9c9bdab3cadc7911c7a7b1cc013150b5ec8764bb7dc1bc",
+      "bytes": 3565228,
+      "calibration": {
+        "hipY": 0.6718166894841625,
+        "hipZ": 0.18,
+        "lean": 0.28,
+        "wristY": 0.8585346759855491,
+        "wristZ": 0.58,
+        "wristX": 0.1,
+        "ankleY": 0.10638327362010741,
+        "ankleZ": 0.47,
+        "ankleX": 0.11843519731722871,
+        "curl": 0.11,
+        "spine": 0.22,
+        "thumb": -0.15,
+        "ankleBySide": [
+          0.10638327362010741,
+          0.10638335542798333
+        ]
+      },
+      "tap_amplitudes": {
+        "LeftIndex": 0.10500000000000001,
+        "LeftMiddle": 0.04,
+        "LeftRing": 0.085,
+        "LeftPinky": 0.085,
+        "RightIndex": 0.1,
+        "RightMiddle": 0.04,
+        "RightRing": 0.085,
+        "RightPinky": 0.1
+      },
+      "qa": {
+        "source": "original-seated-keyboard-ik-v1",
+        "target": "olivia_smart",
+        "bones": 80,
+        "frames": 121,
+        "fps": 30,
+        "duration_s": 4.0,
+        "action": "Rig|Scene",
+        "rest_error_m": 2.0009360939323933e-06,
+        "roundtrip_rest_error_m": 1.342945193353897e-06,
+        "conversion_pose_error_m": 9.303684115171814e-07,
+        "roundtrip_pose_error_m": 8.949984551122316e-06,
+        "external_clip_frames": 0,
+        "roundtrip_joint_drift_m": {
+          "mixamorig:LeftFoot": 0,
+          "mixamorig:RightFoot": 0,
+          "mixamorig:LeftHand": 9.321268900056728e-07,
+          "mixamorig:RightHand": 6.167352821402215e-07,
+          "mixamorig:Head": 0.004261034908488789,
+          "mixamorig:Hips": 0
+        },
+        "roundtrip_floor_m": [
+          0.0020025945268571377,
+          0.0020025945268571377
+        ],
+        "roundtrip_seat_m": [
+          0.48478958010673523,
+          0.48478958010673523
+        ],
+        "roundtrip_keyboard_hover_m": [
+          0.7972113490104675,
+          0.8013230562210083
+        ],
+        "roundtrip_key_peaks": [
+          {
+            "frame": 11,
+            "digit": "LeftIndex",
+            "gap_m": 0.001194574356079059
+          },
+          {
+            "frame": 22,
+            "digit": "RightMiddle",
+            "gap_m": 0.0010294098854064515
+          },
+          {
+            "frame": 33,
+            "digit": "LeftRing",
+            "gap_m": 0.0008668680191039613
+          },
+          {
+            "frame": 44,
+            "digit": "RightIndex",
+            "gap_m": 0.0010518212318419984
+          },
+          {
+            "frame": 55,
+            "digit": "LeftMiddle",
+            "gap_m": 0.0010301251411437562
+          },
+          {
+            "frame": 66,
+            "digit": "RightRing",
+            "gap_m": 0.000867285251617389
+          },
+          {
+            "frame": 77,
+            "digit": "LeftPinky",
+            "gap_m": 0.0010350127220153382
+          },
+          {
+            "frame": 88,
+            "digit": "RightPinky",
+            "gap_m": 0.0009041209220885804
+          },
+          {
+            "frame": 99,
+            "digit": "LeftIndex",
+            "gap_m": 0.0011939187049865296
+          },
+          {
+            "frame": 110,
+            "digit": "RightMiddle",
+            "gap_m": 0.0010290522575377992
+          }
+        ],
+        "roundtrip_proxy_collision_frames": 0,
+        "roundtrip_proxy_penetrating_vertices": 0,
+        "roundtrip_proxy_max_depth_m": {},
+        "roundtrip_visible_furniture_bvh_intersection_max_pairs": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_visible_furniture_bvh_intersection_frames": {
+          "chair": 0,
+          "desk": 0
+        },
+        "roundtrip_loop_matrix_delta": 0.0,
+        "note": "Exact chair-relative floor origin; native actor must not apply standing sole offset. Skin vertex proxy checks use >1mm threshold; BVH actual furniture sampled every fourth frame. Key peak proximity not real button activation. No Unreal runtime acceptance yet.",
+        "passed": true
+      }
+    }
+  }
+}

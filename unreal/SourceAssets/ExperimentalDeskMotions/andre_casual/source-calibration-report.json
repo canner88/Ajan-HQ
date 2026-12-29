@@ -1,0 +1,129 @@
+{
+  "source": "original-generalized-seated-ik-v1",
+  "target": "andre_casual",
+  "rawHip": 0.8951848149299622,
+  "rawFloor": -0.0009260183127805649,
+  "rawAnkle": [
+    [
+      0.11696793638533147,
+      0.10162430505178177,
+      -0.014533953911872545
+    ],
+    [
+      -0.11696810399095553,
+      0.10162418653659383,
+      -0.014533626438969584
+    ]
+  ],
+  "sourceGeometryHeight": 1.80685,
+  "externalClipFrames": 0,
+  "lowerFeasible": 12,
+  "neutralFeasible": 108,
+  "passed": true,
+  "config": {
+    "hipY": 0.6167346956363329,
+    "hipZ": 0.14,
+    "lean": 0.18,
+    "wristY": 0.8669243498512916,
+    "wristZ": 0.58,
+    "wristX": 0.1,
+    "ankleY": 0.10517859032051337,
+    "ankleZ": 0.45,
+    "ankleX": 0.11696793638533147,
+    "curl": 0.11,
+    "spine": 0.22,
+    "thumb": -0.15
+  },
+  "tapAmplitudes": {
+    "LeftIndex": 0.16,
+    "LeftMiddle": 0.06,
+    "LeftRing": 0.20500000000000002,
+    "LeftPinky": 0.22999999999999998,
+    "RightIndex": 0.16,
+    "RightMiddle": 0.06,
+    "RightRing": 0.20500000000000002,
+    "RightPinky": 0.3
+  },
+  "tapGapCalibration": {
+    "LeftIndex": 0.0010656485319511244,
+    "LeftMiddle": 0.0009570108013881029,
+    "LeftRing": 0.000920788849459786,
+    "LeftPinky": 0.0010130853766352477,
+    "RightIndex": 0.001065426934933944,
+    "RightMiddle": 0.0009574082790153593,
+    "RightRing": 0.0009214921636631068,
+    "RightPinky": 0.0010682212187738127
+  },
+  "elbow": {
+    "angles": [
+      73.66074622342482,
+      73.66065124311476
+    ],
+    "errors": [
+      1.517208149792568e-7,
+      3.4399986093405926e-7
+    ]
+  },
+  "sourceGround": [
+    0.002000222338329638,
+    0.002000222338329638
+  ],
+  "sourceSeat": [
+    0.48399432226573014,
+    0.48399432226573014
+  ],
+  "sourceClippedSeatTriangleMin": 0.48349208473727556,
+  "sourceCollisionFrames": 0,
+  "sourceKeyPeaks": [
+    {
+      "frame": 11,
+      "digit": "LeftIndex",
+      "gap": 0.0010656484409836686
+    },
+    {
+      "frame": 22,
+      "digit": "RightMiddle",
+      "gap": 0.0009574081776633214
+    },
+    {
+      "frame": 33,
+      "digit": "LeftRing",
+      "gap": 0.0009207880359267673
+    },
+    {
+      "frame": 44,
+      "digit": "RightIndex",
+      "gap": 0.0010654265243352778
+    },
+    {
+      "frame": 55,
+      "digit": "LeftMiddle",
+      "gap": 0.0009570093125013113
+    },
+    {
+      "frame": 66,
+      "digit": "RightRing",
+      "gap": 0.0009214921359275152
+    },
+    {
+      "frame": 77,
+      "digit": "LeftPinky",
+      "gap": 0.0010130841707169935
+    },
+    {
+      "frame": 88,
+      "digit": "RightPinky",
+      "gap": 0.0010682213048167633
+    },
+    {
+      "frame": 99,
+      "digit": "LeftIndex",
+      "gap": 0.0010656481287940611
+    },
+    {
+      "frame": 110,
+      "digit": "RightMiddle",
+      "gap": 0.0009574082475511947
+    }
+  ]
+}

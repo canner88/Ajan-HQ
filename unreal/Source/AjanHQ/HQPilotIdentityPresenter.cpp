@@ -1,6 +1,10 @@
 #include "HQPilotIdentityPresenter.h"
 #include "Components/TextRenderComponent.h"
 #include "Components/SceneComponent.h"
+#include "Engine/World.h"
+#include "GameFramework/PlayerController.h"
+#include "GameFramework/Pawn.h"
+#include "CollisionQueryParams.h"
 
 namespace {
 bool ValidProfileId(const FString& Id)
@@ -130,4 +134,75 @@ void AHQPilotIdentityPresenter::Refresh()
         Label->SetText(FText::FromString(View->DisplayName+TEXT("\n")+Status+TEXT("\n")+View->MotionLabel));
         Label->SetTextRenderColor(View->bLiveProfile?FColor(152,217,181):FColor(186,196,211));Label->SetVisibility(true);
     }
+}
+namespace {
+const TCHAR* StandingAvatar(EHQCharacterPilotModel Model)
+{
+    switch(Model)
+    {
+    case EHQCharacterPilotModel::Aisha:return TEXT("aisha_formal");
+    case EHQCharacterPilotModel::Daniel:return TEXT("daniel_formal");
+    case EHQCharacterPilotModel::Kenji:return TEXT("kenji_formal");
+    case EHQCharacterPilotModel::Andre:return TEXT("andre_casual");
+    case EHQCharacterPilotModel::Arjun:return TEXT("arjun_smart");
+    case EHQCharacterPilotModel::Emma:return TEXT("emma_casual");
+    case EHQCharacterPilotModel::Leo:return TEXT("leo_smart");
+    case EHQCharacterPilotModel::Mei:return TEXT("mei_casual");
+    case EHQCharacterPilotModel::Olivia:return TEXT("olivia_smart");
+    default:return nullptr;
+    }
+}
+}
+FString AHQPilotIdentityPresenter::ResolveStandingProfileId(const TArray<FHQAgentSnapshot>& Agents,EHQCharacterPilotModel Model,const FString& PresentedName)
+{
+    const TCHAR* Avatar=StandingAvatar(Model);
+    if(!Avatar||Agents.Num()>20||PresentedName.IsEmpty()||PresentedName==TEXT("HQ agent"))return FString();
+    TMap<FString,int32> Counts;
+    for(const auto& A:Agents)if(ValidProfileId(A.Id))++Counts.FindOrAdd(A.Id);
+    const FHQAgentSnapshot* Pick=nullptr;
+    for(const auto& A:Agents)
+    {
+        if(A.AvatarKey!=Avatar||!ValidProfileId(A.Id)||Counts.FindRef(A.Id)!=1||A.DisplayName.IsEmpty()||A.DisplayName==TEXT("HQ agent"))continue;
+        if(!Pick||A.Id.Compare(Pick->Id,ESearchCase::CaseSensitive)<0)Pick=&A;
+    }
+    return Pick&&Pick->DisplayName.Left(64)==PresentedName?Pick->Id:FString();
+}
+bool AHQPilotIdentityPresenter::ScoreVisibleActor(const AActor* Actor,const FVector& Target,const FVector& Eye,const FVector& Forward,float& OutDistance,float& OutFacing)
+{
+    OutDistance=0;OutFacing=0;
+    if(!IsValid(Actor)||Actor->IsHidden()||Actor->IsActorBeingDestroyed()||!Actor->GetWorld()||Target.ContainsNaN()||Eye.ContainsNaN()||Forward.ContainsNaN())return false;
+    const FVector Dir=Forward.GetSafeNormal(),Toward=Target-Eye;
+    const double Distance=Toward.Size();
+    if(Dir.IsNearlyZero()||Distance<1.0||Distance>450.0)return false;
+    const float Facing=static_cast<float>(FVector::DotProduct(Toward.GetSafeNormal(),Dir));
+    if(Facing<.92f)return false;
+    FCollisionQueryParams Params(SCENE_QUERY_STAT(HQVisibleProfile),false);
+    if(const APlayerController* PC=Actor->GetWorld()->GetFirstPlayerController())if(PC->GetPawn())Params.AddIgnoredActor(PC->GetPawn());
+    FHitResult Hit;
+    if(Actor->GetWorld()->LineTraceSingleByChannel(Hit,Eye,Target,ECC_Visibility,Params)&&Hit.GetActor()!=Actor)return false;
+    OutDistance=static_cast<float>(Distance);OutFacing=Facing;return true;
+}
+bool AHQPilotIdentityPresenter::PickVisibleProfile(const FVector& Eye,const FVector& Forward,FString& OutProfileId,float& OutDistance,float& OutFacing) const
+{
+    OutProfileId.Reset();OutDistance=0;OutFacing=0;
+    const AHQSnapshotBridge* B=Bridge.Get();
+    if(!B||!B->bAgentsConnected||B->AgentHealth!=EHQSnapshotHealth::Live)return false;
+    const FDateTime Now=FDateTime::UtcNow();
+    const double Age=(Now-B->AgentObservedUtc).GetTotalSeconds(),FetchAge=(Now-B->LastAgentFetchUtc).GetTotalSeconds();
+    if(Age< -1.0||Age>30.0||FetchAge< -1.0||FetchAge>15.0)return false;
+    for(const auto& Weak:Pilots)
+    {
+        const AHQCharacterPilot* Pilot=Weak.Get();if(!IsValid(Pilot)||!Pilot->IsPilotReady())continue;
+        const auto Model=Pilot->GetPilotModel();if(Model==EHQCharacterPilotModel::Elif)continue;
+        const FHQPilotIdentity* View=Identities.FindByPredicate([Model](const FHQPilotIdentity& V){return V.Model==Model;});
+        if(!View||!View->bLiveProfile)continue;
+        const FString Id=ResolveStandingProfileId(B->Agents,Model,View->DisplayName);
+        if(Id.IsEmpty())continue;
+        float Distance=0,Facing=0;
+        const FVector Target=Pilot->GetActorLocation()+FVector(0,0,43);
+        if(!ScoreVisibleActor(Pilot,Target,Eye,Forward,Distance,Facing))continue;
+        if(OutProfileId.IsEmpty()||Facing>OutFacing+.001f||(FMath::IsNearlyEqual(Facing,OutFacing,.001f)&&Distance<OutDistance))
+        {OutProfileId=Id;OutDistance=Distance;OutFacing=Facing;}
+    }
+    return !OutProfileId.IsEmpty();
 }

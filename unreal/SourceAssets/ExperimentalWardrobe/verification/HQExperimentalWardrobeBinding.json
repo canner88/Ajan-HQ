@@ -1,0 +1,590 @@
+{
+  "schema": "hq.experimental-wardrobe-native-binding.v1",
+  "mode": "import-and-read",
+  "passed": true,
+  "variant_count": 12,
+  "base_count": 10,
+  "original_native_package_hashes": {
+    "Content\\Characters\\Diversity\\AishaFormal\\SK_AishaFormal.uasset": "181e39eab8f347f2b42a16cf7a617ab5185cbf56342f15538476252f7e598391",
+    "Content\\Characters\\Diversity\\AishaFormal\\Textures\\f014_body_color.uasset": "c0f8552f96352a1662a99f7a0b8d9e456224908e81c2f6d5a838276a333b7199",
+    "Content\\Characters\\Diversity\\AishaFormal\\Textures\\f014_body_normal.uasset": "1ed2c198e2064f3302b2b7865d3137154c40391508a61e75474ba6c2c831b41f",
+    "Content\\Characters\\Diversity\\AishaFormal\\Textures\\f014_body_rough.uasset": "54dc60dbf50497aa32ad2314105eca5d0b0bf7671ae59599bf387a1bac656703",
+    "Content\\Characters\\Diversity\\AishaFormal\\f014_body.uasset": "bafa0db0d636e1aea7de41a15381d1b484e8a3c0dbfa7d3c931d87967b29ce8c",
+    "Content\\Characters\\Diversity\\DanielFormal\\SK_DanielFormal.uasset": "48a2bd586d9d9a44b06963fc4fd0665d4948e05ac724d2f65f9357e4a31a8832",
+    "Content\\Characters\\Diversity\\DanielFormal\\Textures\\m020_body_color.uasset": "85e75c43b9fe4aa46fa8cd6e2934f8d561817efa047326bc0e593f497e60294c",
+    "Content\\Characters\\Diversity\\DanielFormal\\Textures\\m020_body_normal.uasset": "0fe1903143c73a9fa1f2a9bbe4b6755e182b638d785dc4a92a939704b0d4fbcb",
+    "Content\\Characters\\Diversity\\DanielFormal\\Textures\\m020_body_rough.uasset": "085add245a1b11bd91934e7eabb04915bf17e45424602016e1847e749927ac15",
+    "Content\\Characters\\Diversity\\DanielFormal\\m020_body.uasset": "844cb0ac770f08225fcf7ec288b44bef20ca00ffab8f6dbad24a876f8714ec52",
+    "Content\\Characters\\Diversity\\KenjiFormal\\SK_KenjiFormal.uasset": "8a46751312b1c9f42427de6dd668128fc0d45e9f23afa0afb8765f7e9f713bb1",
+    "Content\\Characters\\Diversity\\KenjiFormal\\Textures\\m008_body_color.uasset": "67b542f10b74f20e552bb3e31076bbbcccdbeedeb725268dc1d6684e4eccb970",
+    "Content\\Characters\\Diversity\\KenjiFormal\\Textures\\m008_body_normal.uasset": "12cc45cd09cc07322452c5e5edaea625c3ed15b17c3633b62134eff7e6fd7f63",
+    "Content\\Characters\\Diversity\\KenjiFormal\\Textures\\m008_body_rough.uasset": "7c0e68469bbfa57dcf6d740e9f38b0744b884342c937f82d669056dba83dbaed",
+    "Content\\Characters\\Diversity\\KenjiFormal\\m008_body.uasset": "a99d8f4a41ba91b1a830a0865b458c0d10b5118a02ae60eac29ad96cd9198b7d",
+    "Content\\Characters\\DiversityWave2\\AndreCasual\\SK_AndreCasual.uasset": "fe72a3374e8247518e261b7dd3ee77153bcd49f04be98ba87d67b2ee4e777f75",
+    "Content\\Characters\\DiversityWave2\\AndreCasual\\Textures\\m007_body_color.uasset": "f4e1bac4287dac352fece88b1cbb769555f3ec50d6ae8bdf05818531b9320b06",
+    "Content\\Characters\\DiversityWave2\\AndreCasual\\Textures\\m007_body_normal.uasset": "e747b2a66d92267fa9ecb51ce95b3d025dcd5088c01b03edff514cc3c813fa2b",
+    "Content\\Characters\\DiversityWave2\\AndreCasual\\Textures\\m007_body_rough.uasset": "6e62ed4fa5dfd51bcccb465ad08d24803651d357abd467bee85c9aca0f3d0853",
+    "Content\\Characters\\DiversityWave2\\AndreCasual\\m007_body.uasset": "870e3d01457ed4d6d262c330c3e5d4b4a3cbbfe49baba68cc97afa20185064fb",
+    "Content\\Characters\\DiversityWave2\\ArjunSmart\\SK_ArjunSmart.uasset": "8822f2fecc53773d9486ce3281a0e0058bc11c4f16bace166b400aae0a6aaa3f",
+    "Content\\Characters\\DiversityWave2\\ArjunSmart\\Textures\\m025_body_color.uasset": "d28e41b94e74839b070f223b64738b5211398c98a39003f8046cac1b1e64e52c",
+    "Content\\Characters\\DiversityWave2\\ArjunSmart\\Textures\\m025_body_normal.uasset": "8225dc8ae52d0563db9f10d80b03b6ba74d0df5ec796f17da90637654b6a5f03",
+    "Content\\Characters\\DiversityWave2\\ArjunSmart\\Textures\\m025_body_rough.uasset": "6601c6d32eca32398872deddf9b1acff13b55c373d311dccb63461dfac8c4768",
+    "Content\\Characters\\DiversityWave2\\ArjunSmart\\m025_body.uasset": "1cd03fc71330608df1fd702e854c09f4f3b1a732375d535c50d27e85a707bfbd",
+    "Content\\Characters\\DiversityWave2\\EmmaCasual\\SK_EmmaCasual.uasset": "391b4b979ba5bd9e008810b01bbd257babfd472dde62cbe4792368540a9ddfbe",
+    "Content\\Characters\\DiversityWave2\\EmmaCasual\\Textures\\f001_body_color.uasset": "34fe82fd9d2ab73c44e21f32f0c4e685bb1b74d80d874e87432a31a3f2592d72",
+    "Content\\Characters\\DiversityWave2\\EmmaCasual\\Textures\\f001_body_normal.uasset": "cc14e26928512ec7e068bcc6a13968f616b62ab2a9b00e86090275973011bf4b",
+    "Content\\Characters\\DiversityWave2\\EmmaCasual\\Textures\\f001_body_rough.uasset": "7fa88b29aaddec06a21d493f7113461ff6060700a048464ee437aa26760e9046",
+    "Content\\Characters\\DiversityWave2\\EmmaCasual\\f001_body.uasset": "890099eea53a226944e5dd20a9b3046081493873c10560e3f153638b57454bf1",
+    "Content\\Characters\\DiversityWave2\\LeoSmart\\SK_LeoSmart.uasset": "75d59dc0ae97a257bad74747447ae327eb858a0356a28aedb0c8dded25f5792e",
+    "Content\\Characters\\DiversityWave2\\LeoSmart\\Textures\\m013_body_color.uasset": "e34180d78c20743285f1e394bd04bfe2b085058393f827993edba1b2ca81c073",
+    "Content\\Characters\\DiversityWave2\\LeoSmart\\Textures\\m013_body_normal.uasset": "5a0f2e6b61e5683e2c9b85258d7ba5f1784b7e0ace22005f16c95bc5bef68a1b",
+    "Content\\Characters\\DiversityWave2\\LeoSmart\\Textures\\m013_body_rough.uasset": "cadef018cb0fb402a8ad2248e91e357461e39d074d8881c8c536e49cbe85802d",
+    "Content\\Characters\\DiversityWave2\\LeoSmart\\m013_body.uasset": "2ccb970d427ef6b9db40015161b3450e1d6c0f25284a3977bd6e707ec9a848f4",
+    "Content\\Characters\\DiversityWave2\\MeiCasual\\SK_MeiCasual.uasset": "9cf8a2381611a8de7f1237e8d00abe82da00f06e729f17aab79250d3eeea456c",
+    "Content\\Characters\\DiversityWave2\\MeiCasual\\Textures\\f003_body_color.uasset": "a92c606dcf5d626718ffb71467f7bae01fe736694d7f979e79b5ed256557715a",
+    "Content\\Characters\\DiversityWave2\\MeiCasual\\Textures\\f003_body_normal.uasset": "dfaa271df32497702ec5f18b259466ce56050668a6228b5f97b6a760e5ce47b8",
+    "Content\\Characters\\DiversityWave2\\MeiCasual\\Textures\\f003_body_rough.uasset": "a94aed35bfd2f126206a7785cdbf852803054ef1268d2b015cee52519da14044",
+    "Content\\Characters\\DiversityWave2\\MeiCasual\\f003_body.uasset": "1ec42d303845914afba460abaf90f24711ebb021c577eb8022fbe07cab03192c",
+    "Content\\Characters\\DiversityWave2\\OliviaSmart\\SK_OliviaSmart.uasset": "5b79eb40adab5933fabe33764349626e1d15d18f860c84586e5c050f1fe3807c",
+    "Content\\Characters\\DiversityWave2\\OliviaSmart\\Textures\\f018_body_color.uasset": "9ea20918b18c24d70055b2910d3fdc70c8e93f5c08d206c97b4be8ba9ec6fe8d",
+    "Content\\Characters\\DiversityWave2\\OliviaSmart\\Textures\\f018_body_normal.uasset": "480d04658eab4c945b34c6688fd3d5162154d015d476be1214bd9d9f77d31fde",
+    "Content\\Characters\\DiversityWave2\\OliviaSmart\\Textures\\f018_body_rough.uasset": "d4fa55581e997ebeef66dbbece2590aefc468c156dea89e90eb0dcfe9222e71b",
+    "Content\\Characters\\DiversityWave2\\OliviaSmart\\f018_body.uasset": "55ec056e956032e9b823dbc6dcc1bb3aa4ae5e72f8d2433349de526afc6622c0",
+    "Content\\Characters\\ElifPilot\\SK_ElifPilot.uasset": "280d7718828b29e4e7b52b313b69aadeb73966c01dda2c55378438445d6854ef",
+    "Content\\Characters\\ElifPilot\\Textures\\f020_body_color.uasset": "920201a40df106eaf69516ad0b7e938185afaf26844b022429de9176d53fac6f",
+    "Content\\Characters\\ElifPilot\\Textures\\f020_body_normal.uasset": "a615b59fb0591d8749b20a941754c42dc973e1a8aa163cc66de9c0ccb5481873",
+    "Content\\Characters\\ElifPilot\\Textures\\f020_body_rough.uasset": "ddeff1a9e8e654124a64c8f965a7c038522e46289bc9bda1ae844b6049d4b450",
+    "Content\\Characters\\ElifPilot\\f020_body.uasset": "ae449f5d01d47aedeeb96b4bb790ab89a231f15d7843aef0c6c89bf82a1d77c3"
+  },
+  "runtime_mapping": [
+    {
+      "id": "aisha_formal",
+      "variant": "midnight_navy",
+      "mesh_asset": "/Game/Characters/Diversity/AishaFormal/SK_AishaFormal.SK_AishaFormal",
+      "source_material": "/Game/Characters/Diversity/AishaFormal/f014_body.f014_body",
+      "body_slot_index": 2,
+      "body_slot_name": "f014_body",
+      "body_imported_slot_name": "f014_body",
+      "instance_asset": "/Game/Characters/ExperimentalWardrobe/Instances/MI_Wardrobe_aisha_formal__midnight_navy.MI_Wardrobe_aisha_formal__midnight_navy",
+      "texture_asset": "/Game/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_aisha_formal__midnight_navy.T_Wardrobe_aisha_formal__midnight_navy",
+      "master_material": "/Game/Characters/ExperimentalWardrobe/Masters/M_Wardrobe_aisha_formal.M_Wardrobe_aisha_formal",
+      "original_texture": "/Game/Characters/Diversity/AishaFormal/Textures/f014_body_color.f014_body_color",
+      "preserved_normal_roughness_other": {
+        "MP_NORMAL": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/Diversity/AishaFormal/Textures/f014_body_normal.f014_body_normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "output": "RGB"
+        },
+        "MP_ROUGHNESS": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/Diversity/AishaFormal/Textures/f014_body_rough.f014_body_rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+          "output": "G"
+        },
+        "MP_METALLIC": {
+          "class": "MaterialExpressionConstant",
+          "r": 0.0,
+          "output": ""
+        },
+        "MP_SPECULAR": null,
+        "MP_AMBIENT_OCCLUSION": null,
+        "MP_OPACITY": null,
+        "MP_OPACITY_MASK": null,
+        "MP_EMISSIVE_COLOR": null
+      },
+      "checks": {
+        "source_proofs": true,
+        "unique_body_slot": true,
+        "parameter": true,
+        "original_base_texture": true,
+        "non_base_graph": true,
+        "skeletal_usage": true
+      }
+    },
+    {
+      "id": "andre_casual",
+      "variant": "muted_olive_denim",
+      "mesh_asset": "/Game/Characters/DiversityWave2/AndreCasual/SK_AndreCasual.SK_AndreCasual",
+      "source_material": "/Game/Characters/DiversityWave2/AndreCasual/m007_body.m007_body",
+      "body_slot_index": 1,
+      "body_slot_name": "m007_body",
+      "body_imported_slot_name": "m007_body",
+      "instance_asset": "/Game/Characters/ExperimentalWardrobe/Instances/MI_Wardrobe_andre_casual__muted_olive_denim.MI_Wardrobe_andre_casual__muted_olive_denim",
+      "texture_asset": "/Game/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_andre_casual__muted_olive_denim.T_Wardrobe_andre_casual__muted_olive_denim",
+      "master_material": "/Game/Characters/ExperimentalWardrobe/Masters/M_Wardrobe_andre_casual.M_Wardrobe_andre_casual",
+      "original_texture": "/Game/Characters/DiversityWave2/AndreCasual/Textures/m007_body_color.m007_body_color",
+      "preserved_normal_roughness_other": {
+        "MP_NORMAL": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/DiversityWave2/AndreCasual/Textures/m007_body_normal.m007_body_normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "output": "RGB"
+        },
+        "MP_ROUGHNESS": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/DiversityWave2/AndreCasual/Textures/m007_body_rough.m007_body_rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+          "output": "G"
+        },
+        "MP_METALLIC": {
+          "class": "MaterialExpressionConstant",
+          "r": 0.0,
+          "output": ""
+        },
+        "MP_SPECULAR": null,
+        "MP_AMBIENT_OCCLUSION": null,
+        "MP_OPACITY": null,
+        "MP_OPACITY_MASK": null,
+        "MP_EMISSIVE_COLOR": null
+      },
+      "checks": {
+        "source_proofs": true,
+        "unique_body_slot": true,
+        "parameter": true,
+        "original_base_texture": true,
+        "non_base_graph": true,
+        "skeletal_usage": true
+      }
+    },
+    {
+      "id": "arjun_smart",
+      "variant": "soft_blue_shirt",
+      "mesh_asset": "/Game/Characters/DiversityWave2/ArjunSmart/SK_ArjunSmart.SK_ArjunSmart",
+      "source_material": "/Game/Characters/DiversityWave2/ArjunSmart/m025_body.m025_body",
+      "body_slot_index": 1,
+      "body_slot_name": "m025_body",
+      "body_imported_slot_name": "m025_body",
+      "instance_asset": "/Game/Characters/ExperimentalWardrobe/Instances/MI_Wardrobe_arjun_smart__soft_blue_shirt.MI_Wardrobe_arjun_smart__soft_blue_shirt",
+      "texture_asset": "/Game/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_arjun_smart__soft_blue_shirt.T_Wardrobe_arjun_smart__soft_blue_shirt",
+      "master_material": "/Game/Characters/ExperimentalWardrobe/Masters/M_Wardrobe_arjun_smart.M_Wardrobe_arjun_smart",
+      "original_texture": "/Game/Characters/DiversityWave2/ArjunSmart/Textures/m025_body_color.m025_body_color",
+      "preserved_normal_roughness_other": {
+        "MP_NORMAL": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/DiversityWave2/ArjunSmart/Textures/m025_body_normal.m025_body_normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "output": "RGB"
+        },
+        "MP_ROUGHNESS": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/DiversityWave2/ArjunSmart/Textures/m025_body_rough.m025_body_rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+          "output": "G"
+        },
+        "MP_METALLIC": {
+          "class": "MaterialExpressionConstant",
+          "r": 0.0,
+          "output": ""
+        },
+        "MP_SPECULAR": null,
+        "MP_AMBIENT_OCCLUSION": null,
+        "MP_OPACITY": null,
+        "MP_OPACITY_MASK": null,
+        "MP_EMISSIVE_COLOR": null
+      },
+      "checks": {
+        "source_proofs": true,
+        "unique_body_slot": true,
+        "parameter": true,
+        "original_base_texture": true,
+        "non_base_graph": true,
+        "skeletal_usage": true
+      }
+    },
+    {
+      "id": "daniel_formal",
+      "variant": "blue_black_suit",
+      "mesh_asset": "/Game/Characters/Diversity/DanielFormal/SK_DanielFormal.SK_DanielFormal",
+      "source_material": "/Game/Characters/Diversity/DanielFormal/m020_body.m020_body",
+      "body_slot_index": 2,
+      "body_slot_name": "m020_body",
+      "body_imported_slot_name": "m020_body",
+      "instance_asset": "/Game/Characters/ExperimentalWardrobe/Instances/MI_Wardrobe_daniel_formal__blue_black_suit.MI_Wardrobe_daniel_formal__blue_black_suit",
+      "texture_asset": "/Game/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_daniel_formal__blue_black_suit.T_Wardrobe_daniel_formal__blue_black_suit",
+      "master_material": "/Game/Characters/ExperimentalWardrobe/Masters/M_Wardrobe_daniel_formal.M_Wardrobe_daniel_formal",
+      "original_texture": "/Game/Characters/Diversity/DanielFormal/Textures/m020_body_color.m020_body_color",
+      "preserved_normal_roughness_other": {
+        "MP_NORMAL": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/Diversity/DanielFormal/Textures/m020_body_normal.m020_body_normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "output": "RGB"
+        },
+        "MP_ROUGHNESS": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/Diversity/DanielFormal/Textures/m020_body_rough.m020_body_rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+          "output": "G"
+        },
+        "MP_METALLIC": {
+          "class": "MaterialExpressionConstant",
+          "r": 0.0,
+          "output": ""
+        },
+        "MP_SPECULAR": null,
+        "MP_AMBIENT_OCCLUSION": null,
+        "MP_OPACITY": null,
+        "MP_OPACITY_MASK": null,
+        "MP_EMISSIVE_COLOR": null
+      },
+      "checks": {
+        "source_proofs": true,
+        "unique_body_slot": true,
+        "parameter": true,
+        "original_base_texture": true,
+        "non_base_graph": true,
+        "skeletal_usage": true
+      }
+    },
+    {
+      "id": "emma_casual",
+      "variant": "sage_shirt",
+      "mesh_asset": "/Game/Characters/DiversityWave2/EmmaCasual/SK_EmmaCasual.SK_EmmaCasual",
+      "source_material": "/Game/Characters/DiversityWave2/EmmaCasual/f001_body.f001_body",
+      "body_slot_index": 2,
+      "body_slot_name": "f001_body",
+      "body_imported_slot_name": "f001_body",
+      "instance_asset": "/Game/Characters/ExperimentalWardrobe/Instances/MI_Wardrobe_emma_casual__sage_shirt.MI_Wardrobe_emma_casual__sage_shirt",
+      "texture_asset": "/Game/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_emma_casual__sage_shirt.T_Wardrobe_emma_casual__sage_shirt",
+      "master_material": "/Game/Characters/ExperimentalWardrobe/Masters/M_Wardrobe_emma_casual.M_Wardrobe_emma_casual",
+      "original_texture": "/Game/Characters/DiversityWave2/EmmaCasual/Textures/f001_body_color.f001_body_color",
+      "preserved_normal_roughness_other": {
+        "MP_NORMAL": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/DiversityWave2/EmmaCasual/Textures/f001_body_normal.f001_body_normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "output": "RGB"
+        },
+        "MP_ROUGHNESS": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/DiversityWave2/EmmaCasual/Textures/f001_body_rough.f001_body_rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+          "output": "G"
+        },
+        "MP_METALLIC": {
+          "class": "MaterialExpressionConstant",
+          "r": 0.0,
+          "output": ""
+        },
+        "MP_SPECULAR": null,
+        "MP_AMBIENT_OCCLUSION": null,
+        "MP_OPACITY": null,
+        "MP_OPACITY_MASK": null,
+        "MP_EMISSIVE_COLOR": null
+      },
+      "checks": {
+        "source_proofs": true,
+        "unique_body_slot": true,
+        "parameter": true,
+        "original_base_texture": true,
+        "non_base_graph": true,
+        "skeletal_usage": true
+      }
+    },
+    {
+      "id": "kenji_formal",
+      "variant": "warm_graphite_suit",
+      "mesh_asset": "/Game/Characters/Diversity/KenjiFormal/SK_KenjiFormal.SK_KenjiFormal",
+      "source_material": "/Game/Characters/Diversity/KenjiFormal/m008_body.m008_body",
+      "body_slot_index": 2,
+      "body_slot_name": "m008_body",
+      "body_imported_slot_name": "m008_body",
+      "instance_asset": "/Game/Characters/ExperimentalWardrobe/Instances/MI_Wardrobe_kenji_formal__warm_graphite_suit.MI_Wardrobe_kenji_formal__warm_graphite_suit",
+      "texture_asset": "/Game/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_kenji_formal__warm_graphite_suit.T_Wardrobe_kenji_formal__warm_graphite_suit",
+      "master_material": "/Game/Characters/ExperimentalWardrobe/Masters/M_Wardrobe_kenji_formal.M_Wardrobe_kenji_formal",
+      "original_texture": "/Game/Characters/Diversity/KenjiFormal/Textures/m008_body_color.m008_body_color",
+      "preserved_normal_roughness_other": {
+        "MP_NORMAL": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/Diversity/KenjiFormal/Textures/m008_body_normal.m008_body_normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "output": "RGB"
+        },
+        "MP_ROUGHNESS": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/Diversity/KenjiFormal/Textures/m008_body_rough.m008_body_rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+          "output": "G"
+        },
+        "MP_METALLIC": {
+          "class": "MaterialExpressionConstant",
+          "r": 0.0,
+          "output": ""
+        },
+        "MP_SPECULAR": null,
+        "MP_AMBIENT_OCCLUSION": null,
+        "MP_OPACITY": null,
+        "MP_OPACITY_MASK": null,
+        "MP_EMISSIVE_COLOR": null
+      },
+      "checks": {
+        "source_proofs": true,
+        "unique_body_slot": true,
+        "parameter": true,
+        "original_base_texture": true,
+        "non_base_graph": true,
+        "skeletal_usage": true
+      }
+    },
+    {
+      "id": "leo_smart",
+      "variant": "olive_grey_jacket",
+      "mesh_asset": "/Game/Characters/DiversityWave2/LeoSmart/SK_LeoSmart.SK_LeoSmart",
+      "source_material": "/Game/Characters/DiversityWave2/LeoSmart/m013_body.m013_body",
+      "body_slot_index": 2,
+      "body_slot_name": "m013_body",
+      "body_imported_slot_name": "m013_body",
+      "instance_asset": "/Game/Characters/ExperimentalWardrobe/Instances/MI_Wardrobe_leo_smart__olive_grey_jacket.MI_Wardrobe_leo_smart__olive_grey_jacket",
+      "texture_asset": "/Game/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_leo_smart__olive_grey_jacket.T_Wardrobe_leo_smart__olive_grey_jacket",
+      "master_material": "/Game/Characters/ExperimentalWardrobe/Masters/M_Wardrobe_leo_smart.M_Wardrobe_leo_smart",
+      "original_texture": "/Game/Characters/DiversityWave2/LeoSmart/Textures/m013_body_color.m013_body_color",
+      "preserved_normal_roughness_other": {
+        "MP_NORMAL": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/DiversityWave2/LeoSmart/Textures/m013_body_normal.m013_body_normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "output": "RGB"
+        },
+        "MP_ROUGHNESS": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/DiversityWave2/LeoSmart/Textures/m013_body_rough.m013_body_rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+          "output": "G"
+        },
+        "MP_METALLIC": {
+          "class": "MaterialExpressionConstant",
+          "r": 0.0,
+          "output": ""
+        },
+        "MP_SPECULAR": null,
+        "MP_AMBIENT_OCCLUSION": null,
+        "MP_OPACITY": null,
+        "MP_OPACITY_MASK": null,
+        "MP_EMISSIVE_COLOR": null
+      },
+      "checks": {
+        "source_proofs": true,
+        "unique_body_slot": true,
+        "parameter": true,
+        "original_base_texture": true,
+        "non_base_graph": true,
+        "skeletal_usage": true
+      }
+    },
+    {
+      "id": "mei_casual",
+      "variant": "dusty_teal_top",
+      "mesh_asset": "/Game/Characters/DiversityWave2/MeiCasual/SK_MeiCasual.SK_MeiCasual",
+      "source_material": "/Game/Characters/DiversityWave2/MeiCasual/f003_body.f003_body",
+      "body_slot_index": 2,
+      "body_slot_name": "f003_body",
+      "body_imported_slot_name": "f003_body",
+      "instance_asset": "/Game/Characters/ExperimentalWardrobe/Instances/MI_Wardrobe_mei_casual__dusty_teal_top.MI_Wardrobe_mei_casual__dusty_teal_top",
+      "texture_asset": "/Game/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_mei_casual__dusty_teal_top.T_Wardrobe_mei_casual__dusty_teal_top",
+      "master_material": "/Game/Characters/ExperimentalWardrobe/Masters/M_Wardrobe_mei_casual.M_Wardrobe_mei_casual",
+      "original_texture": "/Game/Characters/DiversityWave2/MeiCasual/Textures/f003_body_color.f003_body_color",
+      "preserved_normal_roughness_other": {
+        "MP_NORMAL": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/DiversityWave2/MeiCasual/Textures/f003_body_normal.f003_body_normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "output": "RGB"
+        },
+        "MP_ROUGHNESS": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/DiversityWave2/MeiCasual/Textures/f003_body_rough.f003_body_rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+          "output": "G"
+        },
+        "MP_METALLIC": {
+          "class": "MaterialExpressionConstant",
+          "r": 0.0,
+          "output": ""
+        },
+        "MP_SPECULAR": null,
+        "MP_AMBIENT_OCCLUSION": null,
+        "MP_OPACITY": null,
+        "MP_OPACITY_MASK": null,
+        "MP_EMISSIVE_COLOR": null
+      },
+      "checks": {
+        "source_proofs": true,
+        "unique_body_slot": true,
+        "parameter": true,
+        "original_base_texture": true,
+        "non_base_graph": true,
+        "skeletal_usage": true
+      }
+    },
+    {
+      "id": "olivia_smart",
+      "variant": "muted_plum_blouse",
+      "mesh_asset": "/Game/Characters/DiversityWave2/OliviaSmart/SK_OliviaSmart.SK_OliviaSmart",
+      "source_material": "/Game/Characters/DiversityWave2/OliviaSmart/f018_body.f018_body",
+      "body_slot_index": 2,
+      "body_slot_name": "f018_body",
+      "body_imported_slot_name": "f018_body",
+      "instance_asset": "/Game/Characters/ExperimentalWardrobe/Instances/MI_Wardrobe_olivia_smart__muted_plum_blouse.MI_Wardrobe_olivia_smart__muted_plum_blouse",
+      "texture_asset": "/Game/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_olivia_smart__muted_plum_blouse.T_Wardrobe_olivia_smart__muted_plum_blouse",
+      "master_material": "/Game/Characters/ExperimentalWardrobe/Masters/M_Wardrobe_olivia_smart.M_Wardrobe_olivia_smart",
+      "original_texture": "/Game/Characters/DiversityWave2/OliviaSmart/Textures/f018_body_color.f018_body_color",
+      "preserved_normal_roughness_other": {
+        "MP_NORMAL": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/DiversityWave2/OliviaSmart/Textures/f018_body_normal.f018_body_normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "output": "RGB"
+        },
+        "MP_ROUGHNESS": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/DiversityWave2/OliviaSmart/Textures/f018_body_rough.f018_body_rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+          "output": "G"
+        },
+        "MP_METALLIC": {
+          "class": "MaterialExpressionConstant",
+          "r": 0.0,
+          "output": ""
+        },
+        "MP_SPECULAR": null,
+        "MP_AMBIENT_OCCLUSION": null,
+        "MP_OPACITY": null,
+        "MP_OPACITY_MASK": null,
+        "MP_EMISSIVE_COLOR": null
+      },
+      "checks": {
+        "source_proofs": true,
+        "unique_body_slot": true,
+        "parameter": true,
+        "original_base_texture": true,
+        "non_base_graph": true,
+        "skeletal_usage": true
+      }
+    },
+    {
+      "id": "sophia_formal",
+      "variant": "slate_navy_suit",
+      "mesh_asset": "/Game/Characters/ElifPilot/SK_ElifPilot.SK_ElifPilot",
+      "source_material": "/Game/Characters/ElifPilot/f020_body.f020_body",
+      "body_slot_index": 2,
+      "body_slot_name": "f020_body",
+      "body_imported_slot_name": "f020_body",
+      "instance_asset": "/Game/Characters/ExperimentalWardrobe/Instances/MI_Wardrobe_sophia_formal__slate_navy_suit.MI_Wardrobe_sophia_formal__slate_navy_suit",
+      "texture_asset": "/Game/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_sophia_formal__slate_navy_suit.T_Wardrobe_sophia_formal__slate_navy_suit",
+      "master_material": "/Game/Characters/ExperimentalWardrobe/Masters/M_Wardrobe_sophia_formal.M_Wardrobe_sophia_formal",
+      "original_texture": "/Game/Characters/ElifPilot/Textures/f020_body_color.f020_body_color",
+      "preserved_normal_roughness_other": {
+        "MP_NORMAL": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/ElifPilot/Textures/f020_body_normal.f020_body_normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "output": "RGB"
+        },
+        "MP_ROUGHNESS": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/ElifPilot/Textures/f020_body_rough.f020_body_rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+          "output": "G"
+        },
+        "MP_METALLIC": null,
+        "MP_SPECULAR": null,
+        "MP_AMBIENT_OCCLUSION": null,
+        "MP_OPACITY": null,
+        "MP_OPACITY_MASK": null,
+        "MP_EMISSIVE_COLOR": null
+      },
+      "checks": {
+        "source_proofs": true,
+        "unique_body_slot": true,
+        "parameter": true,
+        "original_base_texture": true,
+        "non_base_graph": true,
+        "skeletal_usage": true
+      }
+    },
+    {
+      "id": "sophia_formal",
+      "variant": "warm_charcoal_suit",
+      "mesh_asset": "/Game/Characters/ElifPilot/SK_ElifPilot.SK_ElifPilot",
+      "source_material": "/Game/Characters/ElifPilot/f020_body.f020_body",
+      "body_slot_index": 2,
+      "body_slot_name": "f020_body",
+      "body_imported_slot_name": "f020_body",
+      "instance_asset": "/Game/Characters/ExperimentalWardrobe/Instances/MI_Wardrobe_sophia_formal__warm_charcoal_suit.MI_Wardrobe_sophia_formal__warm_charcoal_suit",
+      "texture_asset": "/Game/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_sophia_formal__warm_charcoal_suit.T_Wardrobe_sophia_formal__warm_charcoal_suit",
+      "master_material": "/Game/Characters/ExperimentalWardrobe/Masters/M_Wardrobe_sophia_formal.M_Wardrobe_sophia_formal",
+      "original_texture": "/Game/Characters/ElifPilot/Textures/f020_body_color.f020_body_color",
+      "preserved_normal_roughness_other": {
+        "MP_NORMAL": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/ElifPilot/Textures/f020_body_normal.f020_body_normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "output": "RGB"
+        },
+        "MP_ROUGHNESS": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/ElifPilot/Textures/f020_body_rough.f020_body_rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+          "output": "G"
+        },
+        "MP_METALLIC": null,
+        "MP_SPECULAR": null,
+        "MP_AMBIENT_OCCLUSION": null,
+        "MP_OPACITY": null,
+        "MP_OPACITY_MASK": null,
+        "MP_EMISSIVE_COLOR": null
+      },
+      "checks": {
+        "source_proofs": true,
+        "unique_body_slot": true,
+        "parameter": true,
+        "original_base_texture": true,
+        "non_base_graph": true,
+        "skeletal_usage": true
+      }
+    },
+    {
+      "id": "sophia_formal",
+      "variant": "deep_olive_suit",
+      "mesh_asset": "/Game/Characters/ElifPilot/SK_ElifPilot.SK_ElifPilot",
+      "source_material": "/Game/Characters/ElifPilot/f020_body.f020_body",
+      "body_slot_index": 2,
+      "body_slot_name": "f020_body",
+      "body_imported_slot_name": "f020_body",
+      "instance_asset": "/Game/Characters/ExperimentalWardrobe/Instances/MI_Wardrobe_sophia_formal__deep_olive_suit.MI_Wardrobe_sophia_formal__deep_olive_suit",
+      "texture_asset": "/Game/Characters/ExperimentalWardrobe/Textures/T_Wardrobe_sophia_formal__deep_olive_suit.T_Wardrobe_sophia_formal__deep_olive_suit",
+      "master_material": "/Game/Characters/ExperimentalWardrobe/Masters/M_Wardrobe_sophia_formal.M_Wardrobe_sophia_formal",
+      "original_texture": "/Game/Characters/ElifPilot/Textures/f020_body_color.f020_body_color",
+      "preserved_normal_roughness_other": {
+        "MP_NORMAL": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/ElifPilot/Textures/f020_body_normal.f020_body_normal",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_NORMAL: 3>",
+          "output": "RGB"
+        },
+        "MP_ROUGHNESS": {
+          "class": "MaterialExpressionTextureSample",
+          "texture": "/Game/Characters/ElifPilot/Textures/f020_body_rough.f020_body_rough",
+          "sampler_type": "<MaterialSamplerType.SAMPLERTYPE_MASKS: 4>",
+          "output": "G"
+        },
+        "MP_METALLIC": null,
+        "MP_SPECULAR": null,
+        "MP_AMBIENT_OCCLUSION": null,
+        "MP_OPACITY": null,
+        "MP_OPACITY_MASK": null,
+        "MP_EMISSIVE_COLOR": null
+      },
+      "checks": {
+        "source_proofs": true,
+        "unique_body_slot": true,
+        "parameter": true,
+        "original_base_texture": true,
+        "non_base_graph": true,
+        "skeletal_usage": true
+      }
+    }
+  ],
+  "note": "Component-only overrides; same source rig/mesh/face. Native rendered skin/mipmap and motion QA pending."
+}

@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "source": "original-seated-pairs-v1",
+  "imported": false,
+  "pairs_accepted": 10,
+  "total_pairs": 10,
+  "geometry_hashes": {
+    "HQOfficeScene.cpp": "b2c96a27acb115a08d955855f4d2866e823adf4b7161f3b676ef3262c0d68b00",
+    "SM_HQ_ErgoChair.fbx": "b456ee607d549bc1b74f9fb16a994129e4e986d5b342c967f90473013aec73b3",
+    "SM_HQ_Desk.fbx": "bc1a5f628b54b7f25c8f08b2e190a7c7bc9d3b6240d095283025b1f9fff2851e"
+  },
+  "models": [
+    {
+      "id": "sophia_formal",
+      "mesh": "/Game/Characters/ElifPilot/SK_ElifPilot",
+      "clips": {
+        "typing": {
+          "accepted": true,
+          "asset": "/Game/Characters/ElifPilot/Motions/A_Elif_OriginalSeatedTyping",
+          "file": "sophia_formal/sophia_formal_OriginalSeatedTyping.fbx",
+          "report": "sophia_formal/original-seated-roundtrip-report.json",
+          "sha256": "d06b632cfb36b18457fc61440122d75b7307b1ffc76958b437719445725931ae",
+          "bytes": 3436268,
+          "report_sha256": "23470496822368ea54374f65361677a22b13d299b2ddd8f8e6c6243c67491652"
+        },
+        "idle": {
+          "accepted": true,
+          "asset": "/Game/Characters/ElifPilot/Motions/A_Elif_OriginalSeatedIdle",
+          "file": "SeatedIdle/sophia_formal/sophia_formal_OriginalSeatedIdle.fbx",
+          "report": "SeatedIdle/sophia_formal/original-seated-idle-roundtrip-report.json",
+          "sha256": "57c40b5e0dc1205abbbe8cb9259f8941b6f2d35c6419eb9810195c48872577f1",
+          "bytes": 3433708,
+          "report_sha256": "d6281673cf2914309674dd0e8f464dc8492914144dc2ff844ad29edbf6b14c01"
+        }
+      },
+      "paired": true
+    },
+    {
+      "id": "aisha_formal",
+      "mesh": "/Game/Characters/Diversity/AishaFormal/SK_AishaFormal",
+      "clips": {
+        "typing": {
+          "accepted": true,
+          "asset": "/Game/Characters/Diversity/AishaFormal/Motions/A_AishaFormal_OriginalSeatedTyping",
+          "file": "aisha_formal/aisha_formal_OriginalSeatedTyping.fbx",
+          "report": "aisha_formal/original-seated-roundtrip-report.json",
+          "sha256": "065a9c0a60d7a0b178a61bf35bcdcbf62348ee888c566e02cb42a84f42faf4f1",
+          "bytes": 3615804,
+          "report_sha256": "d2d7bfbbe047f35191893631b3b8de65962eabe66a7a86f39fb770ca21e3d942"
+        },
+        "idle": {
+          "accepted": true,
+          "asset": "/Game/Characters/Diversity/AishaFormal/Motions/A_AishaFormal_OriginalSeatedIdle",
+          "file": "SeatedIdle/aisha_formal/aisha_formal_OriginalSeatedIdle.fbx",
+          "report": "SeatedIdle/aisha_formal/original-seated-idle-roundtrip-report.json",
+          "sha256": "4aa09acb3a8fc0adf5d50deb52ad537dc54b1e7fe6cde52171c219b400841cd0",
+          "bytes": 3613500,
+          "report_sha256": "38e82aeaa6b78cb0d7c19aa6ccb5e78082d84a5b081f0767f6f9a5da5bfdcbaf"
+        }
+      },
+      "paired": true
+    },
+    {
+      "id": "daniel_formal",
+      "mesh": "/Game/Characters/Diversity/DanielFormal/SK_DanielFormal",
+      "clips": {
+        "typing": {
+          "accepted": true,
+          "asset": "/Game/Characters/Diversity/DanielFormal/Motions/A_DanielFormal_OriginalSeatedTyping",
+          "file": "daniel_formal/daniel_formal_OriginalSeatedTyping.fbx",
+          "report": "daniel_formal/original-seated-roundtrip-report.json",
+          "sha256": "89e3208114cf644e0b351c1b8a8279c99b4bfd528202f0eaffc8291668f8497b",
+          "bytes": 3188204,
+          "report_sha256": "1f218b26edb2a6a848238299d633d1e23c1dcce8ac837b78a1df4e6d6d5eb453"
+        },
+        "idle": {
+          "accepted": true,
+          "asset": "/Game/Characters/Diversity/DanielFormal/Motions/A_DanielFormal_OriginalSeatedIdle",
+          "file": "SeatedIdle/daniel_formal/daniel_formal_OriginalSeatedIdle.fbx",
+          "report": "SeatedIdle/daniel_formal/original-seated-idle-roundtrip-report.json",
+          "sha256": "ca5e711860e5aab0db8a9b3ad0b5f17bbd06155300957fc7409d779cd1924772",
+          "bytes": 3185916,
+          "report_sha256": "c592cb09650a11736abdde6af03b9430edd9eacad89b30587229092d325c94a8"
+        }
+      },
+      "paired": true
+    },
+    {
+      "id": "kenji_formal",
+      "mesh": "/Game/Characters/Diversity/KenjiFormal/SK_KenjiFormal",
+      "clips": {
+        "typing": {
+          "accepted": true,
+          "asset": "/Game/Characters/Diversity/KenjiFormal/Motions/A_KenjiFormal_OriginalSeatedTyping",
+          "file": "kenji_formal/kenji_formal_OriginalSeatedTyping.fbx",
+          "report": "kenji_formal/original-seated-roundtrip-report.json",
+          "sha256": "61ebcfb490c7166da9c5965286347b11f0f50bf680631194851912febc5291b3",
+          "bytes": 3162428,
+          "report_sha256": "a0c9797733dc398872ec5ad996df69e1528b645222d831ea867a692f358db659"
+        },
+        "idle": {
+          "accepted": true,
+          "asset": "/Game/Characters/Diversity/KenjiFormal/Motions/A_KenjiFormal_OriginalSeatedIdle",
+          "file": "SeatedIdle/kenji_formal/kenji_formal_OriginalSeatedIdle.fbx",
+          "report": "SeatedIdle/kenji_formal/original-seated-idle-roundtrip-report.json",
+          "sha256": "f1062f330fe0cec105986a7d702e412d4b56646c43bcda9551e00465bfa0107b",
+          "bytes": 3160140,
+          "report_sha256": "dd5abdf50cf7fcfce44fb8ab854462c97f268fff1052d81a8e12dbcfcf545c2c"
+        }
+      },
+      "paired": true
+    },
+    {
+      "id": "andre_casual",
+      "mesh": "/Game/Characters/DiversityWave2/AndreCasual/SK_AndreCasual",
+      "clips": {
+        "typing": {
+          "accepted": true,
+          "asset": "/Game/Characters/DiversityWave2/AndreCasual/Motions/A_AndreCasual_OriginalSeatedTyping",
+          "file": "andre_casual/andre_casual_OriginalSeatedTyping.fbx",
+          "report": "andre_casual/original-seated-roundtrip-report.json",
+          "sha256": "27970584426e889af2a43085bb07873f7d58ea13549910857a03b97aec70dae2",
+          "bytes": 2803116,
+          "report_sha256": "9257c8593223a531c653e11c992fb8479a2a97d48f911c1a6d4e36cb401cc915"
+        },
+        "idle": {
+          "accepted": true,
+          "asset": "/Game/Characters/DiversityWave2/AndreCasual/Motions/A_AndreCasual_OriginalSeatedIdle",
+          "file": "SeatedIdle/andre_casual/andre_casual_OriginalSeatedIdle.fbx",
+          "report": "SeatedIdle/andre_casual/original-seated-idle-roundtrip-report.json",
+          "sha256": "88c58f6c7b338f1b64c38856ac4a5c028b25637d2d2eff8929a09eff86fd77de",
+          "bytes": 2800716,
+          "report_sha256": "4b39b1fe74e7408a831949f89f40d0435910c8681e73248c0e177d52ae63eee8"
+        }
+      },
+      "paired": true
+    },
+    {
+      "id": "arjun_smart",
+      "mesh": "/Game/Characters/DiversityWave2/ArjunSmart/SK_ArjunSmart",
+      "clips": {
+        "typing": {
+          "accepted": true,
+          "asset": "/Game/Characters/DiversityWave2/ArjunSmart/Motions/A_ArjunSmart_OriginalSeatedTyping",
+          "file": "arjun_smart/arjun_smart_OriginalSeatedTyping.fbx",
+          "report": "arjun_smart/original-seated-roundtrip-report.json",
+          "sha256": "e7ab198c803d1973085b59da921f17ffea53115685a593c7ec369ee22e322721",
+          "bytes": 2816764,
+          "report_sha256": "6367638d4ac758d9be026cef677134b67d9e19194db4c3602c54cbdc550e1bc7"
+        },
+        "idle": {
+          "accepted": true,
+          "asset": "/Game/Characters/DiversityWave2/ArjunSmart/Motions/A_ArjunSmart_OriginalSeatedIdle",
+          "file": "SeatedIdle/arjun_smart/arjun_smart_OriginalSeatedIdle.fbx",
+          "report": "SeatedIdle/arjun_smart/original-seated-idle-roundtrip-report.json",
+          "sha256": "4606c16a14ade58976d02db0efef6c086ce4e3e66974abb7039f21140c4b6f5a",
+          "bytes": 2814252,
+          "report_sha256": "f4471493e6ebea574a93e9160064ae5c3f201df005989d90d6650d4969063a46"
+        }
+      },
+      "paired": true
+    },
+    {
+      "id": "emma_casual",
+      "mesh": "/Game/Characters/DiversityWave2/EmmaCasual/SK_EmmaCasual",
+      "clips": {
+        "typing": {
+          "accepted": true,
+          "asset": "/Game/Characters/DiversityWave2/EmmaCasual/Motions/A_EmmaCasual_OriginalSeatedTyping",
+          "file": "emma_casual/emma_casual_OriginalSeatedTyping.fbx",
+          "report": "emma_casual/original-seated-roundtrip-report.json",
+          "sha256": "b111f06f5ba75124c039ea926a893dac224824b2805a151b249cd748a0b14557",
+          "bytes": 3471276,
+          "report_sha256": "31aac8278af88b2ce987e22bcf5842885c46cc8a56f2b4d58c3e495675cdd603"
+        },
+        "idle": {
+          "accepted": true,
+          "asset": "/Game/Characters/DiversityWave2/EmmaCasual/Motions/A_EmmaCasual_OriginalSeatedIdle",
+          "file": "SeatedIdle/emma_casual/emma_casual_OriginalSeatedIdle.fbx",
+          "report": "SeatedIdle/emma_casual/original-seated-idle-roundtrip-report.json",
+          "sha256": "a393dc13b6572eb44b19db20df58e46245d6a01bed9f508bebb348a9af165d4d",
+          "bytes": 3468956,
+          "report_sha256": "6c79f89bf1433d03ac13ce47e772164824975212e6b3826b79aead342443c086"
+        }
+      },
+      "paired": true
+    },
+    {
+      "id": "leo_smart",
+      "mesh": "/Game/Characters/DiversityWave2/LeoSmart/SK_LeoSmart",
+      "clips": {
+        "typing": {
+          "accepted": true,
+          "asset": "/Game/Characters/DiversityWave2/LeoSmart/Motions/A_LeoSmart_OriginalSeatedTyping",
+          "file": "leo_smart/leo_smart_OriginalSeatedTyping.fbx",
+          "report": "leo_smart/original-seated-roundtrip-report.json",
+          "sha256": "e99a561ac8f9ccfcad3341be97360d1e6a25bc0061f357a97968898cc57dc95a",
+          "bytes": 3129756,
+          "report_sha256": "821e4910045cd7fc36a064e139772b439ab2911713500be8ffc3235c321f2443"
+        },
+        "idle": {
+          "accepted": true,
+          "asset": "/Game/Characters/DiversityWave2/LeoSmart/Motions/A_LeoSmart_OriginalSeatedIdle",
+          "file": "SeatedIdle/leo_smart/leo_smart_OriginalSeatedIdle.fbx",
+          "report": "SeatedIdle/leo_smart/original-seated-idle-roundtrip-report.json",
+          "sha256": "08f5f52f523360bd50201cd2788bfdbef06d6e40c4eca021c6cce4fcf1685d11",
+          "bytes": 3127372,
+          "report_sha256": "8f0246ac010dda6115ac19faaf0e21299ce2b2636355c673f1d7368009318751"
+        }
+      },
+      "paired": true
+    },
+    {
+      "id": "mei_casual",
+      "mesh": "/Game/Characters/DiversityWave2/MeiCasual/SK_MeiCasual",
+      "clips": {
+        "typing": {
+          "accepted": true,
+          "asset": "/Game/Characters/DiversityWave2/MeiCasual/Motions/A_MeiCasual_OriginalSeatedTyping",
+          "file": "mei_casual/mei_casual_OriginalSeatedTyping.fbx",
+          "report": "mei_casual/original-seated-roundtrip-report.json",
+          "sha256": "1184386e2c1a93afaa24c4892e15e9f6456eae1ab0340103d3b2f4e4e3449366",
+          "bytes": 3731132,
+          "report_sha256": "6786c727a7c74697fcc636f4c60a4f1a9eee5f7055dc5203442f9b5c21ae772a"
+        },
+        "idle": {
+          "accepted": true,
+          "asset": "/Game/Characters/DiversityWave2/MeiCasual/Motions/A_MeiCasual_OriginalSeatedIdle",
+          "file": "SeatedIdle/mei_casual/mei_casual_OriginalSeatedIdle.fbx",
+          "report": "SeatedIdle/mei_casual/original-seated-idle-roundtrip-report.json",
+          "sha256": "a5533846352a91c53862e798c43a7a75f1aa35b485fe777272f00d111e31dd49",
+          "bytes": 3728812,
+          "report_sha256": "82ee568c66fe4b65603d2f814053c95d3164bd7d31e4980ae3b9709789ceb1c6"
+        }
+      },
+      "paired": true
+    },
+    {
+      "id": "olivia_smart",
+      "mesh": "/Game/Characters/DiversityWave2/OliviaSmart/SK_OliviaSmart",
+      "clips": {
+        "typing": {
+          "accepted": true,
+          "asset": "/Game/Characters/DiversityWave2/OliviaSmart/Motions/A_OliviaSmart_OriginalSeatedTyping",
+          "file": "olivia_smart/olivia_smart_OriginalSeatedTyping.fbx",
+          "report": "olivia_smart/original-seated-roundtrip-report.json",
+          "sha256": "b63b7829110738575d9c9bdab3cadc7911c7a7b1cc013150b5ec8764bb7dc1bc",
+          "bytes": 3565228,
+          "report_sha256": "0dc9df32c6333a97e81ba67630b9a0f8363118081ec4d0e4c658ea5c8ec38a94"
+        },
+        "idle": {
+          "accepted": true,
+          "asset": "/Game/Characters/DiversityWave2/OliviaSmart/Motions/A_OliviaSmart_OriginalSeatedIdle",
+          "file": "SeatedIdle/olivia_smart/olivia_smart_OriginalSeatedIdle.fbx",
+          "report": "SeatedIdle/olivia_smart/original-seated-idle-roundtrip-report.json",
+          "sha256": "f7552631566c39c6db67038e1a2ca6169d2f3ffd00f9f227a6719b27e34b1967",
+          "bytes": 3562972,
+          "report_sha256": "6b108ba00e99e819a9fb3f75a02721236c8d91349e078d12aba0efc708066487"
+        }
+      },
+      "paired": true
+    }
+  ]
+}

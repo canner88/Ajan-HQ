@@ -30,6 +30,10 @@ public:
     void Connect(AHQSnapshotBridge* InBridge, const TArray<AHQCharacterPilot*>& InPilots, bool bWorldLabels = true);
     static TArray<FHQPilotIdentity> SelectIdentities(const TArray<FHQAgentSnapshot>& Agents,
         bool bConnected, FDateTime ObservedUtc, FDateTime NowUtc);
+    // Controller-only profile ID resolution; intentionally not exposed to Blueprint or UI.
+    bool PickVisibleProfile(const FVector& Eye,const FVector& Forward,FString& OutProfileId,float& OutDistance,float& OutFacing) const;
+    static FString ResolveStandingProfileId(const TArray<FHQAgentSnapshot>& Agents,EHQCharacterPilotModel Model,const FString& PresentedName);
+    static bool ScoreVisibleActor(const AActor* Actor,const FVector& Target,const FVector& Eye,const FVector& Forward,float& OutDistance,float& OutFacing);
 protected:
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 private:

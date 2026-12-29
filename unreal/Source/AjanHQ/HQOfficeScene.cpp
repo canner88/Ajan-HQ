@@ -7,6 +7,8 @@
 #include "Components/SceneComponent.h"
 #include "Components/TextRenderComponent.h"
 #include "Engine/StaticMesh.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
 
@@ -113,6 +115,7 @@ void AHQOfficeScene::BeginPlay()
     LoadFurniture();
     BuildOffice();
     LogFurniture();
+    UE_LOG(LogTemp,Display,TEXT("AHQ_SURFACE masters=%d primitiveBatches=%d"),SurfaceMasters.Num(),Batches.Num());
     SetOverview(bOverview);
 }
 
@@ -131,6 +134,29 @@ void AHQOfficeScene::Color(FName Key, const FLinearColor& Tint)
     {
         M->SetVectorParameterValue(TEXT("Color"), Tint);
         Palette.Add(Key, M);
+        if (FParse::Param(FCommandLine::Get(), TEXT("HQNoSurfaceLab"))) return;
+        FString Kind;
+        FVector2D Repeat(1.f,1.f), Offset(0.f,0.f);
+        const FName TileKeys[]={TEXT("Tile1"),TEXT("Tile2"),TEXT("Tile3"),TEXT("Tile4")};
+        const FVector2D TileOffsets[]={{0.f,0.f},{.37f,.13f},{.73f,.49f},{.19f,.81f}};
+        for (int32 I=0;I<4;++I)
+            if(Key==TileKeys[I]){Kind=TEXT("Porcelain");Repeat=FVector2D(90.f,90.f);Offset=TileOffsets[I];break;}
+        if(Key==TEXT("Concrete")||Key==TEXT("OverviewStone2")||Key==TEXT("OverviewStone3")||Key==TEXT("OverviewWall"))
+            {Kind=TEXT("Concrete");Repeat=FVector2D(120.f,120.f);}
+        else if(Key==TEXT("Wood")){Kind=TEXT("Oak");Repeat=FVector2D(75.f,150.f);}
+        else if(Key==TEXT("WoodDark")){Kind=TEXT("Walnut");Repeat=FVector2D(75.f,150.f);}
+        if(!Kind.IsEmpty())
+        {
+            const FString AssetName=TEXT("M_HQ_Surface_")+Kind;
+            const FString AssetPath=FString::Printf(TEXT("/Game/Office/SurfaceLab/Materials/%s.%s"),*AssetName,*AssetName);
+            if(UMaterialInterface* Master=LoadObject<UMaterialInterface>(nullptr,*AssetPath))
+            {
+                SurfaceMasters.Add(Key,Master);
+                SurfaceRepeatCm.Add(Key,Repeat);
+                SurfaceOffset.Add(Key,Offset);
+            }
+            else UE_LOG(LogTemp,Warning,TEXT("AHQ_SURFACE_FALLBACK finish=%s"),*Key.ToString());
+        }
     }
 }
 
@@ -140,7 +166,18 @@ void AHQOfficeScene::Primitive(EPrimitive Shape, const FVector& Center, const FV
     UStaticMesh* Mesh = Shape == EPrimitive::Box ? Cube.Get()
                         : Shape == EPrimitive::Cyl ? Cylinder.Get() : Sphere.Get();
     if (!Mesh) Mesh = Cube.Get();
-    const FName Key(*FString::Printf(TEXT("%d_%s_%d"), int32(Shape), *Finish.ToString(), int32(bCollision)));
+    UMaterialInterface* Surface=(Shape==EPrimitive::Box)?SurfaceMasters.FindRef(Finish).Get():nullptr;
+    int32 RepeatU10=0, RepeatV10=0;
+    if(Surface)
+    {
+        const FVector2D TileCm=SurfaceRepeatCm.FindRef(Finish);
+        const float U=(Size.X<=Size.Y&&Size.X<=Size.Z)?Size.Y:Size.X;
+        const float V=(Size.Z<=Size.X&&Size.Z<=Size.Y)?Size.Y:Size.Z;
+        RepeatU10=FMath::Clamp(FMath::RoundToInt(U/TileCm.X*10.f),1,500);
+        RepeatV10=FMath::Clamp(FMath::RoundToInt(V/TileCm.Y*10.f),1,500);
+    }
+    const FName Key(*FString::Printf(TEXT("%d_%s_%d_uv%d_%d"),
+        int32(Shape),*Finish.ToString(),int32(bCollision),RepeatU10,RepeatV10));
     UInstancedStaticMeshComponent* Component = Batches.FindRef(Key).Get();
     if (!Component)
     {
@@ -153,8 +190,22 @@ void AHQOfficeScene::Primitive(EPrimitive Shape, const FVector& Center, const FV
         Component->SetCollisionProfileName(bCollision ? TEXT("BlockAll") : TEXT("NoCollision"));
         Component->SetGenerateOverlapEvents(false);
         Component->SetCanEverAffectNavigation(bCollision);
-        if (UMaterialInstanceDynamic* Material = Palette.FindRef(Finish).Get())
-            Component->SetMaterial(0, Material);
+        if(Surface)
+        {
+            UMaterialInstanceDynamic* MID=UMaterialInstanceDynamic::Create(Surface,this);
+            if(MID)
+            {
+                const FVector2D Offset=SurfaceOffset.FindRef(Finish);
+                MID->SetScalarParameterValue(TEXT("RepeatU"),RepeatU10/10.f);
+                MID->SetScalarParameterValue(TEXT("RepeatV"),RepeatV10/10.f);
+                MID->SetScalarParameterValue(TEXT("OffsetU"),Offset.X);
+                MID->SetScalarParameterValue(TEXT("OffsetV"),Offset.Y);
+                Component->SetMaterial(0,MID);
+            }
+            else if(UMaterialInstanceDynamic* Fallback=Palette.FindRef(Finish).Get())Component->SetMaterial(0,Fallback);
+        }
+        else if(UMaterialInstanceDynamic* Fallback=Palette.FindRef(Finish).Get())
+            Component->SetMaterial(0,Fallback);
         Component->RegisterComponent();
         Batches.Add(Key, Component);
     }

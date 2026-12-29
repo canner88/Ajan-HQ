@@ -1,0 +1,7 @@
+# Original procedural office surfaces
+
+Five original tileable PBR surface families (gray porcelain, greige concrete, walnut, oak and charcoal powder coat) were generated entirely from mathematical periodic noise, wood-grain functions and physically scaled normal slopes; no source photographs, copied textures or third-party art. The included portable Python scripts require NumPy and Pillow.
+
+15 map identities: 1024px RGB base color, 512px tangent-space DirectX normal and 512px linear grayscale roughness. Physical repeat scale: porcelain 90cm x 90cm; concrete 120cm x 120cm; walnut and oak 75cm x 150cm; powder coat 30cm x 30cm. The texture source and independent QA reports record hashes, dimensions, seam statistics, normal and roughness ranges. Source PNGs are not distributed: regenerate locally with generate-surfaces.py, then run verify-surfaces.py.
+
+Native release assets live under Content/Office/SurfaceLab (15 textures and 5 materials). The exact original pixels, graph wiring, texture settings and instanced-static-mesh usage were verified in a fresh editor process. Import guards and temporary private-path-bearing scripts are not distributed. Imported uassets eliminate the need to regenerate or import original maps for building the public native preview. The material verification is numerical/structural; graphical and packaged acceptance are tracked separately.
