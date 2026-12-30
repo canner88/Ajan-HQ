@@ -1,0 +1,756 @@
+{
+  "schema": "ajan-hq.masterplan/1",
+  "kind": "original game-world conceptual floor plan, not a construction or accessibility compliance plan",
+  "floor_m": [
+    33,
+    24
+  ],
+  "gross_area_m2": 792,
+  "terrace": {
+    "bounds_m": [
+      0,
+      24,
+      33,
+      28
+    ],
+    "area_m2": 132
+  },
+  "main_corridors_m": 3,
+  "service_corridor_m": 1.6,
+  "total_assigned_agent_seats": 20,
+  "coordinator_seat": 1,
+  "zones": [
+    {
+      "id": "main",
+      "name": "Ana aks",
+      "bounds_m": [
+        15,
+        0,
+        18,
+        24
+      ],
+      "type": "circulation",
+      "assigned_seats": 0,
+      "purpose": "Girişten terasa uzanan 3 m omurga",
+      "doors": [
+        "west_cross",
+        "east_cross",
+        "reception",
+        "cafe",
+        "open"
+      ]
+    },
+    {
+      "id": "west_cross",
+      "name": "Batı geçişi",
+      "bounds_m": [
+        0,
+        10,
+        15,
+        13
+      ],
+      "type": "circulation",
+      "assigned_seats": 0,
+      "purpose": "3 m erişim aksı",
+      "doors": [
+        "main",
+        "open",
+        "briefing",
+        "executive"
+      ]
+    },
+    {
+      "id": "east_cross",
+      "name": "Doğu geçişi",
+      "bounds_m": [
+        18,
+        10,
+        33,
+        13
+      ],
+      "type": "circulation",
+      "assigned_seats": 0,
+      "purpose": "3 m erişim aksı",
+      "doors": [
+        "main",
+        "studio",
+        "quality",
+        "cafe",
+        "service_hall"
+      ]
+    },
+    {
+      "id": "open",
+      "name": "Ortak çalışma",
+      "bounds_m": [
+        0,
+        13,
+        15,
+        24
+      ],
+      "type": "work",
+      "assigned_seats": 12,
+      "purpose": "Üç 4 kişilik ada: operasyon, mühendislik, entegrasyon",
+      "doors": [
+        "west_cross",
+        "main"
+      ]
+    },
+    {
+      "id": "studio",
+      "name": "Ürün & tasarım",
+      "bounds_m": [
+        18,
+        13,
+        25.5,
+        24
+      ],
+      "type": "work",
+      "assigned_seats": 4,
+      "purpose": "Tasarım/3B, üretim tezgâhı ve örnek panosu",
+      "doors": [
+        "east_cross"
+      ]
+    },
+    {
+      "id": "quality",
+      "name": "Araştırma & kalite",
+      "bounds_m": [
+        25.5,
+        13,
+        33,
+        24
+      ],
+      "type": "quiet",
+      "assigned_seats": 4,
+      "purpose": "Erlik, denetim, bilgi; iki akustik görüşme kabini",
+      "doors": [
+        "east_cross"
+      ]
+    },
+    {
+      "id": "executive",
+      "name": "Elif • yönetim",
+      "bounds_m": [
+        0,
+        5.5,
+        7.5,
+        10
+      ],
+      "type": "management",
+      "assigned_seats": 1,
+      "purpose": "Koordinatör, kısa birebir görüşme ve operasyon görünümü",
+      "doors": [
+        "west_cross"
+      ]
+    },
+    {
+      "id": "boardroom",
+      "name": "Toplantı odası",
+      "bounds_m": [
+        0,
+        0,
+        7.5,
+        5.5
+      ],
+      "type": "meeting",
+      "assigned_seats": 0,
+      "purpose": "10 kişilik toplantı, sunum, hibrit ekran",
+      "doors": [
+        "reception"
+      ]
+    },
+    {
+      "id": "reception",
+      "name": "Resepsiyon & bekleme",
+      "bounds_m": [
+        7.5,
+        0,
+        15,
+        6.2
+      ],
+      "type": "social",
+      "assigned_seats": 0,
+      "purpose": "Ziyaretçi erişimi, bekleme, yönlendirme",
+      "doors": [
+        "main",
+        "boardroom"
+      ]
+    },
+    {
+      "id": "briefing",
+      "name": "Proje / eğitim",
+      "bounds_m": [
+        7.5,
+        6.2,
+        15,
+        10
+      ],
+      "type": "meeting",
+      "assigned_seats": 0,
+      "purpose": "6 kişilik değişebilir görev toplantısı",
+      "doors": [
+        "west_cross"
+      ]
+    },
+    {
+      "id": "cafe",
+      "name": "Kafe & sosyal alan",
+      "bounds_m": [
+        18,
+        0,
+        27,
+        10
+      ],
+      "type": "social",
+      "assigned_seats": 0,
+      "purpose": "Kahve, mutfak, yemek, sohbet; akustik ayrım",
+      "doors": [
+        "main",
+        "east_cross"
+      ]
+    },
+    {
+      "id": "service_hall",
+      "name": "Servis",
+      "bounds_m": [
+        27,
+        0,
+        28.6,
+        10
+      ],
+      "type": "circulation",
+      "assigned_seats": 0,
+      "purpose": "1,6 m ayrı servis koridoru",
+      "doors": [
+        "east_cross",
+        "wc",
+        "storage",
+        "print"
+      ]
+    },
+    {
+      "id": "wc",
+      "name": "WC / bakım",
+      "bounds_m": [
+        28.6,
+        0,
+        33,
+        3.4
+      ],
+      "type": "service",
+      "assigned_seats": 0,
+      "purpose": "Islak hacim ve bakım alanı",
+      "doors": [
+        "service_hall"
+      ]
+    },
+    {
+      "id": "storage",
+      "name": "IT / depo",
+      "bounds_m": [
+        28.6,
+        3.4,
+        33,
+        6.7
+      ],
+      "type": "service",
+      "assigned_seats": 0,
+      "purpose": "Ağ, malzeme ve teknik depo",
+      "doors": [
+        "service_hall"
+      ]
+    },
+    {
+      "id": "print",
+      "name": "Yazıcı / servis",
+      "bounds_m": [
+        28.6,
+        6.7,
+        33,
+        10
+      ],
+      "type": "service",
+      "assigned_seats": 0,
+      "purpose": "Ortak yazıcı ve sarf malzemesi",
+      "doors": [
+        "service_hall"
+      ]
+    }
+  ],
+  "adjacency": [
+    {
+      "a": "main",
+      "b": "west_cross",
+      "kind": "v",
+      "fixed": 15,
+      "mid": 11.5,
+      "gap_m": 1.5
+    },
+    {
+      "a": "main",
+      "b": "east_cross",
+      "kind": "v",
+      "fixed": 18,
+      "mid": 11.5,
+      "gap_m": 1.5
+    },
+    {
+      "a": "main",
+      "b": "reception",
+      "kind": "v",
+      "fixed": 15,
+      "mid": 3.1,
+      "gap_m": 1.5
+    },
+    {
+      "a": "main",
+      "b": "cafe",
+      "kind": "v",
+      "fixed": 18,
+      "mid": 5.0,
+      "gap_m": 1.5
+    },
+    {
+      "a": "main",
+      "b": "open",
+      "kind": "v",
+      "fixed": 15,
+      "mid": 18.5,
+      "gap_m": 1.5
+    },
+    {
+      "a": "west_cross",
+      "b": "open",
+      "kind": "h",
+      "fixed": 13,
+      "mid": 7.5,
+      "gap_m": 1.5
+    },
+    {
+      "a": "west_cross",
+      "b": "briefing",
+      "kind": "h",
+      "fixed": 10,
+      "mid": 11.25,
+      "gap_m": 1.5
+    },
+    {
+      "a": "west_cross",
+      "b": "executive",
+      "kind": "h",
+      "fixed": 10,
+      "mid": 3.75,
+      "gap_m": 1.5
+    },
+    {
+      "a": "east_cross",
+      "b": "studio",
+      "kind": "h",
+      "fixed": 13,
+      "mid": 21.75,
+      "gap_m": 1.5
+    },
+    {
+      "a": "east_cross",
+      "b": "quality",
+      "kind": "h",
+      "fixed": 13,
+      "mid": 29.25,
+      "gap_m": 1.5
+    },
+    {
+      "a": "east_cross",
+      "b": "cafe",
+      "kind": "h",
+      "fixed": 10,
+      "mid": 22.5,
+      "gap_m": 1.5
+    },
+    {
+      "a": "east_cross",
+      "b": "service_hall",
+      "kind": "h",
+      "fixed": 10,
+      "mid": 27.8,
+      "gap_m": 1.5
+    },
+    {
+      "a": "boardroom",
+      "b": "reception",
+      "kind": "v",
+      "fixed": 7.5,
+      "mid": 2.75,
+      "gap_m": 1.2
+    },
+    {
+      "a": "service_hall",
+      "b": "wc",
+      "kind": "v",
+      "fixed": 28.6,
+      "mid": 1.7,
+      "gap_m": 1.5
+    },
+    {
+      "a": "service_hall",
+      "b": "storage",
+      "kind": "v",
+      "fixed": 28.6,
+      "mid": 5.05,
+      "gap_m": 1.5
+    },
+    {
+      "a": "service_hall",
+      "b": "print",
+      "kind": "v",
+      "fixed": 28.6,
+      "mid": 8.35,
+      "gap_m": 1.5
+    }
+  ],
+  "stations": [
+    {
+      "zone": "open",
+      "pod": "A1",
+      "desk_center_m": [
+        1.7,
+        19.1
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        1.7,
+        18.32
+      ]
+    },
+    {
+      "zone": "open",
+      "pod": "A1",
+      "desk_center_m": [
+        1.7,
+        19.9
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        1.7,
+        20.68
+      ]
+    },
+    {
+      "zone": "open",
+      "pod": "A1",
+      "desk_center_m": [
+        3.3,
+        19.1
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        3.3,
+        18.32
+      ]
+    },
+    {
+      "zone": "open",
+      "pod": "A1",
+      "desk_center_m": [
+        3.3,
+        19.9
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        3.3,
+        20.68
+      ]
+    },
+    {
+      "zone": "open",
+      "pod": "A2",
+      "desk_center_m": [
+        6.7,
+        19.1
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        6.7,
+        18.32
+      ]
+    },
+    {
+      "zone": "open",
+      "pod": "A2",
+      "desk_center_m": [
+        6.7,
+        19.9
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        6.7,
+        20.68
+      ]
+    },
+    {
+      "zone": "open",
+      "pod": "A2",
+      "desk_center_m": [
+        8.3,
+        19.1
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        8.3,
+        18.32
+      ]
+    },
+    {
+      "zone": "open",
+      "pod": "A2",
+      "desk_center_m": [
+        8.3,
+        19.9
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        8.3,
+        20.68
+      ]
+    },
+    {
+      "zone": "open",
+      "pod": "A3",
+      "desk_center_m": [
+        11.7,
+        19.1
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        11.7,
+        18.32
+      ]
+    },
+    {
+      "zone": "open",
+      "pod": "A3",
+      "desk_center_m": [
+        11.7,
+        19.9
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        11.7,
+        20.68
+      ]
+    },
+    {
+      "zone": "open",
+      "pod": "A3",
+      "desk_center_m": [
+        13.3,
+        19.1
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        13.3,
+        18.32
+      ]
+    },
+    {
+      "zone": "open",
+      "pod": "A3",
+      "desk_center_m": [
+        13.3,
+        19.9
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        13.3,
+        20.68
+      ]
+    },
+    {
+      "zone": "studio",
+      "pod": "B1",
+      "desk_center_m": [
+        20.95,
+        19.200000000000003
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        20.95,
+        18.42
+      ]
+    },
+    {
+      "zone": "studio",
+      "pod": "B1",
+      "desk_center_m": [
+        20.95,
+        20.0
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        20.95,
+        20.78
+      ]
+    },
+    {
+      "zone": "studio",
+      "pod": "B1",
+      "desk_center_m": [
+        22.55,
+        19.200000000000003
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        22.55,
+        18.42
+      ]
+    },
+    {
+      "zone": "studio",
+      "pod": "B1",
+      "desk_center_m": [
+        22.55,
+        20.0
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        22.55,
+        20.78
+      ]
+    },
+    {
+      "zone": "quality",
+      "pod": "C1",
+      "desk_center_m": [
+        28.45,
+        19.6
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        28.45,
+        18.82
+      ]
+    },
+    {
+      "zone": "quality",
+      "pod": "C1",
+      "desk_center_m": [
+        28.45,
+        20.4
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        28.45,
+        21.18
+      ]
+    },
+    {
+      "zone": "quality",
+      "pod": "C1",
+      "desk_center_m": [
+        30.05,
+        19.6
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        30.05,
+        18.82
+      ]
+    },
+    {
+      "zone": "quality",
+      "pod": "C1",
+      "desk_center_m": [
+        30.05,
+        20.4
+      ],
+      "size_m": [
+        1.58,
+        0.78
+      ],
+      "chair_center_m": [
+        30.05,
+        21.18
+      ]
+    }
+  ],
+  "design_standard": "Hero Studio R3: warm walnut, warm pale stone, charcoal metal, glazed walls, practical storage and task lighting",
+  "references": [
+    {
+      "project": "Udesign Confidential Client Office, Zonguldak",
+      "url": "https://www.udesign.com.tr/en/projects/confidential-client-office",
+      "applied": "Glazed meeting rooms, industrial rhythm softened by timber, greenery and daylight."
+    },
+    {
+      "project": "Gensler LinkedIn Munich",
+      "url": "https://www.gensler.com/projects/linkedin-munich",
+      "applied": "Distinct team work neighbourhoods connected by a café and shared terrace."
+    },
+    {
+      "project": "Base Atelier K2 Office Istanbul",
+      "url": "https://archinect.com/BaseAtelier/project/k2-office",
+      "applied": "Reception and meeting room near entry, storage integrated with walls, privacy pods and acoustic materials."
+    },
+    {
+      "project": "Steelcase Munich LINC",
+      "url": "https://www.steelcase.com/research/articles/topics/case-studies/reinventing-munich-linc/",
+      "applied": "Dedicated focus/collaboration/social areas, connection through circulation, work visible."
+    }
+  ]
+}

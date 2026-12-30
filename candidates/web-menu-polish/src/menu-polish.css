@@ -1,0 +1,52 @@
+
+/* Original calm operations-app style; local navigation and information hierarchy. */
+body.hq-menu-polish{--hq-line:#344657;--hq-card:#1c2936;--hq-canvas:#131e29;--hq-gold:#f0ae83;--hq-teal:#9edbc8}
+.hq-menu-polish .navRail{overflow:auto;scrollbar-width:thin;gap:9px;padding-top:10px}
+.hq-menu-polish .hqSessions{min-height:190px;flex:1 1 240px}
+.hq-menu-polish .hqSessionRows{min-height:35px}
+.hq-menu-polish .hqNavSection{gap:4px;padding-top:7px}
+.hq-menu-polish .hqNavSection .navLabel{display:block;grid-column:1/-1;padding:3px 5px;color:#9aabbd;letter-spacing:.105em;font-size:10px}
+.hq-menu-polish .hqNavSection button,.hq-menu-polish .hqNavSection a{font-size:11px;min-height:33px;padding:5px 7px;line-height:1.2;border-radius:7px;white-space:normal;overflow:visible}
+.hq-menu-polish .hqNavSection button:hover,.hq-menu-polish .hqNavSection a:hover{background:#263748;color:#e5f3f5}
+.hq-menu-polish .hqNavSection button[aria-current=page]{background:#27394a;border-color:#587e80;color:#d8f6ef;box-shadow:inset 3px 0 var(--hq-teal)}
+.hq-menu-polish .navIcon{color:#a5d6cd;font-size:15px;flex-basis:18px;width:18px}
+.hqPaletteTrigger{display:flex;align-items:center;gap:8px;min-height:37px;text-align:left;background:#1b2a38;border:1px solid #405366;border-radius:9px;flex-shrink:0;padding:6px 9px;color:#d9e6ef}
+.hqPaletteTrigger .hqPaletteIcon{font-size:19px;line-height:1;color:#a8dcca}.hqPaletteTrigger .hqPaletteLabel{flex:1;font-size:12px}.hqPaletteTrigger kbd{font-size:10px;padding:2px 5px;border:1px solid #415365;border-radius:5px;color:#a7b8c9;background:#111c27}
+.hqPaletteTop{font-size:20px!important;color:#c6deb0}
+.hq-menu-polish .inspectorHead{background:#182531;border-color:#344657;height:58px}
+.hq-menu-polish .inspectorBody{padding:14px 13px}
+.hq-menu-polish .inspectorSection>h2,.hq-menu-polish .sectionHeading h2{font-size:17px;letter-spacing:-.02em}
+.hq-menu-polish .hqActivityStat{background:#203141;border-color:#3b4c5c}
+.hq-menu-polish .hqTimelineCard{min-height:57px;border-color:#344657;background:#203141;padding:10px}
+.hq-menu-polish .hqTimelineCard:hover{border-color:#719b98}
+.hq-menu-polish .settingsDialog{width:min(730px,calc(100vw - 24px));background:#14212e;border-color:#405366}
+.hq-menu-polish .settingsDialog header,.hq-menu-polish .hqQuickPopup header{background:#1d2c3b;border-bottom-color:#3e5060}
+.hq-menu-polish .settingsDialog header strong,.hq-menu-polish .hqQuickPopup h2{font-size:21px;letter-spacing:-.03em}
+.hq-menu-polish .settingsDialog section{display:grid;grid-template-columns:156px minmax(0,1fr);align-items:start;gap:12px;padding:16px}
+.hq-menu-polish .settingsDialog .hqSettingsTabs{grid-column:1;grid-row:1/span 5;display:flex;flex-direction:column;align-self:start;position:sticky;top:62px;padding:6px;gap:4px;background:#101b27;border-color:#324758;border-radius:10px}
+.hq-menu-polish .settingsDialog .hqSettingsTabs button{text-align:left;flex:none;padding:10px 9px;min-height:40px;border-radius:7px;color:#a9bdcc}
+.hq-menu-polish .settingsDialog .hqSettingsTabs button[aria-selected=true]{background:#2a3e4e;color:#d8f6ee;border-color:#527377;border-left:3px solid var(--hq-teal)}
+.hq-menu-polish .settingsDialog .settingsGroup{grid-column:2;background:#1d2b39;border:1px solid #374b5d;border-radius:12px;padding:13px}
+.hq-menu-polish .settingsGroup h3{font-size:14px;color:#e7f3f4;margin:0 0 8px}
+.hq-menu-polish .settingRow{border-color:#34495a;padding:12px 0}.hq-menu-polish .settingRow:first-of-type{border-top:0}.hq-menu-polish .settingRow small{line-height:1.45;color:#b0c0cc}
+.hq-menu-polish .settingRow a{padding:7px 10px;border:1px solid #4b6e73;border-radius:7px;background:#253c46;color:#c9f1e4;flex-shrink:0;font-weight:650;font-size:12px}
+.hq-menu-polish .hqQuickPopup{border-radius:12px;background:#152431;border-color:#405365;box-shadow:0 18px 55px #0009}
+.hq-menu-polish .hqQuickPopup .hqCommandTabs{gap:5px}
+dialog.hqCommandPalette{margin:0;position:fixed;inset:min(12vh,105px) auto auto 50%;transform:translateX(-50%);width:min(620px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:min(76vh,650px);display:flex;flex-direction:column;gap:0;padding:0;background:#172635;border:1px solid #4e6577;border-radius:15px;color:#edf4f7;box-shadow:0 20px 70px #020810c9}
+dialog.hqCommandPalette:not([open]){display:none}
+dialog.hqCommandPalette::backdrop{background:#040b14b3}
+.hqPaletteHeader{flex-shrink:0!important;position:static!important;background:#1b2c3b!important;border-bottom:1px solid #405366!important;padding:14px 17px!important}
+.hqPaletteHeader h2{font-size:19px;margin:4px 0 0}
+.hqPaletteInput{margin:12px 15px 4px;width:calc(100% - 30px);height:43px;min-height:43px;background:#0e1a26;border:1px solid #4d6878;border-radius:9px;padding:10px 13px}
+.hqPaletteResults{overflow:auto;scrollbar-width:thin;min-height:130px;padding:7px 15px 12px}
+.hqPaletteGroup{font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#a0b4c2;font-weight:750;margin:10px 4px 5px}
+.hqPaletteRow{display:grid;grid-template-columns:32px 1fr 22px;align-items:center;gap:10px;text-align:left;width:100%;background:transparent;border:1px solid transparent;border-radius:8px;padding:8px 10px;min-height:48px;color:#e4f0f3}
+.hqPaletteRow strong,.hqPaletteRow small{display:block}.hqPaletteRow strong{font-size:13px}.hqPaletteRow small{font-size:11px;margin-top:3px;color:#aec0d0}
+.hqPaletteRowIcon{display:grid;place-items:center;border:1px solid #425d70;border-radius:7px;width:30px;height:30px;color:#9edbc8;background:#1e3344;font-size:17px}
+.hqPaletteGo{text-align:center;color:#91b9c5}.hqPaletteRow[aria-current=true],.hqPaletteRow:hover{background:#294051;border-color:#527787}
+.hqPaletteEmpty{padding:18px 12px;color:#aec0d0}
+.hqPaletteFooter{font-size:11px;color:#b4c4d1;padding:10px 16px;border-top:1px solid #3b5164;background:#182836}
+@media(min-width:1041px){body.hq-menu-polish[data-rail-compact=true] .hqPaletteTrigger{padding:7px;justify-content:center}body.hq-menu-polish[data-rail-compact=true] .hqPaletteTrigger kbd,body.hq-menu-polish[data-rail-compact=true] .hqPaletteLabel,body.hq-menu-polish[data-rail-compact=true] .hqNavSection .navLabel{display:none}}
+@media(max-width:690px){.hq-menu-polish .navRail{width:min(320px,89vw)}.hq-menu-polish .hqSessions{min-height:180px}.hq-menu-polish .hqNavSection button,.hq-menu-polish .hqNavSection a{min-height:40px}.hq-menu-polish .settingsDialog section{grid-template-columns:1fr;gap:9px;padding:10px}.hq-menu-polish .settingsDialog .hqSettingsTabs{grid-column:1;grid-row:auto;flex-direction:row;position:static}.hq-menu-polish .settingsDialog .hqSettingsTabs button{flex:1;text-align:center;padding:7px 4px;min-width:0;font-size:11px}.hq-menu-polish .settingsDialog .settingsGroup{grid-column:1;padding:10px}.hq-menu-polish .settingRow{gap:8px}.hq-menu-polish .settingRow a{padding:6px;font-size:11px}.hq-menu-polish .hqPaletteTop{width:30px!important;min-width:30px!important}dialog.hqCommandPalette{inset:7vh auto auto 50%;max-height:82dvh}}
+@media(prefers-reduced-motion:no-preference){.hqPaletteRow,.hqPaletteTrigger,.hqNavSection button,.hqNavSection a,.hqSettingsTabs button{transition:background-color .14s ease,border-color .14s ease,color .14s ease}}
+@media(prefers-reduced-motion:reduce){.hq-menu-polish *,dialog.hqCommandPalette *{animation:none!important;transition:none!important;scroll-behavior:auto!important}}

@@ -1,0 +1,8 @@
+import test from 'node:test';import assert from 'node:assert/strict';
+import {buildReadinessView} from '../src/system-readiness.mjs';
+import {createOperationsServer} from '../src/operations-server.mjs';
+const now=1700000000000,G=1024**3;
+const sample=(c,d,t=now)=>({disks:{status:'measured',observedAt:new Date(t).toISOString(),volumes:[{label:'C:',freeBytes:c*G,totalBytes:100*G},{label:'D:',freeBytes:d*G,totalBytes:100*G}]}});
+test('D free does not bypass critical C minimum',()=>{let v=buildReadinessView(sample(2,52),null,now);assert.equal(v.diskGate,'blocked');assert.equal(v.volumes[0].status,'blocked');assert.equal(v.volumes[1].status,'ready');assert.equal(v.buildAuthorized,false);assert.equal(v.workspaceDrive,'D:')});
+test('both volumes pass disk gate only; stale or unknown stays unknown',()=>{assert.equal(buildReadinessView(sample(12,12),null,now).diskGate,'ready');assert.equal(buildReadinessView(sample(12,12),null,now).buildAuthorized,false);assert.equal(buildReadinessView(sample(12,12,now-100000),null,now).diskGate,'unknown');assert.equal(buildReadinessView(sample(NaN,52),null,now).diskGate,'unknown')});
+test('readiness API is local and read only',async t=>{let s=createOperationsServer({hqRoot:'fixture',port:0,readSystem:async()=>buildReadinessView(sample(2,52),null,now)});let p=await s.start();t.after(()=>s.close());let url='http://127.0.0.1:'+p+'/api/system';let res=await fetch(url);assert.equal(res.status,200);assert.equal((await res.json()).diskGate,'blocked');assert.equal((await fetch(url,{method:'POST'})).status,405);assert.equal((await fetch(url,{headers:{Origin:'https://evil.invalid'}})).status,403)});

@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "zones": 15,
+  "assigned_workstations": 20,
+  "coordinator_seat": 1,
+  "sum_area_m2": 792.0,
+  "no_rect_overlap": true,
+  "reachable_zone_graph": 15,
+  "door_adjacencies": 16,
+  "scope": "2D zone rectangles and connectivity, not actual navmesh or furniture collision certification"
+}

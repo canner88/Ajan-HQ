@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {normalizeMenuQuery,filterMenu} from './src/menu-polish.mjs';
+test('Turkish search supports keyboard without accents',()=>{assert.equal(normalizeMenuQuery('Çalışma GÖRÜNÜMÜ'),'calisma gorunumu');});
+test('multiple search tokens all match, never execute commands',()=>{let count=0;const entries=[{title:'Karakterler ve Avatar',detail:'Elif Avatar Studio',group:'Ayarlar',keywords:'model rig',go:()=>count++},{title:'Görevler',detail:'Kuyruk',group:'Operasyon',keywords:'iş',go:()=>count++}];assert.equal(filterMenu(entries,'elif rig').length,1);assert.equal(filterMenu(entries,'gorev').length,1);assert.equal(filterMenu(entries,'xyz').length,0);assert.equal(count,0);});
